@@ -446,15 +446,43 @@
     /* BACK TO TOP */
     #backToTop {
       position: fixed; bottom: 2rem; right: 2rem; z-index: 150;
-      display: none; align-items: center; gap: 0.35rem;
-      background: var(--card); color: var(--text2); border: 1px solid var(--border);
-      padding: 0.45rem 1rem; border-radius: 100px;
-      font-family: 'DM Sans', sans-serif; font-size: 0.8rem; font-weight: 500;
-      cursor: pointer; transition: border-color 0.2s, color 0.2s, transform 0.2s;
+      display: none; align-items: center;
+      background: var(--card); border: 1px solid var(--border);
+      padding: 0.45rem 0.75rem; border-radius: 100px;
+      cursor: pointer; transition: border-color 0.2s, transform 0.2s;
       box-shadow: 0 2px 12px rgba(0,0,0,0.08);
     }
     #backToTop.visible { display: inline-flex; }
-    #backToTop:hover { border-color: var(--accent2); color: var(--accent2); transform: translateY(-2px); }
+    #backToTop:hover { border-color: var(--accent2); transform: translateY(-2px); }
+    #backToTop:focus { outline: none; }
+    .btt-icon {
+      display: block;
+      width: 1rem;
+      height: 1rem;
+      flex-shrink: 0;
+      filter: brightness(0);
+    }
+    #backToTop:hover .btt-icon {
+      filter: brightness(0) saturate(100%) invert(27%) sepia(89%) saturate(600%) hue-rotate(330deg) brightness(95%);
+    }
+    @media (prefers-color-scheme: dark) {
+      #backToTop .btt-icon { filter: brightness(0) invert(1); }
+      #backToTop:hover .btt-icon { filter: brightness(0) saturate(100%) invert(27%) sepia(89%) saturate(600%) hue-rotate(330deg) brightness(95%); }
+    }
+
+    /* FLOATING CONTACT BUTTON (mobile only) */
+    #floatingContact {
+      position: fixed; bottom: 2rem; left: 2rem; z-index: 150;
+      display: none; align-items: center;
+      background: var(--accent2); border: 1px solid var(--accent2);
+      padding: 0.45rem 0.75rem; border-radius: 100px;
+      text-decoration: none; box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    #floatingContact.visible { display: inline-flex; }
+    #floatingContact:hover { opacity: 0.85; transform: translateY(-2px); }
+    #floatingContact img { width: 1rem; height: 1rem; object-fit: contain; filter: brightness(0) invert(1); pointer-events: none; display: block; }
+    @media (min-width: 901px) { #floatingContact { display: none !important; } }
 
     /* REDUCED MOTION */
     @media (prefers-reduced-motion: reduce) {
@@ -498,8 +526,8 @@
     <a class="nav-logo" href="#"><span>AKS</span> — Portfolio</a>
     <ul class="nav-links">
       <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
       <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#contact" class="nav-cta">Contact</a></li>
     </ul>
@@ -510,8 +538,8 @@
 
   <div class="mobile-menu" id="mobileMenu">
     <a href="#about" onclick="closeMenu()">About</a>
-    <a href="#skills" onclick="closeMenu()">Skills</a>
     <a href="#projects" onclick="closeMenu()">Projects</a>
+    <a href="#skills" onclick="closeMenu()">Skills</a>
     <a href="#experience" onclick="closeMenu()">Experience</a>
     <a href="#contact" class="nav-cta" onclick="closeMenu()">Contact</a>
   </div>
@@ -574,83 +602,6 @@
             <img src="assets/images/themeicons/aboutai.svg" alt="" class="highlight-icon" draggable="false" />
             <h3>AI-native development</h3>
             <p>Integrated AI-assisted workflows across teams, improving code review efficiency and accelerating delivery cycles.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="skills-section" id="skills">
-    <div class="skills-inner">
-      <div class="section-label fade-up">Skills</div>
-      <h2 class="section-title fade-up fade-up-delay-1">Full-stack mobile expertise.</h2>
-      <p class="section-sub fade-up fade-up-delay-2">Deep across native and cross-platform, with architectural thinking at every layer.</p>
-      <div class="skills-grid">
-        <div class="skill-card fade-up">
-          <div class="skill-icon"><img src="assets/images/themeicons/ios.svg" alt="iOS Development" draggable="false" /></div>
-          <h3>iOS Development</h3>
-          <div class="skill-tags">
-            <span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">UIKit</span>
-            <span class="tag">Objective-C</span><span class="tag">Xcode</span><span class="tag">TestFlight</span>
-          </div>
-        </div>
-        <div class="skill-card fade-up fade-up-delay-1">
-          <div class="skill-icon"><img src="assets/images/themeicons/android.svg" alt="Android Development" draggable="false" /></div>
-          <h3>Android Development</h3>
-          <div class="skill-tags">
-            <span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span>
-            <span class="tag">Android SDK</span><span class="tag">Java</span>
-          </div>
-        </div>
-        <div class="skill-card fade-up fade-up-delay-2">
-          <div class="skill-icon"><img src="assets/images/themeicons/cross-platform.svg" alt="Cross-Platform Development — Flutter, React Native" draggable="false" /></div>
-          <h3>Cross-Platform</h3>
-          <div class="skill-tags">
-            <span class="tag">Flutter</span><span class="tag">React Native</span>
-            <span class="tag">Capacitor</span><span class="tag">Dart</span><span class="tag">TypeScript</span>
-          </div>
-        </div>
-        <div class="skill-card fade-up fade-up-delay-3">
-          <div class="skill-icon"><img src="assets/images/themeicons/architecture.svg" alt="Mobile Architecture and Design Patterns" draggable="false" /></div>
-          <h3>Architecture & Design</h3>
-          <div class="skill-tags">
-            <span class="tag">MVVM</span><span class="tag">VIPER</span><span class="tag">Clean Architecture</span>
-            <span class="tag">SOLID</span><span class="tag">Microservices</span><span class="tag">GraphQL</span>
-          </div>
-        </div>
-        <div class="skill-card fade-up">
-          <div class="skill-icon"><img src="assets/images/themeicons/ci-cd.svg" alt="DevOps and CI/CD — GitHub Actions, Fastlane" draggable="false" /></div>
-          <h3>DevOps & CI/CD</h3>
-          <div class="skill-tags">
-            <span class="tag">GitHub Actions</span><span class="tag">Fastlane</span>
-            <span class="tag">Xcode Cloud</span><span class="tag">Firebase</span><span class="tag">GitLab CI</span>
-          </div>
-        </div>
-        <div class="skill-card fade-up fade-up-delay-1">
-          <div class="skill-icon"><img src="assets/images/themeicons/ai.svg" alt="AI-Assisted Development — Claude Code, Cursor, Copilot" draggable="false" /></div>
-          <h3>AI-Assisted Development</h3>
-          <div class="skill-tags">
-            <span class="tag">Claude Code</span><span class="tag">ChatGPT</span>
-            <span class="tag">Codex</span><span class="tag">Cursor</span><span class="tag">GitHub Copilot</span>
-          </div>
-        </div>
-        <div class="skill-card fade-up fade-up-delay-2">
-          <div class="skill-icon"><img src="assets/images/themeicons/leader.svg" alt="Engineering Leadership and Team Delivery" draggable="false" /></div>
-          <h3>Leadership & Delivery</h3>
-          <div class="skill-tags">
-            <span class="tag">Team Mentoring</span><span class="tag">Pre-Sales</span>
-            <span class="tag">Sprint Governance</span><span class="tag">Tech Roadmapping</span>
-            <span class="tag">Cross-functional</span><span class="tag">Agile</span>
-          </div>
-        </div>
-        <div class="skill-card exploring fade-up fade-up-delay-3">
-          <div class="skill-icon"><img src="assets/images/themeicons/explore.svg" alt="Currently Exploring — LLM Integration, RAG, Agentic AI" draggable="false" /></div>
-          <h3>Currently Exploring</h3>
-          <div class="exploring-label">Active learning</div>
-          <div class="skill-tags">
-            <span class="tag">LLM Integration</span><span class="tag">RAG Systems</span>
-            <span class="tag">Agentic Workflows</span><span class="tag">Vector Databases</span>
-            <span class="tag">AI Product Design</span>
           </div>
         </div>
       </div>
@@ -733,6 +684,83 @@
           <div class="project-links">
             <a href="https://apps.apple.com/in/app/cameramatics-manager/id1456119183" target="_blank" class="project-link">Manager App</a>
             <a href="https://apps.apple.com/in/app/cameramatics-driver/id1440009778" target="_blank" class="project-link">Driver App</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="skills-section" id="skills">
+    <div class="skills-inner">
+      <div class="section-label fade-up">Skills</div>
+      <h2 class="section-title fade-up fade-up-delay-1">Full-stack mobile expertise.</h2>
+      <p class="section-sub fade-up fade-up-delay-2">Deep across native and cross-platform, with architectural thinking at every layer.</p>
+      <div class="skills-grid">
+        <div class="skill-card fade-up">
+          <div class="skill-icon"><img src="assets/images/themeicons/ios.svg" alt="iOS Development" draggable="false" /></div>
+          <h3>iOS Development</h3>
+          <div class="skill-tags">
+            <span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">UIKit</span>
+            <span class="tag">Objective-C</span><span class="tag">Xcode</span><span class="tag">TestFlight</span>
+          </div>
+        </div>
+        <div class="skill-card fade-up fade-up-delay-1">
+          <div class="skill-icon"><img src="assets/images/themeicons/android.svg" alt="Android Development" draggable="false" /></div>
+          <h3>Android Development</h3>
+          <div class="skill-tags">
+            <span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span>
+            <span class="tag">Android SDK</span><span class="tag">Java</span>
+          </div>
+        </div>
+        <div class="skill-card fade-up fade-up-delay-2">
+          <div class="skill-icon"><img src="assets/images/themeicons/cross-platform.svg" alt="Cross-Platform Development — Flutter, React Native" draggable="false" /></div>
+          <h3>Cross-Platform</h3>
+          <div class="skill-tags">
+            <span class="tag">Flutter</span><span class="tag">React Native</span>
+            <span class="tag">Capacitor</span><span class="tag">Dart</span><span class="tag">TypeScript</span>
+          </div>
+        </div>
+        <div class="skill-card fade-up fade-up-delay-3">
+          <div class="skill-icon"><img src="assets/images/themeicons/architecture.svg" alt="Mobile Architecture and Design Patterns" draggable="false" /></div>
+          <h3>Architecture & Design</h3>
+          <div class="skill-tags">
+            <span class="tag">MVVM</span><span class="tag">VIPER</span><span class="tag">Clean Architecture</span>
+            <span class="tag">SOLID</span><span class="tag">Microservices</span><span class="tag">GraphQL</span>
+          </div>
+        </div>
+        <div class="skill-card fade-up">
+          <div class="skill-icon"><img src="assets/images/themeicons/ci-cd.svg" alt="DevOps and CI/CD — GitHub Actions, Fastlane" draggable="false" /></div>
+          <h3>DevOps & CI/CD</h3>
+          <div class="skill-tags">
+            <span class="tag">GitHub Actions</span><span class="tag">Fastlane</span>
+            <span class="tag">Xcode Cloud</span><span class="tag">Firebase</span><span class="tag">GitLab CI</span>
+          </div>
+        </div>
+        <div class="skill-card fade-up fade-up-delay-1">
+          <div class="skill-icon"><img src="assets/images/themeicons/ai.svg" alt="AI-Assisted Development — Claude Code, Cursor, Copilot" draggable="false" /></div>
+          <h3>AI-Assisted Development</h3>
+          <div class="skill-tags">
+            <span class="tag">Claude Code</span><span class="tag">ChatGPT</span>
+            <span class="tag">Codex</span><span class="tag">Cursor</span><span class="tag">GitHub Copilot</span>
+          </div>
+        </div>
+        <div class="skill-card fade-up fade-up-delay-2">
+          <div class="skill-icon"><img src="assets/images/themeicons/leader.svg" alt="Engineering Leadership and Team Delivery" draggable="false" /></div>
+          <h3>Leadership & Delivery</h3>
+          <div class="skill-tags">
+            <span class="tag">Team Mentoring</span><span class="tag">Pre-Sales</span>
+            <span class="tag">Sprint Governance</span><span class="tag">Tech Roadmapping</span>
+            <span class="tag">Cross-functional</span><span class="tag">Agile</span>
+          </div>
+        </div>
+        <div class="skill-card exploring fade-up fade-up-delay-3">
+          <div class="skill-icon"><img src="assets/images/themeicons/explore.svg" alt="Currently Exploring — LLM Integration, RAG, Agentic AI" draggable="false" /></div>
+          <h3>Currently Exploring</h3>
+          <div class="exploring-label">Active learning</div>
+          <div class="skill-tags">
+            <span class="tag">LLM Integration</span><span class="tag">RAG Systems</span>
+            <span class="tag">Agentic Workflows</span><span class="tag">Vector Databases</span>
+            <span class="tag">AI Product Design</span>
           </div>
         </div>
       </div>
@@ -860,7 +888,11 @@
     <p>© 2026 Ayush Kumar Sethi · Built with Care</p>
   </footer>
 
-  <button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑ Top</button>
+  <a href="#contact" id="floatingContact" aria-label="Contact">
+    <img src="assets/images/themeicons/contact-card.svg" alt="" draggable="false" />
+  </a>
+
+  <button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'}); this.blur();" aria-label="Back to top"><img src="assets/images/themeicons/to-top.svg" class="btt-icon" alt="" draggable="false" /></button>
 
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
@@ -988,6 +1020,18 @@
     new IntersectionObserver(([e]) => {
       document.getElementById('backToTop').classList.toggle('visible', !e.isIntersecting);
     }, { threshold: 0 }).observe(document.querySelector('.hero'));
+
+    // FLOATING CONTACT BUTTON — mobile only, visible between hero and contact section
+    (function () {
+      let heroGone = false, contactVisible = false;
+      function syncContact() {
+        document.getElementById('floatingContact').classList.toggle('visible', heroGone && !contactVisible);
+      }
+      new IntersectionObserver(([e]) => { heroGone = !e.isIntersecting; syncContact(); }, { threshold: 0 })
+        .observe(document.querySelector('.hero'));
+      new IntersectionObserver(([e]) => { contactVisible = e.isIntersecting; syncContact(); }, { threshold: 0 })
+        .observe(document.querySelector('.contact-section'));
+    })();
 
     // LAZY LOADING — apply to all images except the hero photo
     document.querySelectorAll('img:not(.hero-photo)').forEach(img => {
