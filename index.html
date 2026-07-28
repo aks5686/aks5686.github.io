@@ -17,17 +17,17 @@
   <link id="favicon-16" rel="icon" type="image/png" sizes="16x16" href="assets/images/icon-set/light/A-16.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/images/icon-set/light/A-180.png" />
   <title>Ayush Kumar Sethi — Mobile Technical Architect</title>
-  <meta name="description" content="Mobile Technical Architect with 15+ years building iOS, Android, Flutter and React Native apps used by millions globally." />
+  <meta name="description" content="Mobile Technical Architect with 15+ years building iOS, Android, React Native and Flutter apps used by millions globally." />
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://aks5686.github.io" />
   <meta property="og:title" content="Ayush Kumar Sethi — Mobile Technical Architect" />
-  <meta property="og:description" content="Mobile Technical Architect with 15+ years building iOS, Android, Flutter and React Native apps used by millions globally." />
+  <meta property="og:description" content="Mobile Technical Architect with 15+ years building iOS, Android, React Native and Flutter apps used by millions globally." />
   <meta property="og:image" content="https://aks5686.github.io/assets/images/cover/AKS-OG-Social.png" />
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Ayush Kumar Sethi — Mobile Technical Architect" />
-  <meta name="twitter:description" content="Mobile Technical Architect with 15+ years building iOS, Android, Flutter and React Native apps used by millions globally." />
+  <meta name="twitter:description" content="Mobile Technical Architect with 15+ years building iOS, Android, React Native and Flutter apps used by millions globally." />
   <meta name="twitter:image" content="https://aks5686.github.io/assets/images/cover/AKS-OG-Social.png" />
   <link rel="canonical" href="https://aks5686.github.io" />
   <link rel="manifest" href="/manifest.json" />
@@ -117,6 +117,19 @@
       padding: 0.45rem 1.1rem !important; border-radius: 100px; transition: opacity 0.2s !important;
     }
     .nav-cta:hover { opacity: 0.85 !important; }
+    .nav-github {
+      display: inline-flex; align-items: center; justify-content: center;
+      color: var(--text2); transition: color 0.2s;
+    }
+    .nav-github svg { width: 1.15rem; height: 1.15rem; fill: currentColor; display: block; }
+    .nav-github:hover { color: var(--accent2); }
+    .nav-github-mobile {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 1rem; font-weight: 500; color: var(--text2);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .nav-github-mobile svg { width: 1.1rem; height: 1.1rem; fill: currentColor; flex-shrink: 0; }
+    .nav-github-mobile:hover { color: var(--accent2); }
     .hamburger {
       display: none; flex-direction: column; gap: 5px;
       cursor: pointer; padding: 6px; z-index: 200;
@@ -298,7 +311,7 @@
     }
 
     /* PROJECTS */
-    .projects-section { background: var(--bg2); padding: 80px 2rem; }
+    .projects-section { padding: 80px 2rem; }
     .projects-inner { max-width: 1100px; margin: 0 auto; }
     .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
     .project-card {
@@ -337,8 +350,77 @@
     }
     .project-link:hover { background: var(--accent2); color: #fff; }
 
+    /* OPEN SOURCE */
+    .opensource-section { background: var(--bg2); padding: 80px 2rem; }
+    .opensource-inner { max-width: 1100px; margin: 0 auto; }
+    .opensource-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+    .oss-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 1.25rem; padding: 1.75rem;
+      transition: transform 0.2s, border-color 0.2s;
+      display: flex; flex-direction: column;
+    }
+    .oss-card:hover { transform: translateY(-3px); border-color: var(--accent2); }
+    .oss-meta {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 1rem; gap: 0.5rem;
+    }
+    .oss-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: var(--tag-bg); display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .oss-icon svg { width: 20px; height: 20px; fill: var(--text); }
+    .oss-license {
+      font-size: 0.7rem; color: var(--text2); background: var(--tag-bg);
+      padding: 0.2rem 0.6rem; border-radius: 100px; white-space: nowrap; flex-shrink: 0;
+      font-weight: 500;
+    }
+    .oss-card h3 {
+      font-family: 'Syne', sans-serif; font-weight: 700;
+      font-size: 1.05rem; color: var(--text); margin-bottom: 0.6rem;
+    }
+    .oss-card p {
+      font-size: 0.85rem; color: var(--text2); line-height: 1.6; flex: 1; margin-bottom: 1rem;
+    }
+    .oss-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.25rem; }
+    .oss-link {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-size: 0.8rem; font-weight: 500; color: var(--accent2);
+      text-decoration: none; border: 1px solid var(--accent2);
+      padding: 0.3rem 0.85rem; border-radius: 100px;
+      transition: background 0.2s, color 0.2s; align-self: flex-start;
+    }
+    .oss-link:hover { background: var(--accent2); color: #fff; }
+    .oss-view-all { text-align: center; margin-top: 2.5rem; }
+    .oss-view-all a {
+      font-size: 0.9rem; font-weight: 500; color: var(--accent2);
+      text-decoration: underline; text-underline-offset: 3px;
+      transition: opacity 0.2s;
+    }
+    .oss-view-all a:hover { opacity: 0.75; }
+
+    @media (prefers-color-scheme: dark) {
+      .oss-card {
+        background: #1e1e1e;
+        border: 1px solid rgba(255,255,255,0.12);
+      }
+      .oss-card:hover { border-color: var(--accent2); }
+      .oss-icon { background: #2a2a2a; }
+      .oss-license {
+        background: #2a2a2a; color: var(--text2);
+        border: 1px solid rgba(255,255,255,0.12);
+      }
+      .oss-tags .tag {
+        background: #2a2a2a; color: var(--tag-text);
+        border: 1px solid rgba(255,255,255,0.12);
+      }
+      .oss-link { color: var(--accent2); border: 1px solid var(--accent2); }
+      .oss-link:hover { background: var(--accent2); color: #fff; }
+    }
+
     /* EXPERIENCE */
-    .experience-section { padding: 80px 2rem; }
+    .experience-section { background: var(--bg2); padding: 80px 2rem; }
     .experience-inner { max-width: 1100px; margin: 0 auto; }
     .experience-list { display: flex; flex-direction: column; }
     .exp-item {
@@ -355,7 +437,7 @@
     .exp-content p { font-size: 0.875rem; color: var(--text2); line-height: 1.7; }
 
     /* CONTACT */
-    .contact-section { background: var(--bg2); padding: 80px 2rem; }
+    .contact-section { padding: 80px 2rem; }
     .contact-inner { max-width: 1100px; margin: 0 auto; }
     .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
     .contact-form { display: flex; flex-direction: column; gap: 1rem; }
@@ -400,6 +482,7 @@
     }
     .contact-link:hover { border-color: var(--accent2); color: var(--accent2); transform: translateX(4px); }
     .contact-link-icon { width: 20px; height: 20px; object-fit: contain; flex-shrink: 0; pointer-events: none; }
+    svg.contact-link-icon { fill: var(--text); }
 
     footer {
       text-align: center; padding: 2rem 2rem 1.5rem; font-size: 0.8rem;
@@ -496,6 +579,7 @@
       .nav-links { display: none !important; }
       .hamburger { display: flex; }
       .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .opensource-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 768px) {
       .hero { padding: 100px 1.5rem 60px; }
@@ -505,20 +589,28 @@
       .hero-badge { margin: 0 auto 1.5rem; }
       .hero-actions { justify-content: center; }
       .hero-stats { justify-content: center; gap: 1.5rem; }
-      .about-section,.skills-section,.projects-section,.experience-section,.contact-section { padding: 60px 1.5rem; }
+      .about-section,.skills-section,.projects-section,.experience-section,.contact-section,.opensource-section { padding: 60px 1.5rem; }
       .about-grid { grid-template-columns: 1fr; gap: 2rem; }
       .skills-grid { grid-template-columns: 1fr; }
       .projects-grid { grid-template-columns: 1fr; }
+      .opensource-grid { grid-template-columns: 1fr; }
       .exp-item { grid-template-columns: 1fr; gap: 0.4rem; }
     }
     @media (max-width: 480px) {
       .hero h1 { font-size: 2rem; }
       .projects-grid { grid-template-columns: 1fr; }
+      .opensource-grid { grid-template-columns: 1fr; }
       nav { padding: 0 1.25rem; }
     }
   </style>
 </head>
 <body>
+
+  <svg style="display:none" aria-hidden="true">
+    <symbol id="icon-github" viewBox="0 0 16 16">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+    </symbol>
+  </svg>
 
   <div id="scrollProgress"></div>
 
@@ -527,8 +619,10 @@
     <ul class="nav-links">
       <li><a href="#about">About</a></li>
       <li><a href="#projects">Projects</a></li>
+      <li><a href="#opensource">Open Source</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#experience">Experience</a></li>
+      <li><a href="https://github.com/aks5686" target="_blank" rel="noopener" class="nav-github" aria-label="GitHub profile"><svg aria-hidden="true"><use href="#icon-github"></use></svg></a></li>
       <li><a href="#contact" class="nav-cta">Contact</a></li>
     </ul>
     <div class="hamburger" id="hamburger" onclick="toggleMenu()">
@@ -539,8 +633,10 @@
   <div class="mobile-menu" id="mobileMenu">
     <a href="#about" onclick="closeMenu()">About</a>
     <a href="#projects" onclick="closeMenu()">Projects</a>
+    <a href="#opensource" onclick="closeMenu()">Open Source</a>
     <a href="#skills" onclick="closeMenu()">Skills</a>
     <a href="#experience" onclick="closeMenu()">Experience</a>
+    <a href="https://github.com/aks5686" target="_blank" rel="noopener" class="nav-github-mobile" onclick="closeMenu()"><svg aria-hidden="true"><use href="#icon-github"></use></svg> GitHub</a>
     <a href="#contact" class="nav-cta" onclick="closeMenu()">Contact</a>
   </div>
 
@@ -551,7 +647,7 @@
       <div>
         <div class="hero-badge">Available for global opportunities</div>
         <h1>Architecting mobile<br/>experiences used by <em>millions.</em></h1>
-        <p class="hero-sub">Mobile Technical Architect with 15+ years building iOS, Android, Flutter and React Native apps — from concept to App Store, at scale.</p>
+        <p class="hero-sub">Mobile Technical Architect with 15+ years building iOS, Android, React Native and Flutter apps — from concept to App Store, at scale.</p>
         <div class="hero-actions">
           <a href="#contact" class="btn-primary">Get in touch →</a>
           <a href="#projects" class="btn-secondary">View work</a>
@@ -578,7 +674,7 @@
           <h2 class="section-title fade-up fade-up-delay-1">15 years of mobile.<br/>Built to last.</h2>
           <div class="about-text fade-up fade-up-delay-2">
             <p>I'm <strong>Ayush Kumar Sethi</strong> — a Mobile Technical Architect open to global opportunities, with a strong preference for remote-first and relocation-friendly roles worldwide.</p>
-            <p>My career spans the full mobile stack — from native iOS and Android to cross-platform Flutter, React Native and Capacitor. I've architected products used by <strong>120 million people</strong>, led engineering teams, driven pre-sales engagements, and delivered across fintech, health tech, enterprise and consumer domains.</p>
+            <p>My career spans the full mobile stack — from native iOS and Android to cross-platform React Native, Flutter and Capacitor. I've architected products used by <strong>120 million people</strong>, led engineering teams, driven pre-sales engagements, and delivered across fintech, health tech, enterprise and consumer domains.</p>
             <p>I actively leverage AI tools — Claude Code, ChatGPT, Codex, Cursor — as genuine productivity multipliers throughout the development lifecycle.</p>
           </div>
         </div>
@@ -690,6 +786,79 @@
     </div>
   </section>
 
+  <section class="opensource-section" id="opensource">
+    <div class="opensource-inner">
+      <div class="section-label fade-up">Open Source</div>
+      <h2 class="section-title fade-up fade-up-delay-1">Production-ready boilerplates. Free for everyone.</h2>
+      <p class="section-sub fade-up fade-up-delay-2">Open-source architecture templates built for real-world mobile development — clean, opinionated, and CI/CD-ready from day one.</p>
+      <div class="opensource-grid">
+        <div class="oss-card fade-up">
+          <div class="oss-meta">
+            <div class="oss-icon">
+              <svg aria-hidden="true"><use href="#icon-github"></use></svg>
+            </div>
+            <span class="oss-license">MIT License</span>
+          </div>
+          <h3>ios-boilerplate</h3>
+          <p>Production-ready iOS boilerplate with strict Clean Architecture, MVVM via @Observable, Swift 6 concurrency, Keychain security, and zero third-party dependencies.</p>
+          <div class="oss-tags">
+            <span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">Clean Architecture</span>
+            <span class="tag">MVVM</span><span class="tag">GitHub Actions CI/CD</span>
+          </div>
+          <a href="https://github.com/aks5686/ios-boilerplate" target="_blank" rel="noopener" class="oss-link">View on GitHub →</a>
+        </div>
+        <div class="oss-card fade-up fade-up-delay-1">
+          <div class="oss-meta">
+            <div class="oss-icon">
+              <svg aria-hidden="true"><use href="#icon-github"></use></svg>
+            </div>
+            <span class="oss-license">MIT License</span>
+          </div>
+          <h3>android-boilerplate</h3>
+          <p>Production-ready Android boilerplate with Clean Architecture, Jetpack Compose UI, Kotlin Coroutines, and GitHub Actions CI/CD.</p>
+          <div class="oss-tags">
+            <span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">Clean Architecture</span>
+            <span class="tag">MVVM</span><span class="tag">GitHub Actions CI/CD</span>
+          </div>
+          <a href="https://github.com/aks5686/android-boilerplate" target="_blank" rel="noopener" class="oss-link">View on GitHub →</a>
+        </div>
+        <div class="oss-card fade-up fade-up-delay-2">
+          <div class="oss-meta">
+            <div class="oss-icon">
+              <svg aria-hidden="true"><use href="#icon-github"></use></svg>
+            </div>
+            <span class="oss-license">MIT License</span>
+          </div>
+          <h3>rn-boilerplate</h3>
+          <p>Production-ready React Native boilerplate with TypeScript, Zustand state management, Clean Architecture, and GitHub Actions CI/CD.</p>
+          <div class="oss-tags">
+            <span class="tag">React Native</span><span class="tag">TypeScript</span><span class="tag">Zustand</span>
+            <span class="tag">Clean Architecture</span><span class="tag">GitHub Actions CI/CD</span>
+          </div>
+          <a href="https://github.com/aks5686/rn-boilerplate" target="_blank" rel="noopener" class="oss-link">View on GitHub →</a>
+        </div>
+        <div class="oss-card fade-up fade-up-delay-3">
+          <div class="oss-meta">
+            <div class="oss-icon">
+              <svg aria-hidden="true"><use href="#icon-github"></use></svg>
+            </div>
+            <span class="oss-license">MIT License</span>
+          </div>
+          <h3>flutter-boilerplate</h3>
+          <p>Production-ready Flutter boilerplate with BLoC/Cubit state management, GoRouter navigation, Clean Architecture, and GitHub Actions CI/CD.</p>
+          <div class="oss-tags">
+            <span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">BLoC/Cubit</span>
+            <span class="tag">GoRouter</span><span class="tag">GitHub Actions CI/CD</span>
+          </div>
+          <a href="https://github.com/aks5686/flutter-boilerplate" target="_blank" rel="noopener" class="oss-link">View on GitHub →</a>
+        </div>
+      </div>
+      <div class="oss-view-all fade-up">
+        <a href="https://github.com/aks5686" target="_blank" rel="noopener">View all repos on GitHub →</a>
+      </div>
+    </div>
+  </section>
+
   <section class="skills-section" id="skills">
     <div class="skills-inner">
       <div class="section-label fade-up">Skills</div>
@@ -713,10 +882,10 @@
           </div>
         </div>
         <div class="skill-card fade-up fade-up-delay-2">
-          <div class="skill-icon"><img src="assets/images/themeicons/cross-platform.svg" alt="Cross-Platform Development — Flutter, React Native" draggable="false" /></div>
+          <div class="skill-icon"><img src="assets/images/themeicons/cross-platform.svg" alt="Cross-Platform Development — React Native, Flutter" draggable="false" /></div>
           <h3>Cross-Platform</h3>
           <div class="skill-tags">
-            <span class="tag">Flutter</span><span class="tag">React Native</span>
+            <span class="tag">React Native</span><span class="tag">Flutter</span>
             <span class="tag">Capacitor</span><span class="tag">Dart</span><span class="tag">TypeScript</span>
           </div>
         </div>
@@ -846,6 +1015,7 @@
           <div class="contact-links">
             <a href="mailto:aks5686@gmail.com" class="contact-link"><img src="assets/images/themeicons/email.svg" alt="" class="contact-link-icon" draggable="false" /> aks5686@gmail.com</a>
             <a href="https://www.linkedin.com/in/aks5686/" target="_blank" rel="me noopener" class="contact-link"><img src="assets/images/themeicons/linkedin.svg" alt="" class="contact-link-icon" draggable="false" /> LinkedIn</a>
+            <a href="https://github.com/aks5686" target="_blank" rel="me noopener" class="contact-link"><svg class="contact-link-icon" aria-hidden="true"><use href="#icon-github"></use></svg> GitHub</a>
             <a href="tel:+918017776984" class="contact-link"><img src="assets/images/themeicons/phone.svg" alt="" class="contact-link-icon" draggable="false" /> +91 80177 76984</a>
           </div>
         </div>
