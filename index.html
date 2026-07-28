@@ -48,7 +48,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" /></noscript>
-  <link rel="preload" as="image" href="assets/images/photo.webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/images/photo-mobile.webp" media="(max-width: 768px)" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/images/photo.webp" media="(min-width: 769px)" fetchpriority="high" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -115,7 +116,7 @@
     }
     .nav-links a:hover { color: var(--accent2); }
     .nav-cta {
-      background: var(--accent2) !important; color: #fff !important;
+      background: #c0392b !important; color: #fff !important;
       padding: 0.45rem 1.1rem !important; border-radius: 100px; transition: opacity 0.2s !important;
     }
     .nav-cta:hover { opacity: 0.85 !important; }
@@ -517,7 +518,7 @@
     .hero-sub{animation:fadeUp .5s .2s ease both}
     .hero-actions{animation:fadeUp .5s .3s ease both}
     .hero-stats{animation:fadeUp .5s .4s ease both}
-    .hero-photo-wrap{animation:fadeUp .5s .15s ease both}
+    .hero-photo-wrap{}
 
     /* SCROLL PROGRESS */
     #scrollProgress {
@@ -683,8 +684,10 @@
       </div>
       <div class="hero-photo-wrap">
         <picture>
+          <source media="(max-width: 768px)" srcset="assets/images/photo-mobile.webp" type="image/webp" />
+          <source media="(max-width: 768px)" srcset="assets/images/photo-mobile.jpg" />
           <source srcset="assets/images/photo.webp" type="image/webp" />
-          <img src="assets/images/photo.jpg" alt="Ayush Kumar Sethi, Mobile Technical Architect" class="hero-photo" draggable="false" loading="eager" fetchpriority="high" />
+          <img src="assets/images/photo.jpg" alt="Ayush Kumar Sethi, Mobile Technical Architect" class="hero-photo" draggable="false" loading="eager" fetchpriority="high" width="260" height="340" />
         </picture>
       </div>
     </div>
