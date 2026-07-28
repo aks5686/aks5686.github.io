@@ -46,7 +46,9 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" /></noscript>
+  <link rel="preload" as="image" href="assets/images/photo.webp" fetchpriority="high" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -603,6 +605,25 @@
       nav { padding: 0 1.25rem; }
     }
   </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Ayush Kumar Sethi",
+    "alternateName": "AKS",
+    "jobTitle": "Mobile Technical Architect",
+    "url": "https://aks5686.github.io",
+    "sameAs": [
+      "https://linkedin.com/in/aks5686",
+      "https://github.com/aks5686"
+    ],
+    "knowsAbout": ["iOS", "Android", "Flutter", "React Native", "Capacitor"],
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Available for opportunities"
+    }
+  }
+  </script>
 </head>
 <body>
 
@@ -661,7 +682,10 @@
         </div>
       </div>
       <div class="hero-photo-wrap">
-        <img src="assets/images/photo.jpg" alt="Ayush Kumar Sethi, Mobile Technical Architect" class="hero-photo" draggable="false" loading="eager" fetchpriority="high" />
+        <picture>
+          <source srcset="assets/images/photo.webp" type="image/webp" />
+          <img src="assets/images/photo.jpg" alt="Ayush Kumar Sethi, Mobile Technical Architect" class="hero-photo" draggable="false" loading="eager" fetchpriority="high" />
+        </picture>
       </div>
     </div>
   </section>
@@ -680,22 +704,22 @@
         </div>
         <div class="about-highlights">
           <div class="highlight-card fade-up fade-up-delay-1">
-            <img src="assets/images/themeicons/vpn.svg" alt="" class="highlight-icon" draggable="false" />
+            <img src="assets/images/themeicons/vpn.svg" alt="" class="highlight-icon" loading="lazy" draggable="false" />
             <h3>High-security VPN at global scale</h3>
             <p>Lead architect on Outline — open-source VPN deployed across iOS, Android and macOS for millions of users worldwide.</p>
           </div>
           <div class="highlight-card fade-up fade-up-delay-2">
-            <img src="assets/images/themeicons/users.svg" alt="" class="highlight-icon" draggable="false" />
+            <img src="assets/images/themeicons/users.svg" alt="" class="highlight-icon" loading="lazy" draggable="false" />
             <h3>120M+ user e-greetings platform</h3>
             <p>Owned iOS architecture and delivery of 123Greetings — one of the world's largest e-greetings apps.</p>
           </div>
           <div class="highlight-card fade-up fade-up-delay-3">
-            <img src="assets/images/themeicons/car-connect.svg" alt="" class="highlight-icon" draggable="false" />
+            <img src="assets/images/themeicons/car-connect.svg" alt="" class="highlight-icon" loading="lazy" draggable="false" />
             <h3>Connected car for Mahindra XUV400</h3>
             <p>Architected BlueSensePlus — exclusive EV companion app with Apple Watch integration.</p>
           </div>
           <div class="highlight-card fade-up fade-up-delay-4">
-            <img src="assets/images/themeicons/aboutai.svg" alt="" class="highlight-icon" draggable="false" />
+            <img src="assets/images/themeicons/aboutai.svg" alt="" class="highlight-icon" loading="lazy" draggable="false" />
             <h3>AI-native development</h3>
             <p>Integrated AI-assisted workflows across teams, improving code review efficiency and accelerating delivery cycles.</p>
           </div>
@@ -712,7 +736,7 @@
       <div class="projects-grid">
         <div class="project-card fade-up">
           <div class="project-meta">
-            <img src="assets/images/projectIcons/outline.webp" alt="Outline VPN" class="project-app-icon" draggable="false" />
+            <img src="assets/images/projectIcons/outline.webp" alt="Outline VPN" class="project-app-icon" loading="lazy" draggable="false" />
             <span class="project-scale">Millions of users</span>
           </div>
           <h3>Outline VPN</h3>
@@ -724,7 +748,7 @@
         </div>
         <div class="project-card fade-up fade-up-delay-1">
           <div class="project-meta">
-            <img src="assets/images/projectIcons/netskill.webp" alt="NetSkill" class="project-app-icon" draggable="false" />
+            <img src="assets/images/projectIcons/netskill.webp" alt="NetSkill" class="project-app-icon" loading="lazy" draggable="false" />
             <span class="project-scale">EdTech</span>
           </div>
           <h3>NetSkill</h3>
@@ -737,7 +761,7 @@
         </div>
         <div class="project-card fade-up fade-up-delay-2">
           <div class="project-meta">
-            <img src="assets/images/projectIcons/sanmarg.webp" alt="Sanmarg" class="project-app-icon" draggable="false" />
+            <img src="assets/images/projectIcons/sanmarg.webp" alt="Sanmarg" class="project-app-icon" loading="lazy" draggable="false" />
             <span class="project-scale">News & Media</span>
           </div>
           <h3>Sanmarg Daily</h3>
@@ -750,7 +774,7 @@
         </div>
         <div class="project-card fade-up fade-up-delay-3">
           <div class="project-meta">
-            <img src="assets/images/projectIcons/123g.webp" alt="123Greetings" class="project-app-icon" draggable="false" />
+            <img src="assets/images/projectIcons/123g.webp" alt="123Greetings" class="project-app-icon" loading="lazy" draggable="false" />
             <span class="project-scale">120M+ lifetime users</span>
           </div>
           <h3>123Greetings</h3>
@@ -761,7 +785,7 @@
         </div>
         <div class="project-card fade-up">
           <div class="project-meta">
-            <img src="assets/images/projectIcons/bluesense.webp" alt="BlueSensePlus" class="project-app-icon" draggable="false" />
+            <img src="assets/images/projectIcons/bluesense.webp" alt="BlueSensePlus" class="project-app-icon" loading="lazy" draggable="false" />
             <span class="project-scale">Mahindra XUV400</span>
           </div>
           <h3>BlueSensePlus</h3>
@@ -772,7 +796,7 @@
         </div>
         <div class="project-card fade-up fade-up-delay-1">
           <div class="project-meta">
-            <img src="assets/images/projectIcons/camrematics.webp" alt="CameraMatics" class="project-app-icon" draggable="false" />
+            <img src="assets/images/projectIcons/camrematics.webp" alt="CameraMatics" class="project-app-icon" loading="lazy" draggable="false" />
             <span class="project-scale">Logistics</span>
           </div>
           <h3>CameraMatics Fleet Management</h3>
@@ -866,7 +890,7 @@
       <p class="section-sub fade-up fade-up-delay-2">Deep across native and cross-platform, with architectural thinking at every layer.</p>
       <div class="skills-grid">
         <div class="skill-card fade-up">
-          <div class="skill-icon"><img src="assets/images/themeicons/ios.svg" alt="iOS Development" draggable="false" /></div>
+          <div class="skill-icon"><img src="assets/images/themeicons/ios.svg" alt="iOS Development" loading="lazy" draggable="false" /></div>
           <h3>iOS Development</h3>
           <div class="skill-tags">
             <span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">UIKit</span>
@@ -874,7 +898,7 @@
           </div>
         </div>
         <div class="skill-card fade-up fade-up-delay-1">
-          <div class="skill-icon"><img src="assets/images/themeicons/android.svg" alt="Android Development" draggable="false" /></div>
+          <div class="skill-icon"><img src="assets/images/themeicons/android.svg" alt="Android Development" loading="lazy" draggable="false" /></div>
           <h3>Android Development</h3>
           <div class="skill-tags">
             <span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span>
@@ -882,7 +906,7 @@
           </div>
         </div>
         <div class="skill-card fade-up fade-up-delay-2">
-          <div class="skill-icon"><img src="assets/images/themeicons/cross-platform.svg" alt="Cross-Platform Development — React Native, Flutter" draggable="false" /></div>
+          <div class="skill-icon"><img src="assets/images/themeicons/cross-platform.svg" alt="Cross-Platform Development — React Native, Flutter" loading="lazy" draggable="false" /></div>
           <h3>Cross-Platform</h3>
           <div class="skill-tags">
             <span class="tag">React Native</span><span class="tag">Flutter</span>
@@ -890,7 +914,7 @@
           </div>
         </div>
         <div class="skill-card fade-up fade-up-delay-3">
-          <div class="skill-icon"><img src="assets/images/themeicons/architecture.svg" alt="Mobile Architecture and Design Patterns" draggable="false" /></div>
+          <div class="skill-icon"><img src="assets/images/themeicons/architecture.svg" alt="Mobile Architecture and Design Patterns" loading="lazy" draggable="false" /></div>
           <h3>Architecture & Design</h3>
           <div class="skill-tags">
             <span class="tag">MVVM</span><span class="tag">VIPER</span><span class="tag">Clean Architecture</span>
@@ -898,7 +922,7 @@
           </div>
         </div>
         <div class="skill-card fade-up">
-          <div class="skill-icon"><img src="assets/images/themeicons/ci-cd.svg" alt="DevOps and CI/CD — GitHub Actions, Fastlane" draggable="false" /></div>
+          <div class="skill-icon"><img src="assets/images/themeicons/ci-cd.svg" alt="DevOps and CI/CD — GitHub Actions, Fastlane" loading="lazy" draggable="false" /></div>
           <h3>DevOps & CI/CD</h3>
           <div class="skill-tags">
             <span class="tag">GitHub Actions</span><span class="tag">Fastlane</span>
@@ -906,7 +930,7 @@
           </div>
         </div>
         <div class="skill-card fade-up fade-up-delay-1">
-          <div class="skill-icon"><img src="assets/images/themeicons/ai.svg" alt="AI-Assisted Development — Claude Code, Cursor, Copilot" draggable="false" /></div>
+          <div class="skill-icon"><img src="assets/images/themeicons/ai.svg" alt="AI-Assisted Development — Claude Code, Cursor, Copilot" loading="lazy" draggable="false" /></div>
           <h3>AI-Assisted Development</h3>
           <div class="skill-tags">
             <span class="tag">Claude Code</span><span class="tag">ChatGPT</span>
@@ -914,7 +938,7 @@
           </div>
         </div>
         <div class="skill-card fade-up fade-up-delay-2">
-          <div class="skill-icon"><img src="assets/images/themeicons/leader.svg" alt="Engineering Leadership and Team Delivery" draggable="false" /></div>
+          <div class="skill-icon"><img src="assets/images/themeicons/leader.svg" alt="Engineering Leadership and Team Delivery" loading="lazy" draggable="false" /></div>
           <h3>Leadership & Delivery</h3>
           <div class="skill-tags">
             <span class="tag">Team Mentoring</span><span class="tag">Pre-Sales</span>
@@ -923,7 +947,7 @@
           </div>
         </div>
         <div class="skill-card exploring fade-up fade-up-delay-3">
-          <div class="skill-icon"><img src="assets/images/themeicons/explore.svg" alt="Currently Exploring — LLM Integration, RAG, Agentic AI" draggable="false" /></div>
+          <div class="skill-icon"><img src="assets/images/themeicons/explore.svg" alt="Currently Exploring — LLM Integration, RAG, Agentic AI" loading="lazy" draggable="false" /></div>
           <h3>Currently Exploring</h3>
           <div class="exploring-label">Active learning</div>
           <div class="skill-tags">

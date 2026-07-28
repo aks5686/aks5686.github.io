@@ -1,5 +1,11 @@
 # AKS — Portfolio
 
+[![Portfolio](https://img.shields.io/badge/Portfolio-Live-e74c3c?style=flat&logo=github-pages&logoColor=white)](https://aks5686.github.io)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-aks5686-0077B5?style=flat&logo=linkedin&logoColor=white)](https://linkedin.com/in/aks5686)
+[![GitHub](https://img.shields.io/badge/GitHub-aks5686-181717?style=flat&logo=github&logoColor=white)](https://github.com/aks5686)
+[![PageSpeed](https://img.shields.io/badge/PageSpeed-Desktop%2098-brightgreen?style=flat&logo=google&logoColor=white)](https://aks5686.github.io)
+[![Open Source](https://img.shields.io/badge/Open%20Source-7%20Repos-orange?style=flat&logo=github&logoColor=white)](https://github.com/aks5686)
+
 **Mobile Technical Architect · 15+ years · iOS, Android, Flutter, React Native, Capacitor**
 
 Live at: https://aks5686.github.io
