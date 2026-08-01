@@ -1,14 +1,13 @@
 # AKS — Portfolio
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-Live-e74c3c?style=flat&logo=github-pages&logoColor=white)](https://aks5686.github.io)
+[![Tech](https://img.shields.io/badge/Built%20with-HTML5%20%7C%20CSS3%20%7C%20JS-e34c26?style=flat&logo=html5&logoColor=white)](https://aks5686.github.io)
+[![Firebase](https://img.shields.io/badge/Firebase-Firestore-FFCA28?style=flat&logo=firebase&logoColor=white)](https://aks5686.github.io)
+[![GA4](https://img.shields.io/badge/Analytics-GA4-E37400?style=flat&logo=googleanalytics&logoColor=white)](https://aks5686.github.io)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-aks5686-0077B5?style=flat&logo=linkedin&logoColor=white)](https://linkedin.com/in/aks5686)
 [![GitHub](https://img.shields.io/badge/GitHub-aks5686-181717?style=flat&logo=github&logoColor=white)](https://github.com/aks5686)
 [![PageSpeed](https://img.shields.io/badge/PageSpeed-Mobile%2087%20%7C%20Desktop%2097-brightgreen?style=flat&logo=google&logoColor=white)](https://aks5686.github.io)
 [![Open Source](https://img.shields.io/badge/Open%20Source-8%20Repos-orange?style=flat&logo=github&logoColor=white)](https://github.com/Syzygy-Hub)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Tech](https://img.shields.io/badge/Built%20with-HTML5%20%7C%20CSS3%20%7C%20JS-e34c26?style=flat&logo=html5&logoColor=white)](https://aks5686.github.io)
-[![Firebase](https://img.shields.io/badge/Firebase-Firestore-FFCA28?style=flat&logo=firebase&logoColor=white)](https://aks5686.github.io)
-[![GA4](https://img.shields.io/badge/Analytics-GA4-E37400?style=flat&logo=googleanalytics&logoColor=white)](https://aks5686.github.io)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/aks5686/aks5686.github.io/main/assets/images/cover/AKS-LinkedIn-Cover.webp">
@@ -19,11 +18,13 @@
 
 Live at: https://aks5686.github.io
 
+Also home to links into **[Syzygy](https://github.com/Syzygy-Hub)** — a cross-platform mobile UI/tooling ecosystem I designed and maintain, spanning iOS, Android, React Native, and Flutter (see [Open Source](#open-source--syzygy) below).
+
 ---
 
 ## About
 
-Personal portfolio site for AKS - Ayush Kumar Sethi — Mobile Technical Architect with 15+ years building iOS, Android, React Native, Flutter and Capacitor apps used by millions globally.
+Personal portfolio site for Ayush Kumar Sethi — Mobile Technical Architect with 15+ years building iOS, Android, React Native, Flutter and Capacitor apps used by millions globally.
 
 Built with vanilla HTML, CSS and JavaScript. Hosted on GitHub Pages.
 
