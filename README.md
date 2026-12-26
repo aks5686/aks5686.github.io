@@ -1,7 +1,6 @@
 # AKS — Portfolio
 
 [![Tech](https://img.shields.io/badge/Built%20with-HTML5%20%7C%20CSS3%20%7C%20JS-e34c26?style=flat&logo=html5&logoColor=white)](https://aks5686.github.io)
-[![Firebase](https://img.shields.io/badge/Firebase-Firestore-FFCA28?style=flat&logo=firebase&logoColor=white)](https://aks5686.github.io)
 [![GA4](https://img.shields.io/badge/Analytics-GA4-E37400?style=flat&logo=googleanalytics&logoColor=white)](https://aks5686.github.io)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-aks5686-0077B5?style=flat&logo=linkedin&logoColor=white)](https://linkedin.com/in/aks5686)
 [![GitHub](https://img.shields.io/badge/GitHub-aks5686-181717?style=flat&logo=github&logoColor=white)](https://github.com/aks5686)
@@ -32,8 +31,8 @@ Built with vanilla HTML, CSS and JavaScript. Hosted on GitHub Pages, with a copy
 ## Tech Stack
 
 - HTML5 / CSS3 / Vanilla JS
-- Bricolage Grotesque + DM Sans (Google Fonts)
-- Firebase Firestore (contact form)
+- Archivo + DM Sans (Google Fonts)
+- Cloudflare Pages Function + Resend (contact form, `functions/api/contact.js`)
 - Google Analytics 4
 - WebGL (hero animation)
 - GitHub Pages and Cloudflare Pages (hosting)

@@ -8,15 +8,12 @@
   var smooth = function (t) { return t * t * (3 - 2 * t); };
 
   // ---- Hero and intro ----
-  // The intro plays once per visit: a coral point circles the name, then grows into the sun.
+  // The intro plays on every visit and refresh: a coral point circles the name, then grows into the sun.
   var hero = $('.hero'), sun = window.Sun && window.Sun($('.sun'), reduce, root.classList.contains('intro-on') ? { x: 0, y: 0, r: 0.0001, heat: 0 } : null);
   if (!sun) root.classList.add('no-gl');
-  var KEY = 'aks-intro', played = true;
-  try { played = sessionStorage.getItem(KEY) === '1'; } catch (e) { /* storage blocked: skip the intro */ }
   function arrive() { root.classList.remove('intro-on'); root.classList.add('ready'); if (sun) { sun.pos = null; sun.onframe = null; } }
-  if (sun && !reduce && !played && window.scrollY < 10 && !location.hash) {
-    try { sessionStorage.setItem(KEY, '1'); } catch (e) { /* ignore */ }
-    root.classList.add('intro-on');
+  if (sun && root.classList.contains('intro-on')) {
+    window.scrollTo(0, 0);
     var begin = 0, ORBIT = 2300, GROW = 1500, wait = setTimeout(arrive, 6500);
     var end = function () { clearTimeout(wait); ['click', 'keydown', 'wheel', 'touchmove'].forEach(function (k) { window.removeEventListener(k, end); }); arrive(); };
     ['click', 'keydown', 'wheel', 'touchmove'].forEach(function (k) { window.addEventListener(k, end, { passive: true }); });
@@ -100,27 +97,9 @@
   var copy = $('#copyLinkBtn');
   copy.addEventListener('click', function () { navigator.clipboard.writeText('https://aks5686.github.io').then(function () { copy.textContent = 'Copied'; setTimeout(function () { copy.textContent = 'Copy link'; }, 2200); }); });
 
-  // ---- Contact form: Firebase loads when someone starts to use the form ----
-  var firebaseConfig = {
-    apiKey: 'AIzaSyAEo3lO4-7DFRot1-UyAYZ6ox8SWHf1ZOU',
-    authDomain: 'aks---portfolio.firebaseapp.com',
-    projectId: 'aks---portfolio',
-    storageBucket: 'aks---portfolio.firebasestorage.app',
-    messagingSenderId: '923068660133',
-    appId: '1:923068660133:web:206c9a04ec2cd847a3504c',
-    measurementId: 'G-RE6WRLKR2F'
-  };
-  var ready = null;
-  function script(src) { return new Promise(function (ok, no) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
-  function db() {
-    ready = ready || script('https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js')
-      .then(function () { return script('https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js'); })
-      .then(function () { if (!firebase.apps.length) firebase.initializeApp(firebaseConfig); return firebase.firestore(); })
-      .catch(function (e) { ready = null; throw e; });
-    return ready;
-  }
+  // ---- Contact form: sent by the function in functions/api/contact.js, on both copies of the site ----
+  var MAILER = location.hostname === 'aks5686.pages.dev' ? '/api/contact' : 'https://aks5686.pages.dev/api/contact';
   var form = $('#contactForm'), note = $('#formFeedback'), send = $('#submitBtn');
-  form.addEventListener('focusin', function () { db().catch(function () { /* shown on send */ }); }, { once: true });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var f = { name: $('#name'), email: $('#email'), message: $('#message') };
@@ -128,9 +107,10 @@
     Object.keys(f).forEach(function (k) { f[k].classList.toggle('error', bad.indexOf(k) >= 0); f[k].setAttribute('aria-invalid', String(bad.indexOf(k) >= 0)); });
     if (bad.length) { note.className = 'form-feedback error'; note.textContent = bad[0] === 'email' && f.email.value.trim() ? 'Check the email address. It should look like name@company.com.' : 'Fill in your ' + bad.join(', ').replace(/, ([^,]*)$/, ' and $1') + ' to send this.'; f[bad[0]].focus(); return; }
     send.disabled = true; send.textContent = 'Sending…'; note.textContent = '';
-    db().then(function (d) {
-      return d.collection('contacts').add({ name: f.name.value.trim(), email: f.email.value.trim(), message: f.message.value.trim(), timestamp: firebase.firestore.FieldValue.serverTimestamp() });
-    }).then(function () { note.className = 'form-feedback success'; note.textContent = 'Message sent. I’ll get back to you soon.'; form.reset(); })
+    fetch(MAILER, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: f.name.value.trim(), email: f.email.value.trim(), message: f.message.value.trim(), website: $('#website').value })
+    }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); }).then(function () { note.className = 'form-feedback success'; note.textContent = 'Message sent. I’ll get back to you soon.'; form.reset(); })
       .catch(function () { note.className = 'form-feedback error'; note.textContent = 'The message didn’t send. Please email me at aks5686@gmail.com instead.'; })
       .then(function () { send.disabled = false; send.textContent = 'Send message'; });
   });
