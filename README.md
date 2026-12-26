@@ -32,7 +32,7 @@ Built with vanilla HTML, CSS and JavaScript. Hosted on GitHub Pages, with a copy
 ## Tech Stack
 
 - HTML5 / CSS3 / Vanilla JS
-- Syne + DM Sans (Google Fonts)
+- Bricolage Grotesque + DM Sans (Google Fonts)
 - Firebase Firestore (contact form)
 - Google Analytics 4
 - WebGL (hero animation)
