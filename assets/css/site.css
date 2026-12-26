@@ -1,7 +1,7 @@
 /* Ayush Kumar Sethi. One coral sun, and everything else in orbit around it. */
 :root {
   --coral: #e74c3c; --coal: #111110; --paper: #fafaf7; --ink: #161513; --soft: #5a564f; --rule: #dcd7cc;
-  --head: "Gasoek One", "Arial Black", sans-serif; --hw: 400; --case: none; --track: -.02em; --size: 1; --lead: .92; --char: .66; /* the display font and how it is set */ --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --head: "Unbounded", "Arial Black", sans-serif; --hw: 900; --case: none; --track: -.05em; --size: .8; --lead: .98; --char: .86; /* the display font and how it is set */ --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --ease: cubic-bezier(.22, 1, .36, 1); --top: light;
 }
 @media (prefers-color-scheme: dark) { :root { --paper: #161513; --ink: #f4f0ea; --soft: #b1aba1; --rule: #35322d; } }
@@ -33,7 +33,7 @@ img { max-width: 100%; }
 .sun { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .no-gl .sun, html:not(.js) .sun { inset: auto; right: -14vmin; top: 6vmin; width: 104vmin; height: 104vmin; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #ffb489, #e74c3c 42%, #6d120b 92%); }
 .hero-in { position: relative; align-self: flex-end; padding: 7rem clamp(1.25rem, 5vw, 5rem) clamp(2.5rem, 7vh, 5rem); }
-.hero h1 { font-size: calc(clamp(4rem, 12vw, 14rem) * var(--size)); max-width: 6.2em; line-height: var(--lead); }
+.hero h1 { font-size: calc(clamp(4rem, 12vw, 14rem) * var(--size)); max-width: 9em; line-height: var(--lead); }
 .hero h1 em { font-style: normal; color: #ffb08f; }
 .hero-sub { font-size: clamp(1.1rem, 1.4vw, 1.3rem); max-width: 34em; margin: 1.6rem 0 0; }
 .hero .btn.solid { background: #fff; border-color: #fff; color: #111; } .hero .btn:hover { background: var(--coral); border-color: var(--coral); color: #111; }
@@ -133,4 +133,5 @@ img { max-width: 100%; }
 .intro-skip { display: none; position: absolute; right: 1.2rem; bottom: 1.2rem; font: 600 1rem var(--body); color: #d9d2c8; background: none; border: 0; padding: .8rem 1rem; cursor: pointer; } .intro-skip:hover { color: #fff; }
 .intro-on:not(.ready) .intro-skip { display: block; }
 .nw { white-space: nowrap; }
+.syz h2 + .lead { margin-top: 2.6rem; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }

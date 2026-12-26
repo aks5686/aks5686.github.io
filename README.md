@@ -31,7 +31,7 @@ Built with vanilla HTML, CSS and JavaScript. Hosted on GitHub Pages, with a copy
 ## Tech Stack
 
 - HTML5 / CSS3 / Vanilla JS
-- Gasoek One + DM Sans (Google Fonts)
+- Unbounded + DM Sans (Google Fonts)
 - Cloudflare Pages Function + Resend (contact form, `functions/api/contact.js`)
 - Google Analytics 4
 - WebGL (hero animation)
