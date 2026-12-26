@@ -16,17 +16,17 @@
   <link id="favicon-16" rel="icon" type="image/png" sizes="16x16" href="assets/images/icon-set/light/A-16.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/images/icon-set/light/A-180.png" />
   <title>Ayush Kumar Sethi — Mobile Technical Architect</title>
-  <meta name="description" content="Mobile Technical Architect with 15+ years building iOS, Android, React Native and Flutter apps used by millions globally." />
+  <meta name="description" content="Mobile Technical Architect with 16+ years building iOS, Android, React Native and Flutter apps used by millions globally." />
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://aks5686.github.io" />
   <meta property="og:title" content="Ayush Kumar Sethi — Mobile Technical Architect" />
-  <meta property="og:description" content="Mobile Technical Architect with 15+ years building iOS, Android, React Native and Flutter apps used by millions globally." />
+  <meta property="og:description" content="Mobile Technical Architect with 16+ years building iOS, Android, React Native and Flutter apps used by millions globally." />
   <meta property="og:image" content="https://aks5686.github.io/assets/images/cover/AKS-OG-Social.png" />
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Ayush Kumar Sethi — Mobile Technical Architect" />
-  <meta name="twitter:description" content="Mobile Technical Architect with 15+ years building iOS, Android, React Native and Flutter apps used by millions globally." />
+  <meta name="twitter:description" content="Mobile Technical Architect with 16+ years building iOS, Android, React Native and Flutter apps used by millions globally." />
   <meta name="twitter:image" content="https://aks5686.github.io/assets/images/cover/AKS-OG-Social.png" />
   <link rel="canonical" href="https://aks5686.github.io" />
   <link rel="manifest" href="/manifest.json" />
@@ -46,8 +46,8 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,700..900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,700..900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" /></noscript>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Gasoek+One&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Gasoek+One&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" /></noscript>
   <link rel="stylesheet" href="assets/css/site.css" />
   <script>
     // Decide before the first paint, so the page never flashes ahead of the intro.
@@ -58,7 +58,7 @@
       if (matchMedia('(prefers-reduced-motion: reduce)').matches || (location.hash && !(nav && nav.type === 'reload'))) return;
       r.className = 'js intro-on';
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; // start at the top
-      setTimeout(function () { r.classList.remove('intro-on'); r.classList.add('ready'); }, 8000);
+      setTimeout(function () { r.classList.remove('intro-on'); r.classList.add('ready'); }, 12000);
     })(document.documentElement);
   </script>
 </head>
@@ -87,9 +87,10 @@
   <section class="hero">
     <canvas class="sun" aria-hidden="true"></canvas>
     <div class="intro" aria-hidden="true"><p class="intro-name">Ayush Kumar Sethi</p><p class="intro-role">Mobile Technical Architect</p></div>
+    <button class="intro-skip" type="button">Skip</button>
     <div class="hero-in">
-      <h1>Shipped to <em>millions.</em></h1>
-      <p class="hero-sub">I’m Ayush Kumar Sethi, a mobile technical architect. For 15 years I’ve designed, built and shipped apps for iOS, Android, React Native and Flutter.</p>
+      <h1><span class="nw">Shipped to</span> <em>millions.</em></h1>
+      <p class="hero-sub">I’m Ayush Kumar Sethi, a mobile technical architect. For <span data-years>16</span> years I’ve designed, built and shipped apps for iOS, Android, React Native and Flutter.</p>
       <p class="cta"><a class="btn solid" href="#work">See the work</a><a class="btn" href="assets/files/CV-AKS.pdf" download>Download CV</a></p>
     </div>
   </section>
@@ -97,7 +98,7 @@
   <section class="about" id="about">
     <div class="wrap">
       <h2 class="sr-only">About</h2>
-      <p class="big">15 years. 30+ apps. One of them has been used by more than <b>120 million people.</b></p>
+      <p class="big"><span data-years>16</span> years. 30+ apps. One of them has been used by more than <b>120 million people.</b></p>
       <div class="about-cols">
         <p>I design how an app holds together, then stay to build it and ship it. That has meant a VPN that people rely on for privacy, the companion app for an electric car, a daily newspaper and a fleet of company vehicles.</p>
         <p>I lead teams, win projects and write code. AI tools like Claude Code are part of my daily work, with specifications, tests and review around them, so the speed doesn’t cost quality.</p>
@@ -271,7 +272,7 @@
   </main>
 
   <footer class="wrap foot">
-    <p>© 2026 Ayush Kumar Sethi · Built with Care</p>
+    <p>© <span data-year>2026</span> Ayush Kumar Sethi · Built with Care</p>
     <p class="share"><a href="https://www.linkedin.com/sharing/share-offsite/?url=https://aks5686.github.io" target="_blank" rel="noopener">Share on LinkedIn</a><a href="https://wa.me/?text=Check%20out%20Ayush%27s%20portfolio%3A%20https%3A%2F%2Faks5686.github.io" target="_blank" rel="noopener">Share on WhatsApp</a><button type="button" id="copyLinkBtn">Copy link</button></p>
   </footer>
   <script src="assets/js/sun.js" defer></script>

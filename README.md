@@ -12,7 +12,7 @@
   <img src="https://raw.githubusercontent.com/aks5686/aks5686.github.io/main/assets/images/cover/AKS-LinkedIn-Cover-Light.webp" alt="AKS Portfolio" width="100%">
 </picture>
 
-**Mobile Technical Architect · 15+ years · iOS, Android, React Native, Flutter, Capacitor**
+**Mobile Technical Architect · 16+ years · iOS, Android, React Native, Flutter, Capacitor**
 
 Live at: https://aks5686.github.io
 
@@ -22,7 +22,7 @@ It links to **[Syzygy](https://syzygy-hub.github.io)**, the open-source mobile f
 
 ## About
 
-Personal portfolio site for Ayush Kumar Sethi — Mobile Technical Architect with 15+ years building iOS, Android, React Native, Flutter and Capacitor apps used by millions globally.
+Personal portfolio site for Ayush Kumar Sethi — Mobile Technical Architect with 16+ years building iOS, Android, React Native, Flutter and Capacitor apps used by millions globally.
 
 Built with vanilla HTML, CSS and JavaScript. Hosted on GitHub Pages, with a copy on Cloudflare Pages. The sun in the hero is a small WebGL shader (`assets/js/sun.js`), with no libraries.
 
@@ -31,7 +31,7 @@ Built with vanilla HTML, CSS and JavaScript. Hosted on GitHub Pages, with a copy
 ## Tech Stack
 
 - HTML5 / CSS3 / Vanilla JS
-- Archivo + DM Sans (Google Fonts)
+- Gasoek One + DM Sans (Google Fonts)
 - Cloudflare Pages Function + Resend (contact form, `functions/api/contact.js`)
 - Google Analytics 4
 - WebGL (hero animation)

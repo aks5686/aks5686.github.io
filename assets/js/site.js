@@ -8,26 +8,31 @@
   var smooth = function (t) { return t * t * (3 - 2 * t); };
 
   // ---- Hero and intro ----
-  // The intro plays on every visit and refresh: a coral point circles the name, then grows into the sun.
+  // The intro plays on every visit and refresh: see the timings below.
   var hero = $('.hero'), sun = window.Sun && window.Sun($('.sun'), reduce, root.classList.contains('intro-on') ? { x: 0, y: 0, r: 0.0001, heat: 0 } : null);
   if (!sun) root.classList.add('no-gl');
   function arrive() { root.classList.remove('intro-on'); root.classList.add('ready'); if (sun) { sun.pos = null; sun.onframe = null; } }
   if (sun && root.classList.contains('intro-on')) {
     window.scrollTo(0, 0);
-    var begin = 0, ORBIT = 2300, GROW = 1500, wait = setTimeout(arrive, 6500);
-    var end = function () { clearTimeout(wait); ['click', 'keydown', 'wheel', 'touchmove'].forEach(function (k) { window.removeEventListener(k, end); }); arrive(); };
-    ['click', 'keydown', 'wheel', 'touchmove'].forEach(function (k) { window.addEventListener(k, end, { passive: true }); });
+    // 7 seconds: the stars come out, a coral spark circles the name twice, then we travel towards
+    // it until it fills the sky as the sun.
+    var begin = 0, STARS = 700, ORBIT = 4600, GROW = 2400, END = ORBIT + GROW, wait = setTimeout(arrive, END + 3000);
+    var inOut = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+    var keys = ['click', 'keydown', 'wheel', 'touchmove'];
+    var end = function () { clearTimeout(wait); keys.forEach(function (k) { window.removeEventListener(k, end); }); arrive(); };
+    keys.forEach(function (k) { window.addEventListener(k, end, { passive: true }); });
     sun.onframe = function (now) {
       begin = begin || now;
-      var t = now - begin, r = hero.clientWidth / hero.clientHeight, rx = r > 1 ? Math.min(0.62, r * 0.36) : 0.42, ry = r > 1 ? 0.21 : 0.24;
-      var a = -2.5 + smooth(clamp(t / ORBIT, 0, 1)) * 7.6, near = 0.5 - 0.5 * Math.sin(a);
-      var from = { x: Math.cos(a) * rx, y: Math.sin(a) * ry, r: 0.012 + 0.016 * near, heat: 0.7 }, h = sun.home();
+      var t = now - begin, r = hero.clientWidth / hero.clientHeight, rx = r > 1 ? Math.min(0.66, r * 0.38) : 0.43, ry = r > 1 ? 0.23 : 0.27;
+      var turn = clamp((t - STARS) / (ORBIT - STARS), 0, 1), a = -2.4 + (turn * 0.55 + smooth(turn) * 0.45) * 13.4, near = 0.5 - 0.5 * Math.sin(a);
+      var lit = smooth(clamp((t - STARS * 0.6) / 700, 0, 1));
+      var from = { x: Math.cos(a) * rx, y: Math.sin(a) * ry, r: (0.010 + 0.017 * near) * lit + 0.0001, heat: 0.75 * lit, star: smooth(clamp(t / 1300, 0, 1)), travel: 0.35 * t / ORBIT, orbit: [rx, ry, a, 0.9 * lit] }, h = sun.home();
       if (t > ORBIT) {
-        var k = ease(clamp((t - ORBIT) / GROW, 0, 1));
-        from = { x: from.x + (h.x - from.x) * k, y: from.y + (h.y - from.y) * k, r: from.r + (h.r - from.r) * k, heat: 0.7 + 0.3 * k };
+        var k = inOut(clamp((t - ORBIT) / GROW, 0, 1));
+        from = { x: from.x + (h.x - from.x) * k, y: from.y + (h.y - from.y) * k, r: from.r + (h.r - from.r) * k, heat: 0.75 + 0.25 * k, star: 1, travel: 0.35 + (h.travel - 0.35) * k, orbit: [rx, ry, a, 0.9 * Math.max(0, 1 - (t - ORBIT) / 500)] };
         root.classList.add('intro-out');
-        if (t > ORBIT + GROW * 0.45) root.classList.add('ready');
-        if (t > ORBIT + GROW) end();
+        if (t > ORBIT + GROW * 0.62) root.classList.add('ready');
+        if (t > END) end();
       }
       if (sun.onframe) sun.pos = from;
     };
@@ -87,6 +92,13 @@
   addEventListener('scroll', ask, { passive: true }); addEventListener('resize', relay); addEventListener('load', relay);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(relay);
   layPath(); update();
+
+  // ---- Numbers that keep themselves up to date ----
+  // The page carries today's values for readers without JavaScript; these take over each year.
+  var now = new Date();
+  var years = now.getFullYear() - 2010 - (now.getMonth() < 10 ? 1 : 0); // first job: November 2010
+  $$('[data-years]').forEach(function (e) { e.textContent = years; });
+  $$('[data-year]').forEach(function (e) { e.textContent = now.getFullYear(); });
 
   // ---- Favicon follows the browser theme ----
   var mq = window.matchMedia('(prefers-color-scheme: dark)');
