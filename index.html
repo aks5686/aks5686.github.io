@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-design="home">
+<html lang="en">
 <head>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q4SKCVK2SE"></script>
@@ -11,64 +11,281 @@
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0c0b0b" />
   <meta name="color-scheme" content="dark" />
-  <meta name="theme-color" content="#050404" />
   <link id="favicon-32" rel="icon" type="image/png" sizes="32x32" href="assets/images/icon-set/dark/A-32.png" />
   <link id="favicon-16" rel="icon" type="image/png" sizes="16x16" href="assets/images/icon-set/dark/A-16.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/images/icon-set/light/A-180.png" />
   <title>Ayush Kumar Sethi — Mobile Technical Architect</title>
-  <meta name="description" content="Ayush Kumar Sethi makes phone apps used by millions. 16+ years taking apps for iPhone and Android from first idea to the app stores." />
+  <meta name="description" content="Ayush Kumar Sethi makes phone apps used by millions of people. 16+ years taking apps for iPhone and Android from first idea to the app stores." />
+  <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://aks5686.github.io" />
   <meta property="og:title" content="Ayush Kumar Sethi — Mobile Technical Architect" />
-  <meta property="og:description" content="Ayush Kumar Sethi makes phone apps used by millions. 16+ years taking apps for iPhone and Android from first idea to the app stores." />
+  <meta property="og:description" content="Ayush Kumar Sethi makes phone apps used by millions of people. 16+ years taking apps for iPhone and Android from first idea to the app stores." />
   <meta property="og:image" content="https://aks5686.github.io/assets/images/cover/AKS-OG-Social.png" />
+  <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ayush Kumar Sethi — Mobile Technical Architect" />
+  <meta name="twitter:description" content="Ayush Kumar Sethi makes phone apps used by millions of people. 16+ years taking apps for iPhone and Android from first idea to the app stores." />
+  <meta name="twitter:image" content="https://aks5686.github.io/assets/images/cover/AKS-OG-Social.png" />
   <link rel="canonical" href="https://aks5686.github.io" />
   <link rel="manifest" href="/manifest.json" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ayush Kumar Sethi","jobTitle":"Mobile Technical Architect","url":"https://aks5686.github.io","worksFor":{"@type":"Organization","name":"TutorCloud"},"sameAs":["https://www.linkedin.com/in/aks5686/","https://github.com/aks5686"]}</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Ayush Kumar Sethi",
+    "jobTitle": "Mobile Technical Architect",
+    "url": "https://aks5686.github.io",
+    "worksFor": { "@type": "Organization", "name": "TutorCloud" },
+    "sameAs": [
+      "https://www.linkedin.com/in/aks5686/",
+      "https://github.com/aks5686"
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Albert+Sans:wght@400;500;600&display=swap" />
-  <link rel="stylesheet" href="assets/themes/common.css" />
-  <link rel="stylesheet" href="assets/themes/home.css" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Michroma&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Michroma&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="assets/css/site.css" />
   <script>
-    // Black before the first paint, so the intro always starts in the dark.
+    // Decide before the first paint, so the page never flashes ahead of the intro.
     (function (r) {
-      r.classList.add('js');
+      var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      r.className = still ? 'js still ready' : 'js';
+      // It plays on every visit and refresh, except when a link points at a section of the page.
       var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches || (location.hash && !(nav && nav.type === 'reload'))) { r.classList.add('ready'); return; }
-      r.classList.add('intro-on');
-      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-      setTimeout(function () { r.classList.remove('intro-on'); r.classList.add('ready'); }, 12000);
+      if (still || (location.hash && !(nav && nav.type === 'reload'))) { r.classList.add('ready'); return; }
+      r.className = 'js intro-on';
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; // start at the top
+      setTimeout(function () { r.classList.remove('intro-on'); r.classList.add('ready'); }, 9000);
     })(document.documentElement);
   </script>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Federant&text=%20MTacehimn&display=swap" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&text=%20DTcehilrt&display=swap" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+DW+Pica+SC&text=%20OTehry&display=swap" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&text=%20STehimp&display=swap" />
 </head>
 <body>
-  <a class="skip" href="#doors">Skip to the designs</a>
+  <a class="skip" href="#main">Skip to content</a>
+  <svg style="display:none" aria-hidden="true">
+    <symbol id="icon-github" viewBox="0 0 16 16">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+    </symbol>
+  </svg>
+
+  <canvas class="sky" aria-hidden="true"></canvas>
+  <div class="intro" aria-hidden="true"><i style="--k:3"></i><i style="--k:2"></i><i style="--k:1"></i><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><b></b></div>
   <button class="intro-skip" type="button">Skip</button>
-  <main>
-    <header class="intro-head">
-      <h1><span class="name">Ayush Kumar Sethi</span> Shipped to <em>millions.</em></h1>
-      <p>I make phone apps, and have for <span data-years>16</span> years. Pick a door to look around.</p>
-    </header>
-    <div class="spark" aria-hidden="true"></div>
-    <ul class="doors" id="doors">
-      <li style="--i:0"><a href="time-machine.html" data-id="time"><img src="assets/themes/doors/time.webp" alt="" width="900" height="1200" /><span class="door-text"><span class="door-name">The Time Machine</span><span class="door-line">Brass, glass and a lever that takes you through the years.</span></span></a></li>
-      <li style="--i:1"><a href="derelict.html" data-id="derelict"><img src="assets/themes/doors/derelict.webp" alt="" width="900" height="1200" /><span class="door-text"><span class="door-name">The Derelict</span><span class="door-line">A silent ship, one torch, and something on the tracker.</span></span></a></li>
-      <li style="--i:2"><a href="hyperspace.html" data-id="hyper"><img src="assets/themes/doors/hyper.webp" alt="" width="900" height="1200" /><span class="door-text"><span class="door-name">Hyperspace</span><span class="door-line">Jump from world to world. Every app is a planet.</span></span></a></li>
-      <li style="--i:3"><a href="orrery.html" data-id="orrery"><img src="assets/themes/doors/orrery.webp" alt="" width="900" height="1200" /><span class="door-text"><span class="door-name">The Orrery</span><span class="door-line">A clockwork solar system that turns as you read.</span></span></a></li>
-      <li style="--i:4"><a href="time-ship.html" data-id="ship"><img src="assets/themes/doors/ship.webp" alt="" width="900" height="1200" /><span class="door-text"><span class="door-name">The Time Ship</span><span class="door-line">All of it at once: brass console, battered hull, stars outside.</span></span></a></li>
-    </ul>
+
+  <header class="top" id="top">
+    <a class="me" href="#top">Ayush Kumar Sethi</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="#work">Apps</a>
+      <a href="#syzygy">Open source</a>
+      <a href="#experience">Career</a>
+      <a href="#skills">Skills</a>
+      <a href="assets/files/CV-AKS.pdf" download>CV</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+  <section class="hero">
+    <div class="hero-in">
+      <h1><span class="nw">Small screens.</span> <em class="nw">Big worlds.</em></h1>
+      <p class="hero-sub">I’m Ayush Kumar Sethi, and I make phone apps. In <span data-years>16</span> years I’ve helped put them in the hands of millions of people.</p>
+      <p class="cta"><a class="btn solid" href="#work">See the apps</a><a class="btn" href="assets/files/CV-AKS.pdf" download>Download CV</a></p>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap">
+      <h2 class="sr-only">About</h2>
+      <p class="big">One app I worked on has reached <b>120 million people.</b></p>
+      <div class="about-cols">
+        <p>Another helps people stay private online. Another talks to an electric car. My job is to work out how an app like that should fit together, build it, and get it safely onto your phone.</p>
+        <p>I lead teams, help win projects and still write the code myself. I use AI tools every day to move faster, and I check their work as carefully as anyone else’s.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="work" id="work" aria-labelledby="work-h">
+    <div class="wrap work-head"><h2 id="work-h">Every app is a world of its own.</h2></div>
+    <div class="worlds"><div class="stage">
+      <article class="world w-outline" style="--n:7" data-c1="0.02,0.16,0.15" data-c2="0.18,0.72,0.62" data-ring="0" data-seed="2.2">
+        <div class="world-in">
+          <div class="seat" aria-hidden="true"><div class="orbit"><i class="dial"></i><span class="moon" style="--a:-40deg"><b>iPhone</b></span><span class="moon" style="--a:80deg"><b>Android</b></span><span class="moon" style="--a:200deg"><b>macOS</b></span></div></div>
+          <div class="world-text">
+            <h3><img src="assets/images/projectIcons/outline.webp" alt="" width="400" height="400" loading="lazy" draggable="false" />Outline</h3>
+            <p class="scale">Millions of people use it</p>
+            <p>Helps people use the internet privately, even in places where it is watched or blocked. This kind of app is called a VPN.</p>
+            <p class="role">I led the app team at Teon.</p>
+            <p class="links"><a href="https://itunes.apple.com/us/app/outline-app/id1356177741" target="_blank" rel="noopener">App Store<span class="sr-only"> for Outline</span></a><a href="https://play.google.com/store/apps/details?id=org.outline.android.client" target="_blank" rel="noopener">Google Play<span class="sr-only"> for Outline</span></a></p>
+            <p class="tech">iPhone, Android and Mac. TypeScript, Swift, Kotlin.</p>
+          </div>
+        </div>
+      </article>
+      <article class="world w-netskill" style="--n:8" data-c1="0.12,0.06,0.30" data-c2="0.56,0.42,0.95" data-ring="1" data-seed="3.4">
+        <div class="world-in">
+          <div class="seat" aria-hidden="true"><div class="orbit"><i class="dial"></i><span class="moon" style="--a:-40deg"><b>iPhone</b></span><span class="moon" style="--a:140deg"><b>Android</b></span></div></div>
+          <div class="world-text">
+            <h3><img src="assets/images/projectIcons/netskill.webp" alt="" width="400" height="400" loading="lazy" draggable="false" />NetSkill</h3>
+            <p class="scale">Training at work, made into a game</p>
+            <p>Staff learn in short lessons and collect points as they go, so it feels less like homework.</p>
+            <p class="role">I was the technical lead, at GoodWorkLabs.</p>
+            <p class="links"><a href="https://www.netskill.com/" target="_blank" rel="noopener">Website<span class="sr-only"> for NetSkill</span></a><a href="https://apps.apple.com/au/app/netskill-learner-app/id6503343647" target="_blank" rel="noopener">App Store<span class="sr-only"> for NetSkill</span></a><a href="https://play.google.com/store/apps/details?id=com.netskill.app" target="_blank" rel="noopener">Google Play<span class="sr-only"> for NetSkill</span></a></p>
+            <p class="tech">iPhone and Android. React Native.</p>
+          </div>
+        </div>
+      </article>
+      <article class="world w-bluesense" style="--n:13" data-c1="0.02,0.08,0.26" data-c2="0.25,0.56,0.98" data-ring="0" data-seed="5.6">
+        <div class="world-in">
+          <div class="seat" aria-hidden="true"><div class="orbit"><i class="dial"></i><span class="moon" style="--a:-40deg"><b>iPhone</b></span><span class="moon" style="--a:140deg"><b>Watch</b></span></div></div>
+          <div class="world-text">
+            <h3><img src="assets/images/projectIcons/bluesense.webp" alt="" width="400" height="400" loading="lazy" draggable="false" />BlueSensePlus</h3>
+            <p class="scale">In touch with 10,000+ electric cars</p>
+            <p>Owners of the Mahindra XUV400 can check on their car and control it from a phone or a watch.</p>
+            <p class="role">I was the architect, at GoodWorkLabs.</p>
+            <p class="links"><a href="https://apps.apple.com/in/app/bluesenseplus-app-xuv400/id6443952494" target="_blank" rel="noopener">App Store<span class="sr-only"> for BlueSensePlus</span></a></p>
+            <p class="tech">iPhone and Apple Watch.</p>
+          </div>
+        </div>
+      </article>
+      <article class="world w-greetings" style="--n:12" data-c1="0.36,0.04,0.10" data-c2="1.0,0.45,0.42" data-ring="1" data-seed="7.1">
+        <div class="world-in">
+          <div class="seat" aria-hidden="true"><div class="orbit"><i class="dial"></i><span class="moon" style="--a:-40deg"><b>iPhone</b></span></div></div>
+          <div class="world-text">
+            <h3><img src="assets/images/projectIcons/123g.webp" alt="" width="400" height="400" loading="lazy" draggable="false" />123Greetings</h3>
+            <p class="scale">120 million people over its lifetime</p>
+            <p>Greeting cards from your phone, for birthdays, festivals and everything in between. New adverts I added raised the app’s ad income by 30% in three months.</p>
+            <p class="role">I led the iPhone app, at Intrasoft.</p>
+            <p class="links"><a href="https://apps.apple.com/in/app/greeting-cards-wishes/id718873921" target="_blank" rel="noopener">App Store<span class="sr-only"> for 123Greetings</span></a></p>
+            <p class="tech">iPhone.</p>
+          </div>
+        </div>
+      </article>
+      <article class="world w-sanmarg" style="--n:7" data-c1="0.36,0.12,0.02" data-c2="1.0,0.64,0.24" data-ring="0" data-seed="8.8">
+        <div class="world-in">
+          <div class="seat" aria-hidden="true"><div class="orbit"><i class="dial"></i><span class="moon" style="--a:-40deg"><b>iPhone</b></span><span class="moon" style="--a:140deg"><b>Android</b></span></div></div>
+          <div class="world-text">
+            <h3><img src="assets/images/projectIcons/sanmarg.webp" alt="" width="400" height="400" loading="lazy" draggable="false" />Sanmarg</h3>
+            <p class="scale">The morning paper, in your pocket</p>
+            <p>One of India’s leading Hindi newspapers, with news alerts and the printed paper on your screen. You can keep reading without a signal.</p>
+            <p class="role">I was the mobile architect.</p>
+            <p class="links"><a href="https://sanmarg.in/" target="_blank" rel="noopener">Website<span class="sr-only"> for Sanmarg</span></a><a href="https://apps.apple.com/in/app/sanmarg-hindi-daily/id6478143397" target="_blank" rel="noopener">App Store<span class="sr-only"> for Sanmarg</span></a><a href="https://play.google.com/store/apps/details?id=com.sanmarg.android.v1" target="_blank" rel="noopener">Google Play<span class="sr-only"> for Sanmarg</span></a></p>
+            <p class="tech">iPhone and Android.</p>
+          </div>
+        </div>
+      </article>
+      <article class="world w-camera" style="--n:12" data-c1="0.12,0.14,0.17" data-c2="0.72,0.80,0.86" data-ring="0" data-seed="10.4">
+        <div class="world-in">
+          <div class="seat" aria-hidden="true"><div class="orbit"><i class="dial"></i><span class="moon" style="--a:-40deg"><b>Manager</b></span><span class="moon" style="--a:140deg"><b>Driver</b></span></div></div>
+          <div class="world-text">
+            <h3><img src="assets/images/projectIcons/camrematics.webp" alt="" width="400" height="400" loading="lazy" draggable="false" />CameraMatics</h3>
+            <p class="scale">On 500+ vans and trucks</p>
+            <p>Shows transport companies what is happening on the road, as it happens, so they can deal with risks early. Managers get one app and drivers another.</p>
+            <p class="role">I designed the system and connected its parts, at IndusNet.</p>
+            <p class="links"><a href="https://apps.apple.com/in/app/cameramatics-manager/id1456119183" target="_blank" rel="noopener">Manager app<span class="sr-only"> for CameraMatics</span></a><a href="https://apps.apple.com/in/app/cameramatics-driver/id1440009778" target="_blank" rel="noopener">Driver app<span class="sr-only"> for CameraMatics</span></a></p>
+            <p class="tech">Two iPhone apps.</p>
+          </div>
+        </div>
+      </article>
+    </div></div>
+  </section>
+
+  <section class="syz" id="syzygy">
+    <svg class="syz-rings" viewBox="0 0 600 340" aria-hidden="true"><g><ellipse cx="200" cy="170" rx="130.0" ry="139.0" transform="rotate(0 200 170)" stroke="#7C6CF0" stroke-opacity="0.40"/><ellipse cx="200" cy="170" rx="138.7" ry="128.8" transform="rotate(37 200 170)" stroke="#7C6CF0" stroke-opacity="0.63"/><ellipse cx="200" cy="170" rx="134.6" ry="121.3" transform="rotate(74 200 170)" stroke="#7C6CF0" stroke-opacity="0.86"/><ellipse cx="200" cy="170" rx="123.8" ry="133.4" transform="rotate(111 200 170)" stroke="#7C6CF0" stroke-opacity="0.54"/><ellipse cx="200" cy="170" rx="122.0" ry="137.8" transform="rotate(148 200 170)" stroke="#7C6CF0" stroke-opacity="0.77"/><ellipse cx="200" cy="170" rx="131.9" ry="124.6" transform="rotate(185 200 170)" stroke="#7C6CF0" stroke-opacity="0.45"/><ellipse cx="200" cy="170" rx="139.0" ry="123.6" transform="rotate(222 200 170)" stroke="#7C6CF0" stroke-opacity="0.68"/><ellipse cx="200" cy="170" rx="132.9" ry="137.1" transform="rotate(259 200 170)" stroke="#7C6CF0" stroke-opacity="0.90"/><ellipse cx="200" cy="170" rx="122.5" ry="134.6" transform="rotate(296 200 170)" stroke="#7C6CF0" stroke-opacity="0.58"/><ellipse cx="200" cy="170" rx="123.1" ry="121.7" transform="rotate(333 200 170)" stroke="#7C6CF0" stroke-opacity="0.81"/><ellipse cx="200" cy="170" rx="133.8" ry="127.5" transform="rotate(370 200 170)" stroke="#7C6CF0" stroke-opacity="0.49"/><ellipse cx="200" cy="170" rx="138.9" ry="138.9" transform="rotate(407 200 170)" stroke="#7C6CF0" stroke-opacity="0.72"/></g><g><ellipse cx="300" cy="170" rx="130.0" ry="139.0" transform="rotate(0 300 170)" stroke="#2FB99B" stroke-opacity="0.40"/><ellipse cx="300" cy="170" rx="138.7" ry="128.8" transform="rotate(37 300 170)" stroke="#2FB99B" stroke-opacity="0.63"/><ellipse cx="300" cy="170" rx="134.6" ry="121.3" transform="rotate(74 300 170)" stroke="#2FB99B" stroke-opacity="0.86"/><ellipse cx="300" cy="170" rx="123.8" ry="133.4" transform="rotate(111 300 170)" stroke="#2FB99B" stroke-opacity="0.54"/><ellipse cx="300" cy="170" rx="122.0" ry="137.8" transform="rotate(148 300 170)" stroke="#2FB99B" stroke-opacity="0.77"/><ellipse cx="300" cy="170" rx="131.9" ry="124.6" transform="rotate(185 300 170)" stroke="#2FB99B" stroke-opacity="0.45"/><ellipse cx="300" cy="170" rx="139.0" ry="123.6" transform="rotate(222 300 170)" stroke="#2FB99B" stroke-opacity="0.68"/><ellipse cx="300" cy="170" rx="132.9" ry="137.1" transform="rotate(259 300 170)" stroke="#2FB99B" stroke-opacity="0.90"/><ellipse cx="300" cy="170" rx="122.5" ry="134.6" transform="rotate(296 300 170)" stroke="#2FB99B" stroke-opacity="0.58"/><ellipse cx="300" cy="170" rx="123.1" ry="121.7" transform="rotate(333 300 170)" stroke="#2FB99B" stroke-opacity="0.81"/><ellipse cx="300" cy="170" rx="133.8" ry="127.5" transform="rotate(370 300 170)" stroke="#2FB99B" stroke-opacity="0.49"/><ellipse cx="300" cy="170" rx="138.9" ry="138.9" transform="rotate(407 300 170)" stroke="#2FB99B" stroke-opacity="0.72"/></g><g><ellipse cx="400" cy="170" rx="130.0" ry="139.0" transform="rotate(0 400 170)" stroke="#FF7A5C" stroke-opacity="0.40"/><ellipse cx="400" cy="170" rx="138.7" ry="128.8" transform="rotate(37 400 170)" stroke="#FF7A5C" stroke-opacity="0.63"/><ellipse cx="400" cy="170" rx="134.6" ry="121.3" transform="rotate(74 400 170)" stroke="#FF7A5C" stroke-opacity="0.86"/><ellipse cx="400" cy="170" rx="123.8" ry="133.4" transform="rotate(111 400 170)" stroke="#FF7A5C" stroke-opacity="0.54"/><ellipse cx="400" cy="170" rx="122.0" ry="137.8" transform="rotate(148 400 170)" stroke="#FF7A5C" stroke-opacity="0.77"/><ellipse cx="400" cy="170" rx="131.9" ry="124.6" transform="rotate(185 400 170)" stroke="#FF7A5C" stroke-opacity="0.45"/><ellipse cx="400" cy="170" rx="139.0" ry="123.6" transform="rotate(222 400 170)" stroke="#FF7A5C" stroke-opacity="0.68"/><ellipse cx="400" cy="170" rx="132.9" ry="137.1" transform="rotate(259 400 170)" stroke="#FF7A5C" stroke-opacity="0.90"/><ellipse cx="400" cy="170" rx="122.5" ry="134.6" transform="rotate(296 400 170)" stroke="#FF7A5C" stroke-opacity="0.58"/><ellipse cx="400" cy="170" rx="123.1" ry="121.7" transform="rotate(333 400 170)" stroke="#FF7A5C" stroke-opacity="0.81"/><ellipse cx="400" cy="170" rx="133.8" ry="127.5" transform="rotate(370 400 170)" stroke="#FF7A5C" stroke-opacity="0.49"/><ellipse cx="400" cy="170" rx="138.9" ry="138.9" transform="rotate(407 400 170)" stroke="#FF7A5C" stroke-opacity="0.72"/></g></svg>
+    <div class="wrap syz-in">
+      <h2>Syzygy</h2>
+      <p class="lead">Free building blocks for making apps.</p>
+      <p>Most apps get built twice, once for iPhone and once for Android. Syzygy is a set of ready-made parts I built that work the same on both, so developers can make apps faster and with fewer mistakes. Anyone can use it, for free.</p>
+      <p class="cta"><a class="btn solid" href="https://syzygy-hub.github.io/">See how it works</a><a class="btn" href="https://github.com/Syzygy-Hub" target="_blank" rel="noopener">Browse the code</a></p>
+      <table>
+        <caption class="sr-only">Syzygy templates and example apps</caption>
+        <tbody>
+          <tr><th scope="row">iOS</th><td><a href="https://github.com/Syzygy-Hub/syzygy-base-ios" target="_blank" rel="noopener">Template</a></td><td><a href="https://github.com/Syzygy-Hub/syzygy-example-ios" target="_blank" rel="noopener">Example</a></td><td><a href="https://syzygy-hub.github.io/start-ios.html">Guide</a></td></tr>
+          <tr><th scope="row">Android</th><td><a href="https://github.com/Syzygy-Hub/syzygy-base-android" target="_blank" rel="noopener">Template</a></td><td><a href="https://github.com/Syzygy-Hub/syzygy-example-android" target="_blank" rel="noopener">Example</a></td><td><a href="https://syzygy-hub.github.io/start-android.html">Guide</a></td></tr>
+          <tr><th scope="row">React Native</th><td><a href="https://github.com/Syzygy-Hub/syzygy-base-rn" target="_blank" rel="noopener">Template</a></td><td><a href="https://github.com/Syzygy-Hub/syzygy-example-rn" target="_blank" rel="noopener">Example</a></td><td><a href="https://syzygy-hub.github.io/start-rn.html">Guide</a></td></tr>
+          <tr><th scope="row">Flutter</th><td><a href="https://github.com/Syzygy-Hub/syzygy-base-flutter" target="_blank" rel="noopener">Template</a></td><td><a href="https://github.com/Syzygy-Hub/syzygy-example-flutter" target="_blank" rel="noopener">Example</a></td><td><a href="https://syzygy-hub.github.io/start-flutter.html">Guide</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="path" id="experience">
+    <div class="wrap">
+      <h2>How I got here</h2>
+      <div class="track">
+        <svg class="line" aria-hidden="true"><path class="base"/><path class="done"/><circle class="body" r="13"/></svg>
+        <div class="era" aria-hidden="true"><div class="clock"></div></div>
+        <ol class="stops">
+        <li class="stop" data-y="2026"><p class="when">Dec 2026 to now</p><h3>TutorCloud</h3><p class="title">Lead Mobile Application Developer</p><p>I look after the iPhone and Android apps. The Android app is out, and I’m building the iPhone one from scratch to match it.</p></li>
+        <li class="stop" data-y="2026"><p class="when">May to Dec 2026</p><h3>Syzygy</h3><p class="title">Creator, open source</p><p>I built a free set of ready-made parts that helps other developers make apps. I still look after it.</p></li>
+        <li class="stop" data-y="2025"><p class="when">Mar 2025 to Apr 2026</p><h3>Teon</h3><p class="title">Lead Mobile Developer</p><p>Outline, a privacy app used by millions. New versions went from once a month to every three weeks.</p></li>
+        <li class="stop" data-y="2021"><p class="when">Oct 2021 to Aug 2024</p><h3>GoodWorkLabs</h3><p class="title">Technical Lead</p><p>Eight or more apps at a time for different companies, plus the plans that won new ones.</p></li>
+        <li class="stop" data-y="2017"><p class="when">Oct 2017 to Sep 2021</p><h3>IndusNet Technologies</h3><p class="title">Senior Software Engineer</p><p>More than 20 apps for finance, health and business. I coached over ten developers along the way.</p></li>
+        <li class="stop" data-y="2017"><p class="when">Jan to Sep 2017</p><h3>MET Technologies</h3><p class="title">Senior iOS Developer</p><p>Five or more iPhone apps, each from the first conversation to the App Store.</p></li>
+        <li class="stop" data-y="2015"><p class="when">Jan 2015 to May 2016</p><h3>Intrasoft Technologies</h3><p class="title">Specialist, Technology</p><p>I led the 123Greetings iPhone app.</p></li>
+        <li class="stop" data-y="2013"><p class="when">Mar 2013 to Dec 2014</p><h3>Brishti Technologies</h3><p class="title">iOS Developer</p><p>iPhone apps, and games for the web and phones.</p></li>
+        <li class="stop" data-y="2010"><p class="when">Nov 2010 to Feb 2013</p><h3>Radikal Labs</h3><p class="title">Flash Programmer</p><p>Where it started: small interactive apps and animations.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="skills" id="skills">
+    <div class="wrap">
+      <h2>What I do, and what with</h2>
+      <dl>
+<div><dt>iPhone, iPad and Watch</dt><dd>Swift, SwiftUI, UIKit, Objective-C, watchOS</dd></div>
+<div><dt>Android</dt><dd>Kotlin, Jetpack Compose, Java</dd></div>
+<div><dt>One app for both</dt><dd>React Native, TypeScript, Flutter, Dart, Capacitor</dd></div>
+<div><dt>Planning how it fits together</dt><dd>Clean Architecture, MVVM, MVI, VIPER, design systems, REST, GraphQL, OAuth 2.0</dd></div>
+<div><dt>Getting it to people</dt><dd>GitHub Actions, GitLab CI, Fastlane, Xcode Cloud, Firebase, App Store Connect, Play Console</dd></div>
+<div><dt>Working with AI</dt><dd>Claude Code, Codex, Cursor, AI features inside apps, agents with limits and review</dd></div>
+<div><dt>Leading people</dt><dd>Planning, code review, mentoring, winning projects</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap contact-in">
+      <div>
+        <h2>Got an app in mind?</h2>
+        <p class="lead">Or a team that needs someone to lead it? I’m open to senior mobile and technical leadership roles anywhere in the world, remote first.</p>
+        <ul class="ways">
+          <li><a href="mailto:aks5686@gmail.com">aks5686@gmail.com</a></li>
+          <li><a href="tel:+918017776984">+91 80177 76984</a></li>
+          <li><a href="https://www.linkedin.com/in/aks5686/" target="_blank" rel="me noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/aks5686" target="_blank" rel="me noopener">GitHub</a></li>
+        </ul>
+      </div>
+      <form class="contact-form" id="contactForm" novalidate>
+            <div class="form-group">
+              <label for="name">Your name</label>
+              <input type="text" id="name" name="name" autocomplete="name" />
+            </div>
+            <div class="form-group">
+              <label for="email">Email address</label>
+              <input type="email" id="email" name="email" autocomplete="email" />
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5"></textarea>
+            </div>
+            <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off" /></div>
+            <div class="form-feedback" id="formFeedback" role="status"></div>
+            <button type="submit" class="form-submit" id="submitBtn">Send message</button>
+          </form>
+    </div>
+  </section>
   </main>
-  <footer>
+
+  <footer class="foot-band"><div class="wrap foot">
     <p>© <span data-year>2026</span> Ayush Kumar Sethi · Built with Care</p>
-    <p class="quick"><a href="assets/files/CV-AKS.pdf" download>Download CV</a><a href="mailto:aks5686@gmail.com">Email me</a><a href="https://www.linkedin.com/in/aks5686/" target="_blank" rel="me noopener">LinkedIn</a><a href="original.html">The previous design</a></p>
-  </footer>
-  <script src="assets/themes/themes.js" defer></script>
+    <p class="share"><a href="https://www.linkedin.com/sharing/share-offsite/?url=https://aks5686.github.io" target="_blank" rel="noopener">Share on LinkedIn</a><a href="https://wa.me/?text=Check%20out%20Ayush%27s%20portfolio%3A%20https%3A%2F%2Faks5686.github.io" target="_blank" rel="noopener">Share on WhatsApp</a><button type="button" id="copyLinkBtn">Copy link</button></p>
+  </div></footer>
+  <script src="assets/js/sky.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
 </body>
 </html>
