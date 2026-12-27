@@ -7,34 +7,18 @@
   var ease = function (t) { return 1 - Math.pow(1 - t, 4); };
   var smooth = function (t) { return t * t * (3 - 2 * t); };
 
-  // ---- The sky and the intro ----
-  // Black, a seam of light, and shutters that open (site.css) on a spark circling the name twice.
-  // Then we travel towards the spark until it fills the sky as the sun.
-  var intro = root.classList.contains('intro-on');
-  var hero = $('.hero'), sky = window.Sky && window.Sky($('.sky'), reduce, intro ? { x: 0, y: 0, r: 0.0001, heat: 0, star: 0, travel: 0 } : null);
+  // ---- The threads and the intro ----
+  // Black, a seam of light, and shutters that open (site.css) on a spark circling the name twice. Then
+  // the orbit it drew comes apart into threads, and they weave the form behind the headline.
+  var intro = root.classList.contains('intro-on'), sky = window.Threads && window.Threads($('.sky'), reduce);
   if (!sky) root.classList.add('no-gl'); else if (!reduce) root.classList.add('fly');
-  function arrive() { root.classList.remove('intro-on'); root.classList.add('ready'); if (sky) { sky.pos = null; sky.onframe = null; } }
+  var OPEN = 1500, ORBIT = 5600, WEAVE = 2600, END = ORBIT + WEAVE, clockIn = 0;
+  function arrive() { intro = false; root.classList.remove('intro-on'); root.classList.add('ready'); }
   if (intro) {
     window.scrollTo(0, 0);
-    var begin = 0, OPEN = 1500, ORBIT = 5700, GROW = 2300, END = ORBIT + GROW, wait = setTimeout(arrive, END + 3000);
-    var inOut = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
-    var keys = ['click', 'keydown', 'wheel', 'touchmove'];
+    var wait = setTimeout(arrive, END + 3000), keys = ['click', 'keydown', 'wheel', 'touchmove'];
     var end = function () { clearTimeout(wait); keys.forEach(function (k) { window.removeEventListener(k, end); }); arrive(); };
     keys.forEach(function (k) { window.addEventListener(k, end, { passive: true }); });
-    if (sky) sky.onframe = function (now) {
-      begin = begin || now;
-      var t = now - begin, r = innerWidth / innerHeight, rx = r > 1 ? Math.min(0.66, r * 0.38) : 0.43, ry = r > 1 ? 0.23 : 0.27;
-      var turn = clamp((t - OPEN) / (ORBIT - OPEN), 0, 1), a = -2.4 + (turn * 0.55 + smooth(turn) * 0.45) * 13.4, near = 0.5 - 0.5 * Math.sin(a), lit = smooth(clamp((t - OPEN) / 700, 0, 1));
-      var at = { x: Math.cos(a) * rx, y: Math.sin(a) * ry, r: (0.010 + 0.017 * near) * lit + 0.0001, heat: 0.75 * lit, star: smooth(clamp((t - 900) / 1300, 0, 1)), travel: 0.35 * t / ORBIT, orbit: [rx, ry, a, 0.9 * lit] }, h = sky.home();
-      if (t > ORBIT) {
-        var k = inOut(clamp((t - ORBIT) / GROW, 0, 1));
-        at = { x: at.x + (h.x - at.x) * k, y: at.y + (h.y - at.y) * k, r: at.r + (h.r - at.r) * k, heat: 0.75 + 0.25 * k, star: 1, travel: 0.35 + (h.travel - 0.35) * k, orbit: [rx, ry, a, 0.9 * Math.max(0, 1 - (t - ORBIT) / 500)] };
-        root.classList.add('intro-out');
-        if (t > ORBIT + GROW * 0.62) root.classList.add('ready');
-        if (t > END) { end(); return; }
-      }
-      sky.pos = at;
-    };
   } else arrive();
 
   // ---- Header: its text matches whatever is under it ----
@@ -45,74 +29,70 @@
   $$('#nav a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && top.classList.contains('open')) { setMenu(false); menu.focus(); } });
 
-  // ---- The apps: scrolling flies from one planet to the next ----
-  // The page holds still while `t` runs from 0 to 6. Each planet arrives, waits while you read, and
-  // passes by; between them the stars stretch.
-  var box = $('.worlds'), N = 0, at = null, ramp = function (a, b, x) { return smooth(clamp((x - a) / (b - a), 0, 1)); };
-  var worlds = $$('.world').map(function (w) { var n = function (s) { return s.split(',').map(Number); }; return { el: w, seat: $('.seat', w), text: $('.world-text', w), c1: n(w.dataset.c1), c2: n(w.dataset.c2), ring: +w.dataset.ring, seed: +w.dataset.seed }; });
-  N = worlds.length;
-  function place(w) { var b = w.seat.getBoundingClientRect(), m = Math.min(innerWidth, innerHeight); return { x: (b.left + b.width / 2 - innerWidth / 2) / m, y: (innerHeight / 2 - b.top - b.height / 2) / m, r: b.width / m * (w.ring ? 0.29 : 0.35) }; }
-  var title = $('.work-head h2');
-  function fly() {
-    var vh = innerHeight, b = box.getBoundingClientRect(), want = -b.top / ((b.height - vh) / N);
-    title.style.opacity = ramp(60, 230, title.getBoundingClientRect().bottom); // gone before it reaches the menu
-    if (b.top > vh * 1.6 || b.bottom < -vh * 0.4) { at = null; if (sky) { sky.planet = null; sky.warp = 0; sky.drift = b.top > 0 ? 0 : N * 0.5; } return; }
-    at = at === null || Math.abs(want - at) > 1.5 ? want : at + (want - at) * 0.16;
-    if (Math.abs(want - at) < 0.0005) at = want;
-    var i = clamp(Math.floor(at), 0, N - 1), l = at - i, near = clamp(Math.round(at), 0, N);
-    var jump = 1 - ramp(0.03, at < 0 ? 0.5 : at > N ? 0.8 : 0.19, Math.abs(at - near));
+  // ---- The apps: the page holds still while you scroll from one to the next ----
+  var box = $('.worlds'), stage = $('.stage'), worlds = $$('.world').map(function (w) { return { el: w, seat: $('.seat', w), text: $('.world-text', w) }; }), N = worlds.length;
+  var ramp = function (a, b, x) { return smooth(clamp((x - a) / (b - a), 0, 1)); };
+  // Tabbing into an app that isn't on screen goes there.
+  if (!reduce) worlds.forEach(function (w, k) { w.el.addEventListener('focusin', function () { var b = box.getBoundingClientRect(), y = b.top + scrollY + (k + 0.5) * (b.height - innerHeight) / N; if (Math.abs(scrollY - y) > innerHeight * 0.45) scrollTo({ top: y, behavior: 'instant' }); }); });
+  function words(at) {
     worlds.forEach(function (w, k) {
-      if (k !== i) { if (w.shown) { w.shown = false; w.el.style.opacity = 0; w.el.classList.remove('now'); } return; }
-      var words = ramp(0.13, 0.27, l) * (1 - ramp(0.77, 0.88, l)), come = ramp(0.04, 0.27, l), go = ramp(0.79, 0.99, l), p = place(w);
-      var x = p.x * come * (1 + go * 2.4), y = p.y * come * (1 + go * 2.4), r = p.r * (0.01 + 0.99 * Math.pow(come, 1.6)) * (1 + go * 2.6);
-      w.shown = true; w.el.style.opacity = 1; w.el.classList.toggle('now', words > 0.5);
-      w.text.style.opacity = words; w.text.style.transform = 'translateY(' + ((1 - ramp(0.13, 0.27, l)) * 28 - ramp(0.77, 0.88, l) * 28).toFixed(1) + 'px)';
-      if (sky) sky.planet = at < 0 || at > N ? null : { x: x, y: y, r: r, ring: w.ring, c1: w.c1, c2: w.c2, seed: w.seed, on: ramp(0.03, 0.1, l) * (1 - ramp(0.88, 0.985, l)) };
+      var l = at - k, into = k ? ramp(0.10, 0.25, l) : ramp(-0.10, 0.10, l), out = ramp(0.76, 0.90, l), o = into * (1 - out);
+      if (o === w.o) return; w.o = o; w.el.style.opacity = o; w.el.classList.toggle('now', o > 0.5);
+      w.text.style.transform = 'translateY(' + ((1 - into) * 26 - out * 26).toFixed(1) + 'px)';
     });
-    if (sky) { sky.warp = jump; sky.drift = Math.max(0, at) * 0.5; }
-  }
-  // ---- Between sections: a jump ----
-  // As a gap passes the middle of the screen the section you leave flies past, the stars stretch, and
-  // the next one arrives. Coral sections burst out of the light, and tear open again when you leave.
-  var gaps = $$('.gap'), parts = ['.hero-in', '.about .wrap', '.work-head', '.syz-in', '.path .wrap', '.skills .wrap', '.contact .wrap'].map(function (q) { return $(q); });
-  var rings = $('.syz-rings'), held = null, inCoral = false;
-  function show(el, o, scale) {
-    if (el._o === o && o === 1) return; el._o = o;
-    var rest = o === 1; el.style.opacity = rest ? '' : o; el.style.pointerEvents = o < 0.4 ? 'none' : '';
-    if (rest || el === rings) { el.style.transform = ''; el.style.transformOrigin = ''; if (rest) return; }
-    if (el === rings) return;
-    var top = 0; for (var n = el; n; n = n.offsetParent) top += n.offsetTop;
-    el.style.transformOrigin = '50% ' + (scrollY + innerHeight / 2 - top).toFixed(0) + 'px'; el.style.transform = 'scale(' + scale.toFixed(4) + ')';
-  }
-  function jumps() {
-    var vh = innerHeight; held = held === null || Math.abs(scrollY - held) > vh * 1.5 ? scrollY : held + (scrollY - held) * 0.2; if (Math.abs(scrollY - held) < 0.5) held = scrollY;
-    var late = scrollY - held, d = gaps.map(function (g) { var b = g.getBoundingClientRect(); return (b.top + b.height / 2 + late - vh / 2) / vh; });
-    var most = sky.warp;
-    d.forEach(function (x) { most = Math.max(most, 1 - ramp(0.08, 0.66, Math.abs(x))); });
-    sky.warp = most;
-    parts.forEach(function (el, k) {
-      var into = k ? 1 - ramp(-0.62, -0.34, d[k - 1]) : 1, past = k < 6 && k !== 2 ? 1 - ramp(0.42, 0.74, d[k]) : 0, o = into * (1 - past);
-      show(el, o > 0.998 ? 1 : +o.toFixed(3), past > 0 ? 1 + past * 0.55 : 0.72 + 0.28 * into);
-      if (k === 3) show(rings, o > 0.998 ? 1 : +o.toFixed(3), 1);
-    });
-    var burst = 1 - ramp(-0.36, 0.16, d[0]), tear = 1 - ramp(-0.12, 0.42, d[1]), last = 1 - ramp(-0.36, 0.16, d[5]);
-    if (last > 0) { sky.coral = last; sky.tear = 0; } else if (tear > 0) { sky.coral = tear < 1 ? tear : 0; sky.tear = tear < 1 ? 1 : 0; } else { sky.coral = burst; sky.tear = 0; }
-    inCoral = last > 0.8 || (burst > 0.8 && tear < 0.35);
-    sky.away = 1 - ramp(-0.2, 0.62, d[0]);
-    sky.calm = 1 - 0.45 * (1 - ramp(-0.6, -0.3, d[3])); // quieter stars behind the longer reading
-    top.classList.toggle('dark-text', inCoral);
-    headerColour(!sky.tear && sky.coral > 0.999);
   }
 
-  // Without motion the apps stack, and the planet nearest the middle is drawn in its place.
-  function rest() {
-    var best = null, gap = innerHeight; sky.away = ramp(0.7, 0, box.getBoundingClientRect().top / innerHeight);
-    worlds.forEach(function (w) { var b = w.seat.getBoundingClientRect(), d = Math.abs(b.top + b.height / 2 - innerHeight / 2); if (d < gap) { gap = d; best = w; } });
-    if (!best) { sky.planet = null; return; }
-    var p = place(best); sky.planet = { x: p.x, y: p.y, r: p.r, ring: best.ring, c1: best.c1, c2: best.c2, seed: best.seed, on: 1 };
+  // ---- What the threads weave, and where on the page ----
+  // Each entry holds from one scroll position to another. Between two entries the threads change form;
+  // `rush` is how far they stretch out and stream past on the way. Coral sections colour the whole page.
+  var DARK = [0.047, 0.043, 0.043], CORAL = [0.906, 0.298, 0.235], WARM = [[1, 0.34, 0.24], [1, 0.70, 0.50]];
+  var acts = [], held = null, rings = $('.syz-rings');
+  function spot(b) { var m = Math.min(innerWidth, innerHeight); return [(b.left + b.width / 2 - innerWidth / 2) / m, (innerHeight / 2 - b.top - b.height / 2) / m, b.width / m]; }
+  function plan() {
+    var vh = innerHeight, r = innerWidth / vh, y = function (q) { var b = $(q).getBoundingClientRect(); return [b.top + scrollY, b.bottom + scrollY]; };
+    var about = y('.about'), work = y('.work'), w = y('.worlds'), syz = y('.syz'), path = y('.path'), skills = y('.skills'), contact = y('.contact'), L = (w[1] - w[0] - vh) / N;
+    var wide = r > 1, wave = function (drop) { return function () { return [0, drop, wide ? r * 0.23 : 0.36]; }; };
+    acts = [
+      { from: -1e6, to: vh * 0.12, form: 0, c: WARM, a: 0.60, at: function (now) { return wide ? [r * 0.5 - 0.47, 0.03 + now / vh * 0.5, 0.40] : [0.10, 0.5 / r - 0.46 + now / vh / r * 0.5, 0.36]; } },
+      { from: about[0] - vh * 0.72, to: about[1] - vh * 0.62, form: 8, c: WARM, a: 0.30, coral: 1, at: wave(wide ? -0.30 : -0.74) },
+      { from: about[1] - vh * 0.18, to: w[0] - vh * 0.42, form: 8, c: WARM, a: 0.34, at: wave(-0.14) }
+    ];
+    worlds.forEach(function (k, i) {
+      var d = k.el.dataset, n = function (t) { return t.split(',').map(Number); };
+      acts.push({ from: reduce ? k.el.getBoundingClientRect().top + scrollY - vh * 0.5 : w[0] + (i ? i + 0.25 : 0.06) * L, to: reduce ? k.el.getBoundingClientRect().bottom + scrollY - vh * 0.5 : w[0] + (i + 0.76) * L, form: +d.form, c: [n(d.c1), n(d.c2)], a: 0.62, rush: 1,
+        at: function () { var b = k.seat.getBoundingClientRect(), o = reduce ? 0 : stage.getBoundingClientRect().top; var p = spot({ left: b.left, top: b.top - o, width: b.width, height: b.height }); p[2] *= 0.36; return p; } });
+    });
+    acts.push({ from: syz[0] - vh * 0.42, to: syz[1] - vh * 0.62, form: 7, c: WARM, a: 0.62, rush: 1, at: function () { var p = spot(rings.getBoundingClientRect()); p[2] /= wide ? 3.7 : 4.4; return p; } });
+    acts.push({ from: path[0] - vh * 0.5, to: skills[1] - vh * 0.78, form: 8, c: WARM, a: 0.20, at: wave(-0.05) });
+    acts.push({ from: contact[0] - vh * 0.66, to: 1e9, form: 8, c: WARM, a: 0.30, coral: 1, at: wave(-0.26) });
   }
-  // Tabbing into an app that isn't on screen flies there.
-  if (!reduce) worlds.forEach(function (w, k) { w.el.addEventListener('focusin', function () { var b = box.getBoundingClientRect(), y = b.top + scrollY + (k + 0.5) * (b.height - innerHeight) / N; if (Math.abs(scrollY - y) > innerHeight * 0.45) scrollTo({ top: y, behavior: 'instant' }); }); });
+  function weave(dt) {
+    var h, now = scrollY, vh = innerHeight;
+    held = held === null || reduce || Math.abs(now - held) > vh * 2 ? now : held + (now - held) * (1 - Math.exp(-dt * 11)); if (Math.abs(now - held) < 0.4) held = now;
+    var k = 0; while (k < acts.length - 1 && held > acts[k].to) k += 1;
+    var B = acts[k], A = held < B.from && k ? acts[k - 1] : B, m = A === B ? 1 : (held - A.to) / (B.from - A.to);
+    if (reduce) { if (m < 0.5) B = A; A = B; m = 1; }
+    // Coral only ever fades, and finishes before any text arrives.
+    var tone = ramp(B.coral ? 0.34 : 0.05, B.coral ? 0.96 : 0.70, m), coral = (A.coral || 0) + ((B.coral || 0) - (A.coral || 0)) * tone;
+    sky.a = A.form; sky.b = B.form; sky.m = m; sky.stream = A === B ? 0 : B.rush || 0; sky.pa = A.at(held); sky.pb = B.at(held); sky.alpha = [A.a, B.a]; sky.c = [A.c[0], A.c[1], B.c[0], B.c[1]];
+    sky.ink = coral; sky.bg = DARK.map(function (d, i) { return d + (CORAL[i] - d) * coral; }); sky.light = 1; sky.spark = null; sky.drift = held / vh;
+    if (reduce) return;
+    var b = box.getBoundingClientRect(); words((held - b.top - now) / ((b.height - vh) / N));
+    h = coral > 0.995 ? 1 : ramp(0.62, 0.98, coral).toFixed(2); $$('.about .wrap, .contact .wrap').forEach(function (e) { e.style.opacity = h; });
+    top.classList.toggle('dark-text', coral > 0.6);
+    headerColour(coral > 0.995 ? 1 : coral > 0 ? 2 : 0);
+  }
+  function opening(dt) {
+    clockIn += dt * 1000;
+    var t = clockIn, r = innerWidth / innerHeight, rx = r > 1 ? Math.min(0.66, r * 0.38) : 0.43, ry = r > 1 ? 0.23 : 0.27;
+    var turn = clamp((t - OPEN) / (ORBIT - OPEN), 0, 1), lit = smooth(clamp((t - OPEN) / 800, 0, 1)), go = clamp((t - ORBIT) / WEAVE, 0, 1), first = acts[0];
+    var a = -2.4 + (turn * 0.55 + smooth(turn) * 0.45) * 13.4 + go * 1.2;
+    sky.a = 9; sky.b = 0; sky.m = smooth(go); sky.stream = 0; sky.pa = [0, 0, 1]; sky.pb = first.at(0); sky.orbit = [rx, ry]; sky.head = a; sky.alpha = [0.075, first.a]; sky.c = [WARM[0], WARM[1], WARM[0], WARM[1]];
+    sky.ink = 0; sky.bg = DARK.map(function (d) { return d * lit; }); sky.light = lit; sky.spark = [Math.cos(a) * rx, Math.sin(a) * ry, 70 + 16 * Math.sin(a), lit * (1 - ramp(0, 0.3, go))];
+    if (go > 0) root.classList.add('intro-out');
+    if (go > 0.6) root.classList.add('ready');
+    if (go >= 1) end();
+  }
 
   // ---- The path ----
   var track = $('.track'), base = $('.line .base'), done = $('.line .done'), body = $('.line .body'), stops = $$('.stop'), len = 0, marks = [];
@@ -134,17 +114,15 @@
   year(yearsAt[0]);
 
   var frame = 0, beneath = null;
-  // Over reading sections the header takes that section's colour, so text never runs through it.
-  function headerColour(coral) { top.style.backgroundColor = coral ? '#e74c3c' : beneath && beneath.matches('.syz, .path, .skills') ? 'rgb(14 13 13 / .92)' : ''; }
+  // Over reading sections the header takes the page's colour, so text never runs through it.
+  function headerColour(coral) { top.style.backgroundColor = coral === 1 ? '#e74c3c' : coral !== 2 && beneath && beneath.matches('.syz, .path, .skills') ? 'rgb(12 11 11 / .92)' : ''; }
   function update() {
     frame = 0;
-    var vh = innerHeight, y = scrollY;
-    if (sky) sky.scroll = Math.min(y / vh, 1.6);
-    if (reduce && sky) rest();
-    var under = null;
+    var vh = innerHeight, under = null;
+    if (reduce && sky) sky.draw(0);
     for (var i = bands.length - 1; i >= 0; i -= 1) { var b = bands[i].getBoundingClientRect(); if (b.top <= 34 && b.bottom > 34) { under = bands[i]; break; } }
-    if (!root.classList.contains('fly')) top.classList.toggle('dark-text', !!under && getComputedStyle(under).getPropertyValue('--top').trim() === 'dark');
-    beneath = under; if (!root.classList.contains('fly')) headerColour(under && under.matches('.about, .contact'));
+    beneath = under;
+    if (!root.classList.contains('fly')) { top.classList.toggle('dark-text', !!under && under.matches('.about, .contact')); headerColour(under && under.matches('.about, .contact') ? 1 : 0); }
     var tr = track.getBoundingClientRect();
     if (len && tr.top < vh && tr.bottom > -200) {
       var at = pointAtY(clamp(vh * 0.55 - tr.top, marks[0][1], marks[marks.length - 1][1])), p = done.getPointAtLength(at);
@@ -156,19 +134,15 @@
     }
   }
   function ask() { if (!frame) frame = requestAnimationFrame(update); }
-  function relay() { layPath(); if (sky) sky.resize(); ask(); }
+  function relay() { layPath(); if (sky) { sky.size(); plan(); if (reduce) sky.draw(0); } ask(); }
+  if (sky) { plan(); sky.tick = function (dt) { if (intro) opening(dt); else weave(dt); }; }
   addEventListener('scroll', ask, { passive: true }); addEventListener('resize', relay); addEventListener('load', relay);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(relay);
   layPath(); update();
   if (sky) {
-    // It runs only while some of it can be seen.
-    var open = {}, run = function () { if (!document.hidden && Object.keys(open).some(function (k) { return open[k]; })) sky.start(); else sky.stop(); };
-    var see = new IntersectionObserver(function (es) { es.forEach(function (e) { open[e.target.id || 'hero'] = e.isIntersecting; }); run(); });
-    (reduce ? [hero, $('#work'), $('#experience'), $('#skills')] : [$('main')]).forEach(function (e) { see.observe(e); });
-    document.addEventListener('visibilitychange', run);
-    window.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') sky.m = [e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2]; }, { passive: true });
-    if (reduce) addEventListener('scroll', function () { requestAnimationFrame(sky.resize); }, { passive: true }); else sky.tick = function () { fly(); jumps(); };
-  } else if (!reduce) { (function loop() { fly(); requestAnimationFrame(loop); })(); }
+    var run = function () { if (document.hidden) sky.stop(); else sky.start(); };
+    document.addEventListener('visibilitychange', run); run();
+  } else if (!reduce) { (function loop() { var b = box.getBoundingClientRect(); words(-b.top / ((b.height - innerHeight) / N)); requestAnimationFrame(loop); })(); }
 
   // ---- Numbers that keep themselves up to date ----
   // The page carries today's values for readers without JavaScript; these take over each year.

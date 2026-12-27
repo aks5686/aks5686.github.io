@@ -24,7 +24,9 @@ It links to **[Syzygy](https://syzygy-hub.github.io)**, the open-source mobile f
 
 Personal portfolio site for Ayush Kumar Sethi — Mobile Technical Architect with 16+ years building iOS, Android, React Native, Flutter and Capacitor apps used by millions globally.
 
-Built with vanilla HTML, CSS and JavaScript. Hosted on GitHub Pages, with a copy on Cloudflare Pages. The sky behind the page (the sun, the stars, the jumps and a planet for each app) is one small WebGL shader, `assets/js/sky.js`, with no libraries.
+Built with vanilla HTML, CSS and JavaScript. Hosted on GitHub Pages, with a copy on Cloudflare Pages. The threads of light behind the page are drawn with a small WebGL script, `assets/js/threads.js`, with no libraries. Each section and app has its own woven form.
+
+The page asks for its styles and scripts with a version (`?v=…`). Change that number in `index.html` whenever one of those files changes, so browsers never mix old and new.
 
 ---
 
@@ -34,7 +36,7 @@ Built with vanilla HTML, CSS and JavaScript. Hosted on GitHub Pages, with a copy
 - Michroma, DM Sans and IBM Plex Mono (Google Fonts)
 - Cloudflare Pages Function + Resend (contact form, `functions/api/contact.js`)
 - Google Analytics 4
-- WebGL (the sky)
+- WebGL (the threads)
 - GitHub Pages and Cloudflare Pages (hosting)
 - PWA manifest
 

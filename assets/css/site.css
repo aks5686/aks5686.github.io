@@ -1,4 +1,4 @@
-/* Ayush Kumar Sethi. One dark sky behind the page: a coral sun, and every app a planet in it. */
+/* Ayush Kumar Sethi. One bundle of light threads runs behind the page and weaves a form for each part of it. */
 :root {
   --coral: #e74c3c; --coal: #111110; --ink: #f4f0ea; --soft: #b9b2a7; --rule: #3a3530;
   --head: "Michroma", "Arial Black", sans-serif; --hw: 400; --case: none; --track: -.045em; --size: .62; --lead: 1.12; --char: .76; /* the display font and how it is set */ --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace; --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -31,9 +31,9 @@ img { max-width: 100%; }
 .top nav a:hover { background-size: 100% 2px; }
 .menu { display: none; --cut: 10px; padding: .5rem 1rem; }
 
-/* The sky, and the opening: black, a seam of light, then shutters that open from it */
+/* The threads, and the opening: black, a seam of light, then shutters that open from it */
 .sky { position: fixed; inset: 0; width: 100%; height: 100vh; height: 100lvh; display: block; z-index: -1; }
-.no-gl .sky, html:not(.js) .sky { display: none; } .no-gl .hero, html:not(.js) .hero { background: radial-gradient(circle at 84% 34%, #ffb489, #e74c3c 18%, #6d120b 34%, #2a0d09 35%, var(--coal) 62%); }
+.no-gl .sky, html:not(.js) .sky { display: none; } .no-gl .hero, html:not(.js) .hero { background: radial-gradient(circle at 80% 40%, #5a1c14, var(--coal) 55%); }
 .intro { display: none; } .intro-on .intro { display: flex; position: fixed; inset: 0; z-index: 50; }
 .intro i { position: relative; flex: 1; margin-inline: -.5px; } .intro i::before, .intro i::after { content: ''; position: absolute; left: 0; right: 0; height: 50.2%; background: #000; animation: shut 1.25s calc(1.75s + var(--k) * .12s) both cubic-bezier(.7, 0, .15, 1); } .intro i::before { top: 0; transform-origin: 50% 0; } .intro i::after { bottom: 0; transform-origin: 50% 100%; }
 @keyframes shut { to { transform: scaleY(0); } }
@@ -46,14 +46,14 @@ img { max-width: 100%; }
 .card p { animation: rise 1.3s var(--ease) 2.5s both; } .card .card-role { animation-delay: 2.9s; } @keyframes rise { from { opacity: 0; transform: translateY(1.2rem); } }
 .intro-out .card { opacity: 0; transition: opacity .7s; }
 
-/* Between sections there is only sky, and a jump (see site.js). The sections themselves are then clear, and the coral ones get their colour from the sky */
-.gap { display: none; } .fly .gap { display: block; height: 90vh; }
-.fly :is(.about, .syz, .path, .skills, .contact) { background: none; } .fly .syz { overflow: visible; } main { overflow-x: clip; } /* sections grow as they fly past; nothing may widen the page */
+/* The page's colour comes from the canvas, so it can fade from section to section; the gaps give it room */
+.gap { display: none; } .fly .gap { display: block; height: 45vh; }
+.fly :is(.about, .syz, .path, .skills, .contact) { background: none; } .fly .syz { overflow: visible; } .fly .syz-rings { visibility: hidden; } main { overflow-x: clip; }
 
 /* Hero */
 .hero { position: relative; min-height: 100vh; min-height: 100svh; color: #fff; display: flex; overflow: hidden; }
 .hero-in { position: relative; align-self: flex-end; padding: 7rem clamp(1.25rem, 5vw, 5rem) clamp(2.5rem, 7vh, 5rem); }
-.hero h1 { font-size: clamp(2.4rem, 7.9vw, 10.5rem); line-height: 1.04; text-transform: uppercase; -webkit-text-stroke: .05em currentColor; text-shadow: 0 0 .5em rgb(12 11 11 / .45); } .hero h1 .nw { display: block; }
+.hero h1 { font-size: clamp(1.8rem, 5.7vw, 7.8rem); line-height: 1.1; text-transform: uppercase; -webkit-text-stroke: .05em currentColor; text-shadow: 0 0 .4em rgb(12 11 11 / .7); } .hero h1 .nw { display: block; }
 .hero h1 em { font-style: normal; color: #ffb08f; }
 .hero-sub { font-size: clamp(1.15rem, 1.5vw, 1.4rem); max-width: 29em; margin: 1.6rem 0 0; }
 .btn.solid { background: #fff; border-color: #fff; color: #111; } .btn:hover { background: var(--coral); border-color: var(--coral); color: #111; }
@@ -71,7 +71,7 @@ img { max-width: 100%; }
 .work { color: #fff; }
 .work-head { padding: clamp(6rem, 24vh, 14rem) 0; } .work h2 { font-size: clamp(1.9rem, 6vw, 6.6rem); max-width: 9em; line-height: 1.14; }
 .world { --o: #fff; } .world-in { min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); align-items: center; gap: 2rem clamp(1.5rem, 4vw, 4rem); padding: 5rem clamp(1.25rem, 5vw, 5rem) 3rem; }
-.js:not(.still) .worlds { height: calc(6 * 135vh); } .js:not(.still) .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.js:not(.still) .worlds { height: calc(6 * 115vh); } .js:not(.still) .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .js:not(.still) .world { position: absolute; inset: 0; opacity: 0; pointer-events: none; } .js:not(.still) .world.now { pointer-events: auto; }
 .world:nth-child(odd) .seat { order: 2; }
 .world-text { text-shadow: 0 0 18px rgb(12 11 11 / .9), 0 0 3px rgb(12 11 11 / .8); }
@@ -83,7 +83,7 @@ img { max-width: 100%; }
 .seat { width: min(100%, 74vh); aspect-ratio: 1; justify-self: center; } 
 /* Syzygy */
 .syz { position: relative; overflow: hidden; background: #0b0914; color: #fff; padding: clamp(6rem, 18vh, 11rem) 0; }
-.syz-rings { position: absolute; right: -30vw; top: 50%; width: 74vw; transform: translateY(-50%); } .syz-rings ellipse { fill: none; stroke-width: 1.3; } .syz-rings g { transform-box: fill-box; transform-origin: center; animation: turn 80s linear infinite; } .syz-rings g:nth-child(2) { animation-duration: 110s; animation-direction: reverse; } @keyframes turn { to { transform: rotate(360deg); } }
+.syz-rings { position: absolute; right: 1vw; top: 46%; width: 46vw; transform: translateY(-50%); } .syz-rings ellipse { fill: none; stroke-width: 1.3; } .syz-rings g { transform-box: fill-box; transform-origin: center; animation: turn 80s linear infinite; } .syz-rings g:nth-child(2) { animation-duration: 110s; animation-direction: reverse; } @keyframes turn { to { transform: rotate(360deg); } }
 .syz-in { position: relative; } .syz h2 { font: var(--hw) clamp(2.9rem, 10.5vw, 11rem)/1 var(--head); }
 .syz p { max-width: 33em; } .lead { font-size: clamp(1.25rem, 1.9vw, 1.7rem); line-height: 1.4; font-weight: 500; margin: 1.6rem 0 1.2rem; }
 .syz .btn:hover { background: #7c6cf0; border-color: #7c6cf0; color: #fff; }
@@ -123,7 +123,7 @@ img { max-width: 100%; }
 @media (max-width: 860px) {
   .menu { display: block; }
   .top nav { display: none; position: absolute; inset: 0 0 auto; z-index: -1; flex-direction: column; gap: 0; background: var(--coal); padding: 5rem 1.25rem 2rem; } .top.open nav { display: flex; } .top nav a { font: var(--hw) 1.4rem/1.3 var(--head); padding: .6rem 0; }
-  .hero h1 { font-size: 9.1vw; } .hero-in { padding-bottom: 2.2rem; }
+  .hero h1 { font-size: 7.7vw; } .hero-in { padding-bottom: 2.2rem; }
   .about-cols, .contact-in { grid-template-columns: 1fr; }
   .world-in { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: .6rem; padding: 4.6rem 1.25rem 1.5rem; }
   .js:not(.still) .world-in { height: 100%; min-height: 0; } .world:nth-child(odd) .seat { order: 0; } .seat { width: min(80%, 37svh); align-self: center; }
