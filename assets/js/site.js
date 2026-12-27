@@ -113,7 +113,7 @@
   function year(v) { reels.forEach(function (r) { var x = v / r.p, d = Math.floor(x) % 10, low = r.p === 1 ? v % 1 : clamp((v % r.p) - (r.p - 1), 0, 1); r.el.style.transform = 'translateY(' + (-(d + smooth(low)) / 11 * 100).toFixed(3) + '%)'; }); }
   year(yearsAt[0]);
 
-  var frame = 0, beneath = null;
+  var frame = 0, beneath = null, rows = reduce ? [] : $$('.skills dl > div');
   // Over reading sections the header takes the page's colour, so text never runs through it.
   function headerColour(coral) { top.style.backgroundColor = coral === 1 ? '#e74c3c' : coral !== 2 && beneath && beneath.matches('.syz, .path, .skills') ? 'rgb(12 11 11 / .92)' : ''; }
   function update() {
@@ -123,6 +123,8 @@
     for (var i = bands.length - 1; i >= 0; i -= 1) { var b = bands[i].getBoundingClientRect(); if (b.top <= 34 && b.bottom > 34) { under = bands[i]; break; } }
     beneath = under;
     if (!root.classList.contains('fly')) { top.classList.toggle('dark-text', !!under && under.matches('.about, .contact')); headerColour(under && under.matches('.about, .contact') ? 1 : 0); }
+    // The skill nearest the middle of the screen lights up. A flat top keeps it lit while you read.
+    rows.forEach(function (e) { var b = e.getBoundingClientRect(); if (b.bottom < -80 || b.top > vh + 80) return; e.style.setProperty('--f', (1 - ramp(0.38, 1.12, Math.abs(b.top + b.height / 2 - vh * 0.5) / b.height)).toFixed(3)); });
     var tr = track.getBoundingClientRect();
     if (len && tr.top < vh && tr.bottom > -200) {
       var at = pointAtY(clamp(vh * 0.55 - tr.top, marks[0][1], marks[marks.length - 1][1])), p = done.getPointAtLength(at);
