@@ -115,6 +115,7 @@
   year(yearsAt[0]);
 
   var frame = 0, beneath = null, rows = reduce ? [] : $$('.skills dl > div');
+  function skillStop() { var b = $('.skills').getBoundingClientRect(), vh = innerHeight, lo = b.top + scrollY - vh * 0.12; return { lo: lo, hi: Math.max(lo + vh * 0.2, lo + b.height - vh * 0.68) }; }
   // Over reading sections the header takes the page's colour, so text never runs through it.
   function headerColour(coral) { top.style.backgroundColor = coral === 1 ? '#e74c3c' : coral !== 2 && beneath && beneath.matches('.syz, .path, .skills') ? 'rgb(12 11 11 / .92)' : ''; }
   function update() {
@@ -124,8 +125,12 @@
     for (var i = bands.length - 1; i >= 0; i -= 1) { var b = bands[i].getBoundingClientRect(); if (b.top <= 34 && b.bottom > 34) { under = bands[i]; break; } }
     beneath = under;
     if (!root.classList.contains('fly')) { top.classList.toggle('dark-text', !!under && under.matches('.about, .contact')); headerColour(under && under.matches('.about, .contact') ? 1 : 0); }
-    // The skill nearest the middle of the screen lights up. A flat top keeps it lit while you read.
-    rows.forEach(function (e) { var b = e.getBoundingClientRect(); if (b.bottom < -80 || b.top > vh + 80) return; e.style.setProperty('--f', (1 - ramp(0.38, 1.12, Math.abs(b.top + b.height / 2 - vh * 0.5) / b.height)).toFixed(3)); });
+    // One skill lights up at a time: the first as you arrive, the last just before you leave.
+    if (rows.length) {
+      var mid = function (b) { return b.top + b.height / 2; }, all = rows.map(function (e) { return e.getBoundingClientRect(); }), sk = $('.skills').getBoundingClientRect(), span = skillStop();
+      var line = mid(all[0]) + (mid(all[all.length - 1]) - mid(all[0])) * clamp((scrollY - span.lo) / (span.hi - span.lo), 0, 1);
+      if (sk.top < vh && sk.bottom > 0) all.forEach(function (b, k) { rows[k].style.setProperty('--f', (1 - ramp(0.38, 1.12, Math.abs(mid(b) - line) / b.height)).toFixed(3)); });
+    }
     var tr = track.getBoundingClientRect();
     if (len && tr.top < vh && tr.bottom > -200) {
       var at = pointAtY(clamp(vh * 0.55 - tr.top, marks[0][1], marks[marks.length - 1][1])), p = done.getPointAtLength(at);
@@ -153,11 +158,10 @@
     window.SectionStops(function () {
       var vh = innerHeight, at = function (e) { return e.getBoundingClientRect().top + scrollY; }, b = box.getBoundingClientRect(), top0 = b.top + scrollY, L = (b.height - vh) / N;
       var work = $('.work'), head = { getBoundingClientRect: function () { return { top: at(work) - scrollY, height: top0 - at(work) }; } };
-      var skills = $('.skills'), foot = $('.foot-band').getBoundingClientRect(), end = foot.bottom + scrollY - vh, call = around($('.contact'));
+      var foot = $('.foot-band').getBoundingClientRect(), end = foot.bottom + scrollY - vh, call = around($('.contact'));
       var hero = $('.hero').offsetHeight - vh, list = [{ lo: 0, hi: hero > vh * 0.1 ? hero : 0 }, around($('.about')), around(head)];
       worlds.forEach(function (w, k) { var y = top0 + (k + 0.5) * L; list.push({ lo: y, hi: y }); });
-      // The skills light up as they pass the middle, so the first and last need room to get there.
-      list.push(around($('.syz')), around($('.path')), { lo: at(skills) - vh * 0.12, hi: at(skills) + skills.offsetHeight - vh * 0.8 });
+      list.push(around($('.syz')), around($('.path')), skillStop());
       list.push(end - call.lo < vh * 0.25 ? { lo: end, hi: end } : { lo: call.lo, hi: end });
       // Links to a section land on its stop.
       [['.about', 1], ['.work', 2], ['.syz', 3 + N], ['.skills', 5 + N], ['.contact', 6 + N]].forEach(function (p) { $(p[0]).style.scrollMarginTop = Math.round(at($(p[0])) - list[p[1]].lo) + 'px'; });

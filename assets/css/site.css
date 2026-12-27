@@ -146,3 +146,10 @@ img { max-width: 100%; }
 .nw { white-space: nowrap; }
 .syz h2 + .lead { margin-top: 2.6rem; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* On a wide screen the contact form and the footer share the last screen */
+@media (min-width: 861px) {
+  .contact { min-height: calc(100vh - 5.8rem); min-height: calc(100svh - 5.8rem); display: grid; align-content: center; padding: 5.6rem 0 1.6rem; }
+  .contact h2 { font-size: clamp(1.9rem, min(4.9vw, 8.2vh), 5.4rem); } .contact .form-group { margin-bottom: clamp(.6rem, 2vh, 1.2rem); } .contact textarea { display: block; height: clamp(5.5rem, 21vh, 12rem); }
+}
+@media (min-width: 861px) and (max-height: 760px) { .contact textarea { height: 15vh; } .contact .form-group input { padding-block: .6rem; } .contact .form-feedback { margin-bottom: .3rem; } }
