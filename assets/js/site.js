@@ -47,7 +47,9 @@
   // `rush` is how far they stretch out and stream past on the way. Coral sections colour the whole page.
   var DARK = [0.047, 0.043, 0.043], CORAL = [0.906, 0.298, 0.235], WARM = [[1, 0.34, 0.24], [1, 0.70, 0.50]];
   var acts = [], held = null, rings = $('.syz-rings');
-  function spot(b) { var m = Math.min(innerWidth, innerHeight); return [(b.left + b.width / 2 - innerWidth / 2) / m, (innerHeight / 2 - b.top - b.height / 2) / m, b.width / m]; }
+  // Measured from the canvas, which is taller than the visible page while a phone's address bar shows.
+  var air = $('.sky'), card = $('.card');
+  function spot(b) { var W = air.clientWidth, H = air.clientHeight, m = Math.min(W, H); return [(b.left + b.width / 2 - W / 2) / m, (H / 2 - b.top - b.height / 2) / m, b.width / m]; }
   function plan() {
     var vh = innerHeight, r = innerWidth / vh, y = function (q) { var b = $(q).getBoundingClientRect(); return [b.top + scrollY, b.bottom + scrollY]; };
     var about = y('.about'), work = y('.work'), w = y('.worlds'), syz = y('.syz'), path = y('.path'), skills = y('.skills'), contact = y('.contact'), L = (w[1] - w[0] - vh) / N;
@@ -85,10 +87,10 @@
   function opening(dt) {
     clockIn += dt * 1000;
     var t = clockIn, r = innerWidth / innerHeight, rx = r > 1 ? Math.min(0.66, r * 0.38) : 0.43, ry = r > 1 ? 0.23 : 0.27;
-    var turn = clamp((t - OPEN) / (ORBIT - OPEN), 0, 1), lit = smooth(clamp((t - OPEN) / 800, 0, 1)), go = clamp((t - ORBIT) / WEAVE, 0, 1), first = acts[0];
+    var turn = clamp((t - OPEN) / (ORBIT - OPEN), 0, 1), lit = smooth(clamp((t - OPEN) / 800, 0, 1)), mid = spot(card.getBoundingClientRect()), go = clamp((t - ORBIT) / WEAVE, 0, 1), first = acts[0];
     var a = -2.4 + (turn * 0.55 + smooth(turn) * 0.45) * 13.4 + go * 1.2;
-    sky.a = 9; sky.b = 0; sky.m = smooth(go); sky.stream = 0; sky.pa = [0, 0, 1]; sky.pb = first.at(0); sky.orbit = [rx, ry]; sky.head = a; sky.alpha = [0.075, first.a]; sky.c = [WARM[0], WARM[1], WARM[0], WARM[1]];
-    sky.ink = 0; sky.bg = DARK.map(function (d) { return d * lit; }); sky.light = lit; sky.spark = [Math.cos(a) * rx, Math.sin(a) * ry, 70 + 16 * Math.sin(a), lit * (1 - ramp(0, 0.3, go))];
+    sky.a = 9; sky.b = 0; sky.m = smooth(go); sky.stream = 0; sky.pa = [mid[0], mid[1], 1]; sky.pb = first.at(0); sky.orbit = [rx, ry]; sky.head = a; sky.alpha = [0.075, first.a]; sky.c = [WARM[0], WARM[1], WARM[0], WARM[1]];
+    sky.ink = 0; sky.bg = DARK.map(function (d) { return d * lit; }); sky.light = lit; sky.spark = [mid[0] + Math.cos(a) * rx, mid[1] + Math.sin(a) * ry, 70 + 16 * Math.sin(a), lit * (1 - ramp(0, 0.3, go))];
     if (go > 0) root.classList.add('intro-out');
     if (go > 0.6) root.classList.add('ready');
     if (go >= 1) end();
