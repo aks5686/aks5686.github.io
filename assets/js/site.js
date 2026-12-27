@@ -147,6 +147,24 @@
     document.addEventListener('visibilitychange', run); run();
   } else if (!reduce) { (function loop() { var b = box.getBoundingClientRect(); words(-b.top / ((b.height - innerHeight) / N)); requestAnimationFrame(loop); })(); }
 
+  // ---- Where the page rests (stops.js) ----
+  if (!reduce && window.SectionStops) {
+    var around = window.SectionStops.around;
+    window.SectionStops(function () {
+      var vh = innerHeight, at = function (e) { return e.getBoundingClientRect().top + scrollY; }, b = box.getBoundingClientRect(), top0 = b.top + scrollY, L = (b.height - vh) / N;
+      var work = $('.work'), head = { getBoundingClientRect: function () { return { top: at(work) - scrollY, height: top0 - at(work) }; } };
+      var skills = $('.skills'), foot = $('.foot-band').getBoundingClientRect(), end = foot.bottom + scrollY - vh, call = around($('.contact'));
+      var hero = $('.hero').offsetHeight - vh, list = [{ lo: 0, hi: hero > vh * 0.1 ? hero : 0 }, around($('.about')), around(head)];
+      worlds.forEach(function (w, k) { var y = top0 + (k + 0.5) * L; list.push({ lo: y, hi: y }); });
+      // The skills light up as they pass the middle, so the first and last need room to get there.
+      list.push(around($('.syz')), around($('.path')), { lo: at(skills) - vh * 0.12, hi: at(skills) + skills.offsetHeight - vh * 0.8 });
+      list.push(end - call.lo < vh * 0.25 ? { lo: end, hi: end } : { lo: call.lo, hi: end });
+      // Links to a section land on its stop.
+      [['.about', 1], ['.work', 2], ['.syz', 3 + N], ['.skills', 5 + N], ['.contact', 6 + N]].forEach(function (p) { $(p[0]).style.scrollMarginTop = Math.round(at($(p[0])) - list[p[1]].lo) + 'px'; });
+      return list;
+    }, function () { return intro; });
+  }
+
   // ---- Numbers that keep themselves up to date ----
   // The page carries today's values for readers without JavaScript; these take over each year.
   var now = new Date();
