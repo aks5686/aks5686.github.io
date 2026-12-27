@@ -4,96 +4,55 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex" />
-  <title>Page Not Found — Ayush Kumar Sethi</title>
+  <meta name="theme-color" content="#0c0b0b" />
+  <title>Page not found — Ayush Kumar Sethi</title>
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/icon-set/dark/A-32.png?v=3" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Michroma&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Michroma&family=IBM+Plex+Mono:wght@500&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      color-scheme: dark;
-      --bg: #111110; --text: #f0ede8; --text2: #a39f96;
-      --accent2: #e74c3c; --border: rgba(240,237,232,0.08);
-      --card: #1a1917; --nav-bg: rgba(17,17,16,0.88);
-    }
-
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'DM Sans', sans-serif;
-      background: var(--bg); color: var(--text);
-      min-height: 100vh; display: flex; flex-direction: column;
-    }
-
-    nav {
-      position: sticky; top: 0; z-index: 100;
-      background: var(--nav-bg);
-      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
-      padding: 0 2rem; height: 60px;
-      display: flex; align-items: center;
-    }
-    .nav-logo {
-      font-family: 'Michroma', sans-serif; font-weight: 400; font-size: 1.1rem;
-      color: var(--text); text-decoration: none; letter-spacing: -0.02em;
-    }
-    .nav-logo span { color: var(--accent2); }
-
-    main {
-      flex: 1; display: flex; align-items: center; justify-content: center;
-      padding: 4rem 2rem; text-align: center;
-    }
-    .error-inner { max-width: 480px; }
-    .error-code {
-      font-family: 'Michroma', sans-serif; font-weight: 400;
-      font-size: clamp(5rem, 20vw, 9rem);
-      color: var(--accent2); line-height: 1;
-      letter-spacing: -0.05em; margin-bottom: 1.5rem;
-    }
-    .error-title {
-      font-family: 'Michroma', sans-serif; font-weight: 400;
-      font-size: clamp(1.5rem, 4vw, 2.2rem);
-      letter-spacing: -0.03em; color: var(--text); margin-bottom: 1rem;
-    }
-    .error-msg {
-      font-size: 1rem; color: var(--text2); line-height: 1.7;
-      font-weight: 300; margin-bottom: 2.5rem;
-    }
-    .btn-home {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      background: var(--accent2); color: #fff;
-      padding: 0.75rem 1.75rem; border-radius: 100px;
-      font-size: 0.95rem; font-weight: 500; text-decoration: none;
-      transition: opacity 0.2s, transform 0.2s;
-    }
-    .btn-home:hover { opacity: 0.85; transform: translateY(-1px); }
-
-    footer {
-      text-align: center; padding: 1.5rem 2rem;
-      font-size: 0.8rem; color: var(--text2);
-      border-top: 1px solid var(--border);
-    }
+    :root { color-scheme: dark; }
+    body { font: 400 1.1rem/1.6 'DM Sans', sans-serif; background: #0c0b0b; color: #f4f0ea; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+    canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; }
+    header, main, footer { padding-inline: clamp(1.25rem, 5vw, 5rem); }
+    header { padding-block: 1.5rem; } header a { font: 400 1.05rem 'Michroma', sans-serif; letter-spacing: -.02em; color: inherit; text-decoration: none; }
+    main { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding-bottom: clamp(2rem, 8vh, 5rem); }
+    h1 { font: 400 clamp(2rem, 6vw, 5rem)/1.15 'Michroma', sans-serif; letter-spacing: -.045em; -webkit-text-stroke: .034em currentColor; text-transform: uppercase; }
+    .code { font: 500 1rem 'IBM Plex Mono', monospace; color: #ffb08f; margin-bottom: 1rem; }
+    p.msg { max-width: 30em; margin: 1.2rem 0 1.8rem; color: #d9d2c8; }
+    .btn { --cut: 14px; --line: 2px; display: inline-block; padding: .95rem 1.6rem; font: 500 1.02rem/1.3 'IBM Plex Mono', monospace; text-decoration: none; background: #fff; color: #111; clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut))); }
+    .btn:hover { background: #e74c3c; } .btn:focus-visible { outline: 2px solid #111; outline-offset: -7px; }
+    footer { padding-block: 1.6rem; font-size: .95rem; color: #a39f96; }
   </style>
 </head>
 <body>
-
-  <nav>
-    <a class="nav-logo" href="/"><span>AKS</span> — Portfolio</a>
-  </nav>
-
+  <canvas aria-hidden="true"></canvas>
+  <header><a href="/">Ayush Kumar Sethi</a></header>
   <main>
-    <div class="error-inner">
-      <div class="error-code">404</div>
-      <h1 class="error-title">Page not found</h1>
-      <p class="error-msg">The page you're looking for doesn't exist or may have been moved.<br/>Let's get you back on track.</p>
-      <a href="/" class="btn-home">← Back to home</a>
-    </div>
+    <p class="code">Error 404</p>
+    <h1>Lost in space.</h1>
+    <p class="msg">There is no page at this address. It may have moved, or the link may have a typo.</p>
+    <a class="btn" href="/">Back to home</a>
   </main>
-
-  <footer>
-    <p>© <script>document.write(new Date().getFullYear())</script> Ayush Kumar Sethi · Built with Care</p>
-  </footer>
-
+  <footer><p>© <span id="year">2026</span> Ayush Kumar Sethi · Built with Care</p></footer>
+  <script src="/assets/js/threads.js?v=271227i"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    (function () {
+      var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var sky = window.Threads && window.Threads(document.querySelector('canvas'), still);
+      if (!sky) return;
+      var warm = [[1, .34, .24], [1, .70, .50]];
+      sky.tick = function () {
+        var r = innerWidth / innerHeight;
+        sky.pa = sky.pb = r > 1 ? [r * .5 - .5, .06, .40] : [.12, .5 / r - .55, .34];
+        sky.a = sky.b = 0; sky.m = 1; sky.alpha = [.6, .6]; sky.c = [warm[0], warm[1], warm[0], warm[1]];
+      };
+      addEventListener('resize', function () { sky.size(); if (still) sky.draw(0); });
+      document.addEventListener('visibilitychange', function () { if (document.hidden) sky.stop(); else sky.start(); });
+      sky.start();
+    })();
+  </script>
 </body>
 </html>

@@ -57,7 +57,7 @@ img { max-width: 100%; }
 .hero h1 em { font-style: normal; color: #ffb08f; }
 .hero-sub { font-size: clamp(1.15rem, 1.5vw, 1.4rem); max-width: 29em; margin: 1.6rem 0 0; }
 .btn.solid { background: #fff; border-color: #fff; color: #111; } .btn:hover { background: var(--coral); border-color: var(--coral); color: #111; }
-.js .hero-in > * { opacity: 0; transform: translateY(2rem); transition: opacity .8s var(--ease), transform 1s var(--ease); }
+.js .hero-in > * { opacity: .01; /* not 0: Chrome would not count the headline as painted */ transform: translateY(2rem); transition: opacity .8s var(--ease), transform 1s var(--ease); }
 .js.ready .hero-in > * { opacity: 1; transform: none; } .js.ready .hero-in > :nth-child(2) { transition-delay: .1s; } .js.ready .hero-in > :nth-child(3) { transition-delay: .2s; }
 .js.intro-on:not(.ready) .top { opacity: 0; transition: none; }
 .js.intro-on { overflow: hidden; }
@@ -109,8 +109,8 @@ img { max-width: 100%; }
 /* The row in the middle of the screen grows and lights up; the rest wait in the dark. --f is how close it is, set in site.js */
 .fly .skills dl div { position: relative; padding: clamp(1.4rem, 4.2vh, 2.6rem) 0; align-items: center; border-top-color: transparent; }
 .fly .skills dl div::before, .fly .skills dl div::after { content: ''; position: absolute; left: 0; top: 0; height: 1px; width: 100%; background: var(--rule); opacity: .6; } .fly .skills dl div::after { height: 2px; background: linear-gradient(90deg, var(--coral), #ffb08f); opacity: 1; transform: scaleX(var(--f, 0)); transform-origin: 0 50%; }
-.fly .skills dt { transform: scale(calc(1 + .28 * var(--f, 0))); transform-origin: 0 50%; opacity: calc(.34 + .66 * var(--f, 0)); color: color-mix(in srgb, #ffb08f calc(var(--f, 0) * 100%), var(--ink)); }
-.fly .skills dd { opacity: calc(.30 + .70 * var(--f, 0)); transform: translateX(calc(var(--f, 0) * 1.4rem)); }
+.fly .skills dt { transform: scale(calc(1 + .28 * var(--f, 0))); transform-origin: 0 50%; opacity: calc(.52 + .48 * var(--f, 0)); color: color-mix(in srgb, #ffb08f calc(var(--f, 0) * 100%), var(--ink)); }
+.fly .skills dd { opacity: calc(.52 + .48 * var(--f, 0)); transform: translateX(calc(var(--f, 0) * 1.4rem)); }
 
 /* Contact */
 .contact { --top: dark; background: var(--coral); color: #16100e; padding: clamp(5rem, 16vh, 9rem) 0; }

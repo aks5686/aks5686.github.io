@@ -7,7 +7,7 @@
 [![Open Source](https://img.shields.io/badge/Open%20Source-Syzygy-orange?style=flat&logo=github&logoColor=white)](https://github.com/Syzygy-Hub)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-<img src="https://raw.githubusercontent.com/aks5686/aks5686.github.io/main/assets/images/cover/AKS-LinkedIn-Cover.webp" alt="AKS Portfolio" width="100%">
+<img src="https://raw.githubusercontent.com/aks5686/aks5686.github.io/main/assets/images/cover/AKS-LinkedIn-Cover.webp?v=2" alt="AKS Portfolio" width="100%">
 
 **Mobile Technical Architect · 16+ years · iOS, Android, React Native, Flutter, Capacitor**
 
