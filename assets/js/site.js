@@ -181,7 +181,7 @@
 
   // ---- Favicon follows the browser theme ----
   var mq = window.matchMedia('(prefers-color-scheme: dark)');
-  function fav() { var t = mq.matches ? 'light' : 'dark'; /* the opposite of the tab, so it stands out */ $('#favicon-32').href = 'assets/images/icon-set/' + t + '/A-32.png?v=2'; $('#favicon-16').href = 'assets/images/icon-set/' + t + '/A-16.png?v=2'; }
+  function fav() { var t = mq.matches ? 'light' : 'dark'; /* the opposite of the tab, so it stands out */ $('#favicon-32').href = 'assets/images/icon-set/' + t + '/A-32.png?v=3'; $('#favicon-16').href = 'assets/images/icon-set/' + t + '/A-16.png?v=3'; }
   fav(); mq.addEventListener('change', fav);
 
   // ---- Copy link ----
