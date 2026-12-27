@@ -1,0 +1,17 @@
+/* The Orrery: engraved plates and clockwork. */
+:root { --bg: #110a09; --ink: #f6e6cf; --soft: #cbae8b; --coral: #ef6248; --hot: #f3a877; --line: #75502d; --panel: rgba(28, 16, 12, 0.84); --glow: #5a2618; --good: #9fd8b4; --head: 'IM Fell DW Pica SC', serif; --body: 'Alegreya', serif; --size: 1.2rem; --h1: clamp(3.2rem, 8.6vw, 7.4rem); --h2: clamp(2.3rem, 5vw, 4rem); --rad: 4px; --rad-s: 3px; --me: 1.3rem; --dt: 1.35rem; }
+h1 { line-height: 0.98; } .hero-in { max-width: 41rem; }
+.about-in { max-width: 46rem; } .big { font-family: 'IM Fell DW Pica', serif; }
+.apps { padding-block: 0; } .body { min-height: 115vh; display: flex; align-items: center; }
+/* An engraved plate held by four screws */
+.plate { position: relative; max-width: 31rem; padding: clamp(1.8rem, 3.5vw, 2.8rem); background: linear-gradient(165deg, #2c1a12f2, #180d09f2); border: 1px solid #a8743d; outline: 1px solid #5c3a1f; outline-offset: -9px; box-shadow: 0 26px 60px #000a; }
+.plate::before { content: ''; position: absolute; inset: 15px; pointer-events: none; background: radial-gradient(circle, #6b431f 0 1px, #e2b071 1.5px 3.6px, transparent 4px) 0 0 / 9px 9px no-repeat, radial-gradient(circle, #6b431f 0 1px, #e2b071 1.5px 3.6px, transparent 4px) 100% 0 / 9px 9px no-repeat, radial-gradient(circle, #6b431f 0 1px, #e2b071 1.5px 3.6px, transparent 4px) 0 100% / 9px 9px no-repeat, radial-gradient(circle, #6b431f 0 1px, #e2b071 1.5px 3.6px, transparent 4px) 100% 100% / 9px 9px no-repeat; }
+.body img { width: 5.4rem; border-radius: 50%; border: 2px solid #c08a4c; padding: 3px; margin-bottom: 1rem; }
+.body h3 { font-size: clamp(2.2rem, 4.6vw, 3.4rem); } .syz .plate { max-width: 44rem; }
+/* The dial of years */
+.years { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(2rem, 6vw, 6rem); } .dial-col { position: sticky; top: 6.5rem; align-self: start; } .dial { max-width: min(30rem, 62vh); } .dial svg { width: 100%; display: block; overflow: visible; }
+.dial circle { fill: #1c100b; stroke: #a8743d; stroke-width: 1.2; } .dial circle:first-child { fill: #241510; stroke-width: 3; } .dial line { stroke: #d39c5c; stroke-width: 1.2; } .dial text { fill: #f6e6cf; font: 17px 'IM Fell DW Pica', serif; text-anchor: middle; } .dial rect, .dial .hub { fill: #a8743d; stroke: none; } .dial .hand { fill: #ef6248; }
+.ticks, .cog { transition: transform 1.3s cubic-bezier(0.3, 1.25, 0.4, 1); }
+.years .stop { padding-block: 2.2rem; border-bottom: 1px solid #4d3320; transition: opacity 0.4s; } .js .years .live .stop, .js .years.live .stop:not(.now) { opacity: 0.45; } .years .stops { padding-block: 12vh 22vh; }
+@media (max-width: 860px) { .years { grid-template-columns: 1fr; } .dial-col { position: static; } .dial { max-width: 17rem; } .years .stops { padding-block: 0; } .js .years.live .stop:not(.now) { opacity: 1; } }
+@media (max-aspect-ratio: 1/1) { .body { align-items: flex-end; padding-bottom: 5vh; } }

@@ -24,17 +24,17 @@ It links to **[Syzygy](https://syzygy-hub.github.io)**, the open-source mobile f
 
 Personal portfolio site for Ayush Kumar Sethi — Mobile Technical Architect with 16+ years building iOS, Android, React Native, Flutter and Capacitor apps used by millions globally.
 
-Built with vanilla HTML, CSS and JavaScript. Hosted on GitHub Pages, with a copy on Cloudflare Pages. The sun in the hero is a small WebGL shader (`assets/js/sun.js`), with no libraries.
+Built with vanilla HTML, CSS and JavaScript. Hosted on GitHub Pages, with a copy on Cloudflare Pages. The home page is a choice of five designs. Each has its own 3D scene, a small WebGL shader in `assets/themes/scenes.js`, with no libraries.
 
 ---
 
 ## Tech Stack
 
 - HTML5 / CSS3 / Vanilla JS
-- Unbounded + DM Sans (Google Fonts)
+- Google Fonts, a different pair for each design
 - Cloudflare Pages Function + Resend (contact form, `functions/api/contact.js`)
 - Google Analytics 4
-- WebGL (hero animation)
+- WebGL (the scenes)
 - GitHub Pages and Cloudflare Pages (hosting)
 - PWA manifest
 
@@ -55,7 +55,11 @@ Built with vanilla HTML, CSS and JavaScript. Hosted on GitHub Pages, with a copy
 
 ## Pages
 
-- `/` — Main portfolio (Mobile Technical Architect)
+- `/` — choose a design
+- `/time-machine.html`, `/derelict.html`, `/hyperspace.html`, `/orrery.html`, `/time-ship.html` — the five designs
+- `/original.html` — the previous design
+
+The words live once, in `scripts/build.mjs`. After changing them, run `node scripts/build.mjs` and commit the pages it writes.
 
 ---
 

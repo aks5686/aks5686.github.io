@@ -1,0 +1,15 @@
+/* The Derelict: a cold hull, one torch, coral phosphor. */
+:root { --bg: #060807; --ink: #d9dfd9; --soft: #97a39c; --coral: #ff6a4d; --hot: #ff9a7a; --line: #39443f; --panel: rgba(8, 11, 10, 0.8); --glow: #26322d; --good: #9fe3c0; --track: 255, 106, 77; --ring: 0; --head: 'Michroma', sans-serif; --body: 'IBM Plex Mono', monospace; --size: 1rem; --h1: clamp(2.1rem, 6.3vw, 5.6rem); --h2: clamp(1.4rem, 3.1vw, 2.5rem); --h3: clamp(1.15rem, 2.1vw, 1.6rem); --big: clamp(1.2rem, 2.6vw, 2.1rem); --dt: 0.95rem; --me: 0.85rem; }
+h1 { line-height: 1.16; text-shadow: 0 0 34px #000, 0 0 2px #ff6a4d88; } .hero-in { max-width: 60rem; } .hero { align-items: flex-end; padding-bottom: 12vh; } .sub { max-width: 38rem; font-size: 1.06em; }
+.about-in { max-width: 48rem; margin-left: auto; }
+.btn { clip-path: polygon(0 0, calc(100% - 13px) 0, 100% 13px, 100% 100%, 13px 100%, 0 calc(100% - 13px)); }
+.track .app { border-left: 2px solid var(--coral); padding: 0.4rem 0 0.4rem 1.6rem; } .track img { filter: grayscale(1) contrast(1.15) sepia(1) saturate(3.4) hue-rotate(-28deg); clip-path: polygon(0 0, 82% 0, 100% 18%, 100% 100%, 0 100%); transition: filter 0.5s; } .track img:hover { filter: none; }
+.live .app:not([hidden]) > div > * { animation: tune 0.5s both steps(7); } .live .app > div > :nth-child(2) { animation-delay: 0.1s; } .live .app > div > :nth-child(3) { animation-delay: 0.2s; } .live .app > div > :nth-child(n+4) { animation-delay: 0.32s; }
+@keyframes tune { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(-6px); } }
+.dish { filter: drop-shadow(0 0 22px rgba(255, 106, 77, 0.22)); } .dish::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle, rgba(60, 12, 5, 0.72), rgba(4, 5, 5, 0.86) 72%); } .dish canvas { position: relative; }
+/* The log: each line wakes as you reach it */
+.log .stop { display: grid; grid-template-columns: 13rem minmax(0, 15rem) minmax(0, 1fr); gap: 0.2rem 2rem; padding: 1.5rem 0; border-top: 1px solid var(--line); opacity: 0.28; transition: opacity 0.35s steps(4); } .js .log .stop.on, html:not(.js) .log .stop { opacity: 1; }
+.log .when { grid-row: 1 / 3; margin: 0; } .log h3 { font-size: 1rem; } .log .title { grid-column: 2; margin: 0.4em 0 0; font-size: 0.92em; } .log .title + p { grid-area: 1 / 3 / 3 / 4; }
+.plate { padding: clamp(1.5rem, 4vw, 3rem); background: rgba(6, 9, 8, 0.86); border: 1px solid var(--line); clip-path: polygon(0 0, calc(100% - 34px) 0, 100% 34px, 100% 100%, 34px 100%, 0 calc(100% - 34px)); }
+.syz .plate { margin-left: auto; }
+@media (max-width: 860px) { .log .stop { grid-template-columns: 1fr; } .log .stop > :nth-child(n) { grid-area: auto; } .log .title + p { margin-top: 0.7em; } .hero { padding-bottom: 4rem; } }
