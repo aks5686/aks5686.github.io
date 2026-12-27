@@ -1,0 +1,32 @@
+# Ayush Kumar Sethi
+
+> Mobile technical architect from India. 16+ years (since November 2010) designing, building and shipping apps for iOS, Android, React Native and Flutter.
+
+## Now
+- Lead Mobile Application Developer at TutorCloud, since December 2026.
+- Creator and maintainer of Syzygy, a free open-source mobile framework.
+
+## Apps worked on
+- Outline (VPN, iOS, Android, Mac): led the app team at Teon.
+- NetSkill (workplace learning, iOS and Android): technical lead at GoodWorkLabs.
+- BlueSensePlus (electric car companion for the Mahindra XUV400, iPhone and Apple Watch): architect at GoodWorkLabs.
+- 123Greetings (greeting cards, iPhone): led the app at Intrasoft. The product reached over 120 million people in its lifetime.
+- Sanmarg (Hindi newspaper, iOS and Android): mobile architect.
+- CameraMatics (vehicle fleet safety): designed the system at IndusNet.
+
+## Career
+- May to Dec 2026: Syzygy, creator (open source)
+- Mar 2025 to Apr 2026: Teon, Lead Mobile Developer
+- Oct 2021 to Aug 2024: GoodWorkLabs, Technical Lead
+- Oct 2017 to Sep 2021: IndusNet Technologies, Senior Software Engineer
+- Jan to Sep 2017: MET Technologies, Senior iOS Developer
+- Jan 2015 to May 2016: Intrasoft Technologies, Specialist, Technology
+- Mar 2013 to Dec 2014: Brishti Technologies, iOS Developer
+- Nov 2010 to Feb 2013: Radikal Labs, Flash Programmer
+
+## Links
+- [Portfolio](https://aks5686.github.io/)
+- [CV](https://aks5686.github.io/assets/files/CV-AKS.pdf)
+- [LinkedIn](https://www.linkedin.com/in/aks5686/)
+- [GitHub](https://github.com/aks5686)
+- [Syzygy](https://syzygy-hub.github.io/)
