@@ -123,6 +123,7 @@ img { max-width: 100%; }
 .form-submit { background: #16100e; border-color: #16100e; color: #fff; } .form-submit:hover { background: #fff4ee; border-color: #fff4ee; color: #16100e; } .form-submit:disabled { opacity: .6; cursor: progress; }
 .form-feedback { font-weight: 600; min-height: 1.7em; margin-bottom: .8rem; }
 
+.foot a { color: inherit; text-underline-offset: .2em; }
 .foot-band { background: #0c0b0b; } .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem 2rem; padding: 2rem 0; } .foot p { margin: 0; } .share { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; } .share button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
 
 @media (max-width: 860px) {
