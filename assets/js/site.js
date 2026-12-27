@@ -161,7 +161,10 @@
       var foot = $('.foot-band').getBoundingClientRect(), end = foot.bottom + scrollY - vh, call = around($('.contact'));
       var hero = $('.hero').offsetHeight - vh, list = [{ lo: 0, hi: hero > vh * 0.1 ? hero : 0 }, around($('.about')), around(head)];
       worlds.forEach(function (w, k) { var y = top0 + (k + 0.5) * L; list.push({ lo: y, hi: y }); });
-      list.push(around($('.syz')), around($('.path')), skillStop());
+      var path = around($('.path'));
+      // Not before the line has reached the first job, even if the section's end comes sooner.
+      if (marks.length) path.hi = Math.max(path.hi, at(track) + marks[marks.length - 1][1] - vh * 0.55 + 4);
+      list.push(around($('.syz')), path, skillStop());
       list.push(end - call.lo < vh * 0.25 ? { lo: end, hi: end } : { lo: call.lo, hi: end });
       // Links to a section land on its stop.
       [['.about', 1], ['.work', 2], ['.syz', 3 + N], ['.skills', 5 + N], ['.contact', 6 + N]].forEach(function (p) { $(p[0]).style.scrollMarginTop = Math.round(at($(p[0])) - list[p[1]].lo) + 'px'; });

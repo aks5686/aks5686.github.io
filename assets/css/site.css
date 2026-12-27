@@ -153,3 +153,11 @@ img { max-width: 100%; }
   .contact h2 { font-size: clamp(1.9rem, min(4.9vw, 8.2vh), 5.4rem); } .contact .form-group { margin-bottom: clamp(.6rem, 2vh, 1.2rem); } .contact textarea { display: block; height: clamp(5.5rem, 21vh, 12rem); }
 }
 @media (min-width: 861px) and (max-height: 760px) { .contact textarea { height: 15vh; } .contact .form-group input { padding-block: .6rem; } .contact .form-feedback { margin-bottom: .3rem; } }
+
+/* On a wide screen the open-source section is one screen */
+@media (min-width: 861px) {
+  .syz { min-height: 100vh; min-height: 100svh; display: grid; align-content: center; padding: 4.8rem 0 1.4rem; }
+  .syz h2 { font-size: clamp(2.9rem, min(10.5vw, 17vh), 11rem); } .syz .lead { font-size: clamp(1.15rem, min(1.9vw, 3vh), 1.7rem); margin: .4rem 0 .6rem; } .syz h2 + .lead { margin-top: clamp(.8rem, 3vh, 2.6rem); }
+  .syz p { font-size: clamp(.95rem, 2.3vh, 1.1rem); } .syz .cta { margin-block: clamp(.8rem, 2.4vh, 1.4rem) 0; } .syz .btn { padding-block: clamp(.6rem, 1.8vh, .95rem); }
+  .syz table { margin-top: clamp(.8rem, 3vh, 3rem); font-size: clamp(.95rem, 2.2vh, 1.05rem); } .syz th, .syz td { padding-block: clamp(.3rem, 1.2vh, .7rem); }
+}
