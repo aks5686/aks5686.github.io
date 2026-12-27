@@ -34,7 +34,7 @@ img { max-width: 100%; }
 /* The threads, and the opening: black, a seam of light, then shutters that open from it */
 .sky { position: fixed; inset: 0; width: 100%; height: 100vh; height: 100lvh; display: block; z-index: -1; }
 .no-gl .sky, html:not(.js) .sky { display: none; } .no-gl .hero, html:not(.js) .hero { background: radial-gradient(circle at 80% 40%, #5a1c14, var(--coal) 55%); }
-.intro { display: none; } .intro-on .intro { display: flex; position: fixed; inset: 0; z-index: 50; }
+.intro { display: none; } .intro-on .intro { display: flex; position: fixed; inset: 0; z-index: 50; touch-action: none; }
 .intro i { position: relative; flex: 1; margin-inline: -.5px; } .intro i::before, .intro i::after { content: ''; position: absolute; left: 0; right: 0; height: 50.2%; background: #000; animation: shut 1.25s calc(1.75s + var(--k) * .12s) both cubic-bezier(.7, 0, .15, 1); } .intro i::before { top: 0; transform-origin: 50% 0; } .intro i::after { bottom: 0; transform-origin: 50% 100%; }
 @keyframes shut { to { transform: scaleY(0); } }
 .intro b { position: absolute; left: 0; right: 0; top: calc(50% - 1px); height: 2px; background: linear-gradient(90deg, transparent, #ff6b52 20%, #ffe0d0 50%, #ff6b52 80%, transparent); box-shadow: 0 0 34px 5px rgb(255 107 82 / .6); animation: seam 3s both cubic-bezier(.6, 0, .2, 1); }

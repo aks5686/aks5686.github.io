@@ -16,9 +16,8 @@
   function arrive() { intro = false; root.classList.remove('intro-on'); root.classList.add('ready'); }
   if (intro) {
     window.scrollTo(0, 0);
-    var wait = setTimeout(arrive, END + 3000), keys = ['click', 'keydown', 'wheel', 'touchmove'];
-    var end = function () { clearTimeout(wait); keys.forEach(function (k) { window.removeEventListener(k, end); }); arrive(); };
-    keys.forEach(function (k) { window.addEventListener(k, end, { passive: true }); });
+    // It always plays to the end; the timer only covers a browser that stops drawing.
+    var wait = setTimeout(arrive, END + 3000), end = function () { clearTimeout(wait); arrive(); };
   } else arrive();
 
   // ---- Header: its text matches whatever is under it ----
