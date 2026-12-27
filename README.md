@@ -7,10 +7,7 @@
 [![Open Source](https://img.shields.io/badge/Open%20Source-Syzygy-orange?style=flat&logo=github&logoColor=white)](https://github.com/Syzygy-Hub)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/aks5686/aks5686.github.io/main/assets/images/cover/AKS-LinkedIn-Cover.webp">
-  <img src="https://raw.githubusercontent.com/aks5686/aks5686.github.io/main/assets/images/cover/AKS-LinkedIn-Cover-Light.webp" alt="AKS Portfolio" width="100%">
-</picture>
+<img src="https://raw.githubusercontent.com/aks5686/aks5686.github.io/main/assets/images/cover/AKS-LinkedIn-Cover.webp?v=2" alt="AKS Portfolio" width="100%">
 
 **Mobile Technical Architect · 16+ years · iOS, Android, React Native, Flutter, Capacitor**
 
@@ -38,7 +35,6 @@ The page asks for its styles and scripts with a version (`?v=…`). Change that 
 - Google Analytics 4
 - WebGL (the threads)
 - GitHub Pages and Cloudflare Pages (hosting)
-- PWA manifest
 
 ---
 
