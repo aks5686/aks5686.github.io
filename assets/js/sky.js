@@ -2,7 +2,7 @@
 // each app. A single full-screen WebGL quad, no libraries.
 (function () {
   var F = [
-    'precision highp float;uniform vec2 uR;uniform float uT;uniform vec3 uS;uniform float uHeat;uniform vec2 uM;uniform vec4 uK,uB;uniform vec3 uB1,uB2;uniform vec2 uF;', // uK: star light, travel, jump; uB: planet x, y, radius, ring; uB1/uB2: its colours; uF: its seed and how visible it is
+    'precision highp float;uniform vec2 uR;uniform float uT;uniform vec3 uS;uniform float uHeat;uniform vec2 uM;uniform vec4 uK,uB;uniform vec3 uB1,uB2;uniform vec2 uF;uniform vec4 uO;uniform vec3 uL,uC;', // uO: the intro's orbit; uL: coral amount, opening or closing; uC: the coral; uK: star light, travel, jump; uB: planet x, y, radius, ring; uB1/uB2: its colours; uF: its seed and how visible it is
     'float ss(float a,float b,float x){return smoothstep(a,b,x);}mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}float h1(float n){return fract(sin(n*127.1)*43758.5453);}const vec3 CORAL=vec3(.93,.30,.22);const vec3 EMBER=vec3(1.,.56,.32);',
     'float h(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}',
     'float n(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);}',
@@ -20,6 +20,8 @@
     ' vec3 night=vec3(.067,.067,.063);vec3 col=night;',
     ' if(uK.x>.001){vec2 dr=vec2(uT*.0022,uT*.0009);float cloud=fbm(vec3(p*1.25/(1.+uK.y*.10)+dr*2.,3.));col+=uK.x*(vec3(.20,.05,.045)*pow(cloud,2.4)+vec3(.035,.03,.075)*pow(1.-cloud,2.2));',
     '  col+=uK.x*(stars(p/(1.+uK.y*.16)+dr,34.,1.)*.55+stars(p/(1.+uK.y*.42)+dr*2.,19.,2.)*.8+stars(p/(1.+uK.y*.95)+dr*4.,9.,3.))*(1.-uK.z);}',
+    ' if(uL.x>.999&&uL.y<.5){gl_FragColor=vec4(uC,1.);return;}',
+    ' if(uO.w>.001){vec2 e=p/uO.xy;float el=length(e);float off=abs(el-1.)*min(uO.x,uO.y);float back=mod(uO.z-atan(e.y,e.x),6.28318);col+=vec3(1.,.42,.26)*uO.w*(exp(-off*230.)*.75*exp(-back*1.5)+exp(-off*60.)*.16*exp(-back*2.6)+exp(-off*420.)*.10);}',
     ' float w=uK.z;if(w>.001){float r=length(p);vec3 j=warp(p,w,.05+w*1.05)*ss(0.,.25,w)*(.45+1.45*w);j+=mix(EMBER,vec3(.7,.85,1.),.35)*w*w*(.026/(r+.05)+.05*exp(-r*2.4));col=mix(col,vec3(.03,.026,.034),w*.6)+j/(1.+j*.45);}',
     ' if(uF.y>.001){vec4 o=planet(p,uB,uB1,uB2,uF.x);vec3 k=o.rgb/(1.+o.rgb*.5)*1.4;col=mix(col,k,clamp(o.a,0.,1.)*uF.y);}',
     ' if(uHeat>.001){',
@@ -30,21 +32,24 @@
     '  vec3 k=mix(vec3(.44,.045,.03),vec3(.906,.298,.235),smoothstep(0.,.46,v));k=mix(k,vec3(1.,.50,.29),smoothstep(.42,.76,v));k=mix(k,vec3(1.,.86,.66),smoothstep(.76,1.,v));',
     '  vec3 L=normalize(vec3(-.55+uM.x*.25,.62+uM.y*.25,.62));float d=dot(vec3(q,z),L);k*=.42+.78*smoothstep(-.55,.95,d);',
     '  k+=vec3(1.,.46,.27)*pow(1.-z,2.6)*.62;col=mix(col,k,smoothstep(px,-px,l-1.));}}',
+    // Coral light in rays from the middle: it bursts out to fill the screen, or tears open to let you through.
+    ' if(uL.x>.001&&uL.x<.999){float r=length(p),an=(atan(p.y,p.x)/6.28318+.5)*72.,id=floor(an),f=fract(an);float ry=mix(h1(id),h1(mod(id+1.,72.)),f*f*(3.-2.*f));float e=pow(uL.x,1.6)*2.7*(.5+.75*ry);float d=r-e,in_=uL.y<.5?ss(.012,-.05-.10*uL.x,d):ss(-.012,.05+.10*uL.x,d);col=mix(col,uC,in_);col+=mix(CORAL,EMBER,.65)*exp(-abs(d)*(uL.y<.5?16.:20.))*(1.-uL.x)*1.15;}',
     ' col+=(h(vec3(gl_FragCoord.xy,fract(uT)))-.5)*.02;gl_FragColor=vec4(col,1.);}'
   ].join('\n');
   window.Sky = function (canvas, still, start) {
     var gl = canvas.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'high-performance' });
     if (!gl) return null;
-    try { if (window.matchMedia('(color-gamut: p3)').matches) gl.drawingBufferColorSpace = 'display-p3'; } catch (e) { /* sRGB */ }
+    var coral = [0.906, 0.298, 0.235]; // #e74c3c, as the page's own coral
+    try { if (window.matchMedia('(color-gamut: p3)').matches) { gl.drawingBufferColorSpace = 'display-p3'; if (gl.drawingBufferColorSpace === 'display-p3') coral = [0.840, 0.344, 0.272]; } } catch (e) { /* sRGB */ }
     function sh(t, s) { var x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) { console.warn(gl.getShaderInfoLog(x)); return null; } return x; }
     var v = sh(gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'), f = sh(gl.FRAGMENT_SHADER, F);
     if (!v || !f) return null;
     var pr = gl.createProgram(); gl.attachShader(pr, v); gl.attachShader(pr, f); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null; gl.useProgram(pr);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     var a = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-    var U = {}; ['uR', 'uT', 'uS', 'uHeat', 'uM', 'uK', 'uB', 'uB1', 'uB2', 'uF'].forEach(function (k) { U[k] = gl.getUniformLocation(pr, k); });
+    var U = {}; ['uR', 'uT', 'uS', 'uHeat', 'uM', 'uK', 'uB', 'uB1', 'uB2', 'uF', 'uO', 'uL', 'uC'].forEach(function (k) { U[k] = gl.getUniformLocation(pr, k); });
     var scale = Math.min(window.devicePixelRatio || 1, 1.5), w = 1, hh = 1, run = false, raf = 0, last = 0, sum = 0, count = -30, before = 0, settled = false, best = Math.min(window.devicePixelRatio || 1, 1.5), t0 = performance.now();
-    var api = { pos: start || null, scroll: 0, warp: 0, drift: 0, away: 0, planet: null, m: [0, 0], onframe: null, tick: null };
+    var api = { pos: start || null, scroll: 0, warp: 0, drift: 0, away: 0, calm: 1, coral: 0, tear: 0, planet: null, m: [0, 0], onframe: null, tick: null };
     var mm = [0, 0];
     function size() { w = canvas.clientWidth || 1; hh = canvas.clientHeight || 1; canvas.width = Math.round(w * scale); canvas.height = Math.round(hh * scale); gl.viewport(0, 0, canvas.width, canvas.height); }
     // Where the sun rests: huge, off the right edge; on tall screens, rising from the top right.
@@ -54,9 +59,10 @@
       var p = api.pos || api.home();
       mm[0] += (api.m[0] - mm[0]) * 0.05; mm[1] += (api.m[1] - mm[1]) * 0.05;
       gl.uniform2f(U.uR, canvas.width, canvas.height); gl.uniform1f(U.uT, still ? 40 : 40 + (now - t0) / 1000);
-      gl.uniform3f(U.uS, p.x + mm[0] * 0.012, p.y + mm[1] * 0.012 + api.scroll * 0.35 + api.away * 1.1, p.r); gl.uniform1f(U.uHeat, api.away > 0.995 ? 0 : p.heat * (1 - api.away)); gl.uniform2f(U.uM, mm[0], mm[1]);
-      var b = api.planet;
-      gl.uniform4f(U.uK, p.star || 0, (p.travel || 0) + api.drift, api.warp, 0);
+      gl.uniform3f(U.uS, p.x * (1 + api.away * 1.5) + mm[0] * 0.012, p.y * (1 + api.away * 2) + mm[1] * 0.012 + api.scroll * 0.2, p.r * (1 + api.away * 0.7)); gl.uniform1f(U.uHeat, api.away > 0.995 ? 0 : p.heat * (1 - api.away)); gl.uniform2f(U.uM, mm[0], mm[1]);
+      var b = api.planet, o = p.orbit || [1, 1, 0, 0];
+      gl.uniform4f(U.uO, o[0], o[1], o[2], o[3]); gl.uniform3f(U.uL, api.coral, api.tear, 0); gl.uniform3fv(U.uC, coral);
+      gl.uniform4f(U.uK, (p.star || 0) * api.calm, (p.travel || 0) + api.drift, api.warp, 0);
       if (b) { gl.uniform4f(U.uB, b.x, b.y, b.r, b.ring); gl.uniform3fv(U.uB1, b.c1); gl.uniform3fv(U.uB2, b.c2); gl.uniform2f(U.uF, b.seed, b.on); } else gl.uniform2f(U.uF, 0, 0);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }

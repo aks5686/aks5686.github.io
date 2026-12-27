@@ -31,7 +31,7 @@ Built with vanilla HTML, CSS and JavaScript. Hosted on GitHub Pages, with a copy
 ## Tech Stack
 
 - HTML5 / CSS3 / Vanilla JS
-- Michroma + DM Sans (Google Fonts)
+- Michroma, DM Sans and IBM Plex Mono (Google Fonts)
 - Cloudflare Pages Function + Resend (contact form, `functions/api/contact.js`)
 - Google Analytics 4
 - WebGL (the sky)

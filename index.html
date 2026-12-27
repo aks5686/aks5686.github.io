@@ -47,8 +47,8 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Michroma&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Michroma&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" /></noscript>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Michroma&family=IBM+Plex+Mono:wght@500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Michroma&family=IBM+Plex+Mono:wght@500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" /></noscript>
   <link rel="stylesheet" href="assets/css/site.css" />
   <script>
     // Decide before the first paint, so the page never flashes ahead of the intro.
@@ -60,7 +60,7 @@
       if (still || (location.hash && !(nav && nav.type === 'reload'))) { r.classList.add('ready'); return; }
       r.className = 'js intro-on';
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; // start at the top
-      setTimeout(function () { r.classList.remove('intro-on'); r.classList.add('ready'); }, 9000);
+      setTimeout(function () { r.classList.remove('intro-on'); r.classList.add('ready'); }, 12000);
     })(document.documentElement);
   </script>
 </head>
@@ -74,6 +74,7 @@
 
   <canvas class="sky" aria-hidden="true"></canvas>
   <div class="intro" aria-hidden="true"><i style="--k:3"></i><i style="--k:2"></i><i style="--k:1"></i><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><b></b></div>
+  <div class="card" aria-hidden="true"><p class="card-name">Ayush Kumar Sethi</p><p class="card-role">Mobile Technical Architect</p></div>
   <button class="intro-skip" type="button">Skip</button>
 
   <header class="top" id="top">
@@ -92,11 +93,13 @@
   <main id="main">
   <section class="hero">
     <div class="hero-in">
-      <h1><span class="nw">Small screens.</span> <em class="nw">Big worlds.</em></h1>
-      <p class="hero-sub">I’m Ayush Kumar Sethi, and I make phone apps. In <span data-years>16</span> years I’ve helped put them in the hands of millions of people.</p>
+      <h1><span class="nw">Apps that</span> <em class="nw">take off.</em></h1>
+      <p class="hero-sub">I’m Ayush Kumar Sethi. I’ve been making phone apps for <span data-years>16</span> years, and millions of people have used them.</p>
       <p class="cta"><a class="btn solid" href="#work">See the apps</a><a class="btn" href="assets/files/CV-AKS.pdf" download>Download CV</a></p>
     </div>
   </section>
+
+  <div class="gap" aria-hidden="true"></div>
 
   <section class="about" id="about">
     <div class="wrap">
@@ -109,12 +112,14 @@
     </div>
   </section>
 
+  <div class="gap" aria-hidden="true"></div>
+
   <section class="work" id="work" aria-labelledby="work-h">
     <div class="wrap work-head"><h2 id="work-h">Every app is a world of its own.</h2></div>
     <div class="worlds"><div class="stage">
       <article class="world w-outline" style="--n:7" data-c1="0.02,0.16,0.15" data-c2="0.18,0.72,0.62" data-ring="0" data-seed="2.2">
         <div class="world-in">
-          <div class="seat" aria-hidden="true"><div class="orbit"><i class="dial"></i><span class="moon" style="--a:-40deg"><b>iPhone</b></span><span class="moon" style="--a:80deg"><b>Android</b></span><span class="moon" style="--a:200deg"><b>macOS</b></span></div></div>
+          <div class="seat" aria-hidden="true"></div>
           <div class="world-text">
             <h3><img src="assets/images/projectIcons/outline.webp" alt="" width="400" height="400" loading="lazy" draggable="false" />Outline</h3>
             <p class="scale">Millions of people use it</p>
@@ -127,7 +132,7 @@
       </article>
       <article class="world w-netskill" style="--n:8" data-c1="0.12,0.06,0.30" data-c2="0.56,0.42,0.95" data-ring="1" data-seed="3.4">
         <div class="world-in">
-          <div class="seat" aria-hidden="true"><div class="orbit"><i class="dial"></i><span class="moon" style="--a:-40deg"><b>iPhone</b></span><span class="moon" style="--a:140deg"><b>Android</b></span></div></div>
+          <div class="seat" aria-hidden="true"></div>
           <div class="world-text">
             <h3><img src="assets/images/projectIcons/netskill.webp" alt="" width="400" height="400" loading="lazy" draggable="false" />NetSkill</h3>
             <p class="scale">Training at work, made into a game</p>
@@ -140,7 +145,7 @@
       </article>
       <article class="world w-bluesense" style="--n:13" data-c1="0.02,0.08,0.26" data-c2="0.25,0.56,0.98" data-ring="0" data-seed="5.6">
         <div class="world-in">
-          <div class="seat" aria-hidden="true"><div class="orbit"><i class="dial"></i><span class="moon" style="--a:-40deg"><b>iPhone</b></span><span class="moon" style="--a:140deg"><b>Watch</b></span></div></div>
+          <div class="seat" aria-hidden="true"></div>
           <div class="world-text">
             <h3><img src="assets/images/projectIcons/bluesense.webp" alt="" width="400" height="400" loading="lazy" draggable="false" />BlueSensePlus</h3>
             <p class="scale">In touch with 10,000+ electric cars</p>
@@ -153,7 +158,7 @@
       </article>
       <article class="world w-greetings" style="--n:12" data-c1="0.36,0.04,0.10" data-c2="1.0,0.45,0.42" data-ring="1" data-seed="7.1">
         <div class="world-in">
-          <div class="seat" aria-hidden="true"><div class="orbit"><i class="dial"></i><span class="moon" style="--a:-40deg"><b>iPhone</b></span></div></div>
+          <div class="seat" aria-hidden="true"></div>
           <div class="world-text">
             <h3><img src="assets/images/projectIcons/123g.webp" alt="" width="400" height="400" loading="lazy" draggable="false" />123Greetings</h3>
             <p class="scale">120 million people over its lifetime</p>
@@ -166,7 +171,7 @@
       </article>
       <article class="world w-sanmarg" style="--n:7" data-c1="0.36,0.12,0.02" data-c2="1.0,0.64,0.24" data-ring="0" data-seed="8.8">
         <div class="world-in">
-          <div class="seat" aria-hidden="true"><div class="orbit"><i class="dial"></i><span class="moon" style="--a:-40deg"><b>iPhone</b></span><span class="moon" style="--a:140deg"><b>Android</b></span></div></div>
+          <div class="seat" aria-hidden="true"></div>
           <div class="world-text">
             <h3><img src="assets/images/projectIcons/sanmarg.webp" alt="" width="400" height="400" loading="lazy" draggable="false" />Sanmarg</h3>
             <p class="scale">The morning paper, in your pocket</p>
@@ -179,7 +184,7 @@
       </article>
       <article class="world w-camera" style="--n:12" data-c1="0.12,0.14,0.17" data-c2="0.72,0.80,0.86" data-ring="0" data-seed="10.4">
         <div class="world-in">
-          <div class="seat" aria-hidden="true"><div class="orbit"><i class="dial"></i><span class="moon" style="--a:-40deg"><b>Manager</b></span><span class="moon" style="--a:140deg"><b>Driver</b></span></div></div>
+          <div class="seat" aria-hidden="true"></div>
           <div class="world-text">
             <h3><img src="assets/images/projectIcons/camrematics.webp" alt="" width="400" height="400" loading="lazy" draggable="false" />CameraMatics</h3>
             <p class="scale">On 500+ vans and trucks</p>
@@ -192,6 +197,8 @@
       </article>
     </div></div>
   </section>
+
+  <div class="gap" aria-hidden="true"></div>
 
   <section class="syz" id="syzygy">
     <svg class="syz-rings" viewBox="0 0 600 340" aria-hidden="true"><g><ellipse cx="200" cy="170" rx="130.0" ry="139.0" transform="rotate(0 200 170)" stroke="#7C6CF0" stroke-opacity="0.40"/><ellipse cx="200" cy="170" rx="138.7" ry="128.8" transform="rotate(37 200 170)" stroke="#7C6CF0" stroke-opacity="0.63"/><ellipse cx="200" cy="170" rx="134.6" ry="121.3" transform="rotate(74 200 170)" stroke="#7C6CF0" stroke-opacity="0.86"/><ellipse cx="200" cy="170" rx="123.8" ry="133.4" transform="rotate(111 200 170)" stroke="#7C6CF0" stroke-opacity="0.54"/><ellipse cx="200" cy="170" rx="122.0" ry="137.8" transform="rotate(148 200 170)" stroke="#7C6CF0" stroke-opacity="0.77"/><ellipse cx="200" cy="170" rx="131.9" ry="124.6" transform="rotate(185 200 170)" stroke="#7C6CF0" stroke-opacity="0.45"/><ellipse cx="200" cy="170" rx="139.0" ry="123.6" transform="rotate(222 200 170)" stroke="#7C6CF0" stroke-opacity="0.68"/><ellipse cx="200" cy="170" rx="132.9" ry="137.1" transform="rotate(259 200 170)" stroke="#7C6CF0" stroke-opacity="0.90"/><ellipse cx="200" cy="170" rx="122.5" ry="134.6" transform="rotate(296 200 170)" stroke="#7C6CF0" stroke-opacity="0.58"/><ellipse cx="200" cy="170" rx="123.1" ry="121.7" transform="rotate(333 200 170)" stroke="#7C6CF0" stroke-opacity="0.81"/><ellipse cx="200" cy="170" rx="133.8" ry="127.5" transform="rotate(370 200 170)" stroke="#7C6CF0" stroke-opacity="0.49"/><ellipse cx="200" cy="170" rx="138.9" ry="138.9" transform="rotate(407 200 170)" stroke="#7C6CF0" stroke-opacity="0.72"/></g><g><ellipse cx="300" cy="170" rx="130.0" ry="139.0" transform="rotate(0 300 170)" stroke="#2FB99B" stroke-opacity="0.40"/><ellipse cx="300" cy="170" rx="138.7" ry="128.8" transform="rotate(37 300 170)" stroke="#2FB99B" stroke-opacity="0.63"/><ellipse cx="300" cy="170" rx="134.6" ry="121.3" transform="rotate(74 300 170)" stroke="#2FB99B" stroke-opacity="0.86"/><ellipse cx="300" cy="170" rx="123.8" ry="133.4" transform="rotate(111 300 170)" stroke="#2FB99B" stroke-opacity="0.54"/><ellipse cx="300" cy="170" rx="122.0" ry="137.8" transform="rotate(148 300 170)" stroke="#2FB99B" stroke-opacity="0.77"/><ellipse cx="300" cy="170" rx="131.9" ry="124.6" transform="rotate(185 300 170)" stroke="#2FB99B" stroke-opacity="0.45"/><ellipse cx="300" cy="170" rx="139.0" ry="123.6" transform="rotate(222 300 170)" stroke="#2FB99B" stroke-opacity="0.68"/><ellipse cx="300" cy="170" rx="132.9" ry="137.1" transform="rotate(259 300 170)" stroke="#2FB99B" stroke-opacity="0.90"/><ellipse cx="300" cy="170" rx="122.5" ry="134.6" transform="rotate(296 300 170)" stroke="#2FB99B" stroke-opacity="0.58"/><ellipse cx="300" cy="170" rx="123.1" ry="121.7" transform="rotate(333 300 170)" stroke="#2FB99B" stroke-opacity="0.81"/><ellipse cx="300" cy="170" rx="133.8" ry="127.5" transform="rotate(370 300 170)" stroke="#2FB99B" stroke-opacity="0.49"/><ellipse cx="300" cy="170" rx="138.9" ry="138.9" transform="rotate(407 300 170)" stroke="#2FB99B" stroke-opacity="0.72"/></g><g><ellipse cx="400" cy="170" rx="130.0" ry="139.0" transform="rotate(0 400 170)" stroke="#FF7A5C" stroke-opacity="0.40"/><ellipse cx="400" cy="170" rx="138.7" ry="128.8" transform="rotate(37 400 170)" stroke="#FF7A5C" stroke-opacity="0.63"/><ellipse cx="400" cy="170" rx="134.6" ry="121.3" transform="rotate(74 400 170)" stroke="#FF7A5C" stroke-opacity="0.86"/><ellipse cx="400" cy="170" rx="123.8" ry="133.4" transform="rotate(111 400 170)" stroke="#FF7A5C" stroke-opacity="0.54"/><ellipse cx="400" cy="170" rx="122.0" ry="137.8" transform="rotate(148 400 170)" stroke="#FF7A5C" stroke-opacity="0.77"/><ellipse cx="400" cy="170" rx="131.9" ry="124.6" transform="rotate(185 400 170)" stroke="#FF7A5C" stroke-opacity="0.45"/><ellipse cx="400" cy="170" rx="139.0" ry="123.6" transform="rotate(222 400 170)" stroke="#FF7A5C" stroke-opacity="0.68"/><ellipse cx="400" cy="170" rx="132.9" ry="137.1" transform="rotate(259 400 170)" stroke="#FF7A5C" stroke-opacity="0.90"/><ellipse cx="400" cy="170" rx="122.5" ry="134.6" transform="rotate(296 400 170)" stroke="#FF7A5C" stroke-opacity="0.58"/><ellipse cx="400" cy="170" rx="123.1" ry="121.7" transform="rotate(333 400 170)" stroke="#FF7A5C" stroke-opacity="0.81"/><ellipse cx="400" cy="170" rx="133.8" ry="127.5" transform="rotate(370 400 170)" stroke="#FF7A5C" stroke-opacity="0.49"/><ellipse cx="400" cy="170" rx="138.9" ry="138.9" transform="rotate(407 400 170)" stroke="#FF7A5C" stroke-opacity="0.72"/></g></svg>
@@ -211,6 +218,8 @@
       </table>
     </div>
   </section>
+
+  <div class="gap" aria-hidden="true"></div>
 
   <section class="path" id="experience">
     <div class="wrap">
@@ -233,6 +242,8 @@
     </div>
   </section>
 
+  <div class="gap" aria-hidden="true"></div>
+
   <section class="skills" id="skills">
     <div class="wrap">
       <h2>What I do, and what with</h2>
@@ -247,6 +258,8 @@
       </dl>
     </div>
   </section>
+
+  <div class="gap" aria-hidden="true"></div>
 
   <section class="contact" id="contact">
     <div class="wrap contact-in">
