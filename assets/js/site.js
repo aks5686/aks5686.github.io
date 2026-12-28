@@ -56,7 +56,7 @@
     var about = y('.about'), work = y('.work'), w = y('.worlds'), syz = y('.syz'), path = y('.path'), skills = y('.skills'), contact = y('.contact'), L = (w[1] - w[0] - vh) / N;
     var wide = r > 1, wave = function (drop) { return function () { return [0, drop, wide ? r * 0.23 : 0.36]; }; };
     acts = [
-      { from: -1e6, to: vh * 0.12, form: HERO_FORM, c: WARM, a: 0.60, at: function (now) { return wide ? [r * 0.5 - 0.47, 0.03 + now / vh * 0.5, r * 0.24] : [0.10, 0.5 / r - 0.46 + now / vh / r * 0.5, 0.36]; } },
+      { from: -1e6, to: vh * 0.12, form: HERO_FORM, c: WARM, a: 0.60, at: function (now) { return wide ? [0, 0.03 + now / vh * 0.5, r * 0.23] : [0.10, 0.5 / r - 0.46 + now / vh / r * 0.5, 0.36]; } },
       { from: about[0] - vh * 0.72, to: about[1] - vh * 0.62, form: 8, c: WARM, a: 0.30, coral: 1, at: wave(wide ? -0.30 : -0.74) },
       { from: about[1] - vh * 0.18, to: w[0] - vh * 0.42, form: 8, c: WARM, a: 0.34, at: wave(-0.14) }
     ];
