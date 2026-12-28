@@ -56,7 +56,7 @@
     var about = y('.about'), work = y('.work'), w = y('.worlds'), syz = y('.syz'), path = y('.path'), skills = y('.skills'), contact = y('.contact'), L = (w[1] - w[0] - vh) / N;
     var wide = r > 1, wave = function (drop) { return function () { return [0, drop, wide ? r * 0.23 : 0.36]; }; };
     acts = [
-      { from: -1e6, to: vh * 0.12, form: HERO_FORM, c: WARM, a: 0.60, at: function (now) { return wide ? [r * 0.5 - 0.47, 0.03 + now / vh * 0.5, 0.40] : [0.10, 0.5 / r - 0.46 + now / vh / r * 0.5, 0.36]; } },
+      { from: -1e6, to: vh * 0.12, form: HERO_FORM, c: WARM, a: 0.60, at: function (now) { return wide ? [r * 0.5 - 0.47, 0.03 + now / vh * 0.5, r * 0.24] : [0.10, 0.5 / r - 0.46 + now / vh / r * 0.5, 0.36]; } },
       { from: about[0] - vh * 0.72, to: about[1] - vh * 0.62, form: 8, c: WARM, a: 0.30, coral: 1, at: wave(wide ? -0.30 : -0.74) },
       { from: about[1] - vh * 0.18, to: w[0] - vh * 0.42, form: 8, c: WARM, a: 0.34, at: wave(-0.14) }
     ];
@@ -96,7 +96,7 @@
     var to = me.getBoundingClientRect(), fx = (to.left + to.width / 2) - (nameBox.left + nameBox.width / 2), fy = (to.top + to.height / 2) - (nameBox.top + nameBox.height / 2), sc = Math.max(0.2, to.width / nameBox.width);
     nm.style.transform = 'translate(' + (fx * p).toFixed(1) + 'px,' + (fy * p).toFixed(1) + 'px) scale(' + (1 + (sc - 1) * p).toFixed(3) + ')';
     card.style.opacity = String(1 - ramp(0.82, 1, go));
-    sky.a = 9; sky.b = 0; sky.m = smooth(go); sky.stream = 0; sky.pa = [mid[0], mid[1], 1]; sky.pb = first.at(0); sky.orbit = [rx, ry]; sky.head = a; sky.alpha = [0.075, first.a]; sky.c = [WARM[0], WARM[1], WARM[0], WARM[1]];
+    sky.a = 9; sky.b = HERO_FORM; sky.m = smooth(go); sky.stream = 0; sky.pa = [mid[0], mid[1], 1]; sky.pb = first.at(0); sky.orbit = [rx, ry]; sky.head = a; sky.alpha = [0.075, first.a]; sky.c = [WARM[0], WARM[1], WARM[0], WARM[1]];
     sky.ink = 0; sky.bg = DARK.map(function (d) { return d * lit; }); sky.light = lit; sky.spark = [mid[0] + Math.cos(a) * rx, mid[1] + Math.sin(a) * ry, 70 + 16 * Math.sin(a), lit * (1 - ramp(0, 0.3, go))];
     if (go > 0) root.classList.add('intro-out');
     if (go > 0.6) root.classList.add('ready');
