@@ -13,8 +13,8 @@
   var intro = root.classList.contains('intro-on'), sky = window.Threads && window.Threads($('.sky'), reduce);
   if (!sky) root.classList.add('no-gl'); else if (!reduce) root.classList.add('fly');
   var OPEN = 1500, ORBIT = 3600, WEAVE = 2200, END = ORBIT + WEAVE, clockIn = 0;
-  // The hero shape is picked at random on each visit from abstract forms (no sphere).
-  var HERO_FORM = [2, 5, 8][Math.floor(Math.random() * 3)], nameBox = null;
+  // The hero is only the long waves, the same background as the apps section. No sphere or ring.
+  var HERO_FORM = 8, nameBox = null;
   function arrive() { intro = false; root.classList.remove('intro-on'); root.classList.add('ready'); }
   if (intro) {
     window.scrollTo(0, 0);

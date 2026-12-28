@@ -51,7 +51,7 @@ img { max-width: 100%; }
 .fly :is(.about, .syz, .path, .skills, .contact) { background: none; } .fly .syz { overflow: visible; } .fly .syz-rings { visibility: hidden; } main { overflow-x: clip; }
 
 /* Hero */
-.hero { position: relative; min-height: 100vh; min-height: 100svh; color: #fff; display: flex; overflow: hidden; }
+.hero { position: relative; min-height: 100vh; min-height: 100svh; color: #fff; display: flex; justify-content: center; overflow: hidden; }
 .hero-in { position: relative; align-self: center; text-align: center; padding: 7rem clamp(1.25rem, 5vw, 5rem) clamp(2.5rem, 7vh, 5rem); }
 .hero h1 { font-size: clamp(1.8rem, min(5.7vw, 10.4vh), 7.8rem); line-height: 1.08; text-transform: uppercase; -webkit-text-stroke: .05em currentColor; text-shadow: 0 0 .4em rgb(12 11 11 / .7); } .hero h1 .nw { display: block; }
 .hero h1 em { font-style: normal; color: #ffb08f; }
@@ -70,7 +70,7 @@ img { max-width: 100%; }
 
 /* The apps: one pinned view. Scrolling jumps from planet to planet (see site.js); without motion they simply stack */
 .work { color: #fff; }
-.work-head { padding: clamp(6rem, 24vh, 14rem) 0; } .work h2 { font-size: clamp(1.9rem, 6vw, 6.6rem); max-width: 9em; line-height: 1.14; }
+.work-head { padding: clamp(6rem, 24vh, 14rem) 0; } .work h2 { font-size: clamp(1.9rem, 4.6vw, 5.2rem); max-width: 9em; line-height: 1.14; }
 .world { --o: #fff; } .world-in { min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); align-items: center; gap: 2rem clamp(1.5rem, 4vw, 4rem); padding: 5rem clamp(1.25rem, 5vw, 5rem) 3rem; }
 .js:not(.still) .worlds { height: calc(6 * 115vh); } .js:not(.still) .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .js:not(.still) .world { position: absolute; inset: 0; opacity: 0; pointer-events: none; } .js:not(.still) .world.now { pointer-events: auto; }
