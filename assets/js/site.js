@@ -12,7 +12,9 @@
   // the orbit it drew comes apart into threads, and they weave the form behind the headline.
   var intro = root.classList.contains('intro-on'), sky = window.Threads && window.Threads($('.sky'), reduce);
   if (!sky) root.classList.add('no-gl'); else if (!reduce) root.classList.add('fly');
-  var OPEN = 1500, ORBIT = 5600, WEAVE = 2600, END = ORBIT + WEAVE, clockIn = 0;
+  var OPEN = 1500, ORBIT = 3600, WEAVE = 2200, END = ORBIT + WEAVE, clockIn = 0;
+  // The hero shape is picked at random on each visit from abstract forms (no sphere).
+  var HERO_FORM = [2, 5, 8][Math.floor(Math.random() * 3)], nameBox = null;
   function arrive() { intro = false; root.classList.remove('intro-on'); root.classList.add('ready'); }
   if (intro) {
     window.scrollTo(0, 0);
@@ -54,7 +56,7 @@
     var about = y('.about'), work = y('.work'), w = y('.worlds'), syz = y('.syz'), path = y('.path'), skills = y('.skills'), contact = y('.contact'), L = (w[1] - w[0] - vh) / N;
     var wide = r > 1, wave = function (drop) { return function () { return [0, drop, wide ? r * 0.23 : 0.36]; }; };
     acts = [
-      { from: -1e6, to: vh * 0.12, form: 0, c: WARM, a: 0.60, at: function (now) { return wide ? [r * 0.5 - 0.47, 0.03 + now / vh * 0.5, 0.40] : [0.10, 0.5 / r - 0.46 + now / vh / r * 0.5, 0.36]; } },
+      { from: -1e6, to: vh * 0.12, form: HERO_FORM, c: WARM, a: 0.60, at: function (now) { return wide ? [r * 0.5 - 0.47, 0.03 + now / vh * 0.5, 0.40] : [0.10, 0.5 / r - 0.46 + now / vh / r * 0.5, 0.36]; } },
       { from: about[0] - vh * 0.72, to: about[1] - vh * 0.62, form: 8, c: WARM, a: 0.30, coral: 1, at: wave(wide ? -0.30 : -0.74) },
       { from: about[1] - vh * 0.18, to: w[0] - vh * 0.42, form: 8, c: WARM, a: 0.34, at: wave(-0.14) }
     ];
@@ -88,6 +90,12 @@
     var t = clockIn, r = innerWidth / innerHeight, rx = r > 1 ? Math.min(0.66, r * 0.38) : 0.43, ry = r > 1 ? 0.23 : 0.27;
     var turn = clamp((t - OPEN) / (ORBIT - OPEN), 0, 1), lit = smooth(clamp((t - OPEN) / 800, 0, 1)), mid = spot(card.getBoundingClientRect()), go = clamp((t - ORBIT) / WEAVE, 0, 1), first = acts[0];
     var a = -2.4 + (turn * 0.55 + smooth(turn) * 0.45) * 13.4 + go * 1.2;
+    // The name glides into the top-left corner, where the header's name is, then fades out there.
+    var nm = $('.card-name'), me = $('.me'), p = smooth(go);
+    if (!nameBox) nameBox = nm.getBoundingClientRect();
+    var to = me.getBoundingClientRect(), fx = (to.left + to.width / 2) - (nameBox.left + nameBox.width / 2), fy = (to.top + to.height / 2) - (nameBox.top + nameBox.height / 2), sc = Math.max(0.2, to.width / nameBox.width);
+    nm.style.transform = 'translate(' + (fx * p).toFixed(1) + 'px,' + (fy * p).toFixed(1) + 'px) scale(' + (1 + (sc - 1) * p).toFixed(3) + ')';
+    card.style.opacity = String(1 - ramp(0.82, 1, go));
     sky.a = 9; sky.b = 0; sky.m = smooth(go); sky.stream = 0; sky.pa = [mid[0], mid[1], 1]; sky.pb = first.at(0); sky.orbit = [rx, ry]; sky.head = a; sky.alpha = [0.075, first.a]; sky.c = [WARM[0], WARM[1], WARM[0], WARM[1]];
     sky.ink = 0; sky.bg = DARK.map(function (d) { return d * lit; }); sky.light = lit; sky.spark = [mid[0] + Math.cos(a) * rx, mid[1] + Math.sin(a) * ry, 70 + 16 * Math.sin(a), lit * (1 - ramp(0, 0.3, go))];
     if (go > 0) root.classList.add('intro-out');
