@@ -14,7 +14,7 @@
   if (!sky) root.classList.add('no-gl'); else if (!reduce) root.classList.add('fly');
   var OPEN = 1500, ORBIT = 3600, WEAVE = 2200, END = ORBIT + WEAVE, clockIn = 0;
   // The hero is only the long waves, the same background as the apps section. No sphere or ring.
-  var HERO_FORM = 8, nameBox = null;
+  var HERO_FORM = 8;
   function arrive() { intro = false; root.classList.remove('intro-on'); root.classList.add('ready'); }
   if (intro) {
     window.scrollTo(0, 0);
@@ -90,12 +90,15 @@
     var t = clockIn, r = innerWidth / innerHeight, rx = r > 1 ? Math.min(0.66, r * 0.38) : 0.43, ry = r > 1 ? 0.23 : 0.27;
     var turn = clamp((t - OPEN) / (ORBIT - OPEN), 0, 1), lit = smooth(clamp((t - OPEN) / 800, 0, 1)), mid = spot(card.getBoundingClientRect()), go = clamp((t - ORBIT) / WEAVE, 0, 1), first = acts[0];
     var a = -2.4 + (turn * 0.55 + smooth(turn) * 0.45) * 13.4 + go * 1.2;
-    // The name glides into the top-left corner, where the header's name is, then fades out there.
+    // The name glides into the top-left corner, where the header's name is, and becomes it:
+    // the header's own copy stays hidden (site.css) until this one has landed on it at the same size and weight.
     var nm = $('.card-name'), me = $('.me'), p = smooth(go);
-    if (!nameBox) nameBox = nm.getBoundingClientRect();
+    // Offsets, not getBoundingClientRect: the name may still be rising into place.
+    var nameBox = { left: nm.offsetLeft, top: nm.offsetTop, width: nm.offsetWidth, height: nm.offsetHeight };
     var to = me.getBoundingClientRect(), fx = (to.left + to.width / 2) - (nameBox.left + nameBox.width / 2), fy = (to.top + to.height / 2) - (nameBox.top + nameBox.height / 2), sc = Math.max(0.2, to.width / nameBox.width);
-    nm.style.transform = 'translate(' + (fx * p).toFixed(1) + 'px,' + (fy * p).toFixed(1) + 'px) scale(' + (1 + (sc - 1) * p).toFixed(3) + ')';
-    card.style.opacity = String(1 - ramp(0.82, 1, go));
+    nm.style.transform = 'translate(' + (fx * p).toFixed(1) + 'px,' + (fy * p).toFixed(1) + 'px) scale(' + (1 + (sc - 1) * p).toFixed(4) + ')';
+    nm.style.webkitTextStrokeWidth = (0.034 * (1 - p)).toFixed(4) + 'em';
+    $('.card-role').style.opacity = String(1 - ramp(0.02, 0.3, go));
     sky.a = 9; sky.b = HERO_FORM; sky.m = smooth(go); sky.stream = 0; sky.pa = [mid[0], mid[1], 1]; sky.pb = first.at(0); sky.orbit = [rx, ry]; sky.head = a; sky.alpha = [0.075, first.a]; sky.c = [WARM[0], WARM[1], WARM[0], WARM[1]];
     sky.ink = 0; sky.bg = DARK.map(function (d) { return d * lit; }); sky.light = lit; sky.spark = [mid[0] + Math.cos(a) * rx, mid[1] + Math.sin(a) * ry, 70 + 16 * Math.sin(a), lit * (1 - ramp(0, 0.3, go))];
     if (go > 0) root.classList.add('intro-out');

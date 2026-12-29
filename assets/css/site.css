@@ -61,6 +61,7 @@ img { max-width: 100%; }
 .js .hero-in > * { opacity: .01; /* not 0: Chrome would not count the headline as painted */ transform: translateY(2rem); transition: opacity .8s var(--ease), transform 1s var(--ease); }
 .js.ready .hero-in > * { opacity: 1; transform: none; } .js.ready .hero-in > :nth-child(2) { transition-delay: .1s; } .js.ready .hero-in > :nth-child(3) { transition-delay: .2s; }
 .js.intro-on:not(.ready) .top { opacity: 0; transition: none; }
+.js.intro-on .me { opacity: 0; } /* the intro's name is on its way here */
 .js.intro-on { overflow: hidden; }
 
 /* About: the coral field */
@@ -70,7 +71,7 @@ img { max-width: 100%; }
 
 /* The apps: one pinned view. Scrolling jumps from planet to planet (see site.js); without motion they simply stack */
 .work { color: #fff; }
-.work-head { padding: clamp(6rem, 24vh, 14rem) 0; } .work h2 { font-size: clamp(1.9rem, 4.6vw, 5.2rem); max-width: 9em; line-height: 1.14; }
+.work-head { padding: clamp(6rem, 24vh, 14rem) 0; } .work h2 { font-size: min(8vw, 7.9rem); line-height: 1.14; white-space: nowrap; }
 .world { --o: #fff; } .world-in { min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); align-items: center; gap: 2rem clamp(1.5rem, 4vw, 4rem); padding: 5rem clamp(1.25rem, 5vw, 5rem) 3rem; }
 .js:not(.still) .worlds { height: calc(6 * 115vh); } .js:not(.still) .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .js:not(.still) .world { position: absolute; inset: 0; opacity: 0; pointer-events: none; } .js:not(.still) .world.now { pointer-events: auto; }
@@ -131,6 +132,7 @@ img { max-width: 100%; }
   .menu { display: block; }
   .top nav { display: none; position: absolute; inset: 0 0 auto; z-index: -1; flex-direction: column; gap: 0; background: var(--coal); padding: 5rem 1.25rem 2rem; } .top.open nav { display: flex; } .top nav a { font: var(--hw) 1.4rem/1.3 var(--head); padding: .6rem 0; }
   .hero h1 { font-size: 7.7vw; } .hero-in { padding-bottom: 2.2rem; }
+  .work h2 { font-size: min(17vw, 7.9rem); } .work h2 span { display: block; }
   .about-cols, .contact-in { grid-template-columns: 1fr; }
   .world-in { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: .6rem; padding: 4.6rem 1.25rem 1.5rem; }
   .js:not(.still) .world-in { height: 100%; min-height: 0; } .world:nth-child(odd) .seat { order: 0; } .seat { width: min(80%, 37svh); align-self: center; }

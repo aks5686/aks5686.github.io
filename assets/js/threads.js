@@ -12,14 +12,14 @@
     ' if(id<.5){float r=1.+.075*sin(3.*t+sp*2.+uT*.45)+.05*sin(5.*t-sp*3.-uT*.3);q=vec3(cos(t),sin(t),0.)*r;q.xz=rot(s*2.9+uT*.05)*q.xz;q.yz=rot(.75*sin(sp+uT*.13))*q.yz;q.xy=rot(.4)*q.xy;}',
     // 1: a tunnel, for privacy
     ' else if(id<1.5){float w=t*2.+sp+uT*.25;float r=.80+.34*cos(w);q=vec3(r*cos(t),.34*sin(w),r*sin(t));q.yz=rot(1.02)*q.yz;q.xy=rot(.35)*q.xy;}',
-    // 2: a bloom that opens in steps, for learning
-    ' else if(id<2.5){float r=.66+.36*sin(5.*t+sp*.55+uT*.22);q=vec3(cos(t)*r,sin(t)*r,.42*cos(5.*t+sp+uT*.22));q*=.86+.28*s;q.yz=rot(.55)*q.yz;}',
+    // 2: rings that climb level by level, for learning
+    ' else if(id<2.5){float k=floor(s*5.999),l=fract(s*5.999);float r=(1.08-.17*k)*(1.+.05*sin(l*6.28)+.02*sin(3.*t+k+uT*.5));float y=-.62+.27*k+.05*cos(l*6.28)+.035*sin(uT*.7-k*.9);q=vec3(cos(t)*r,y,sin(t)*r);q.yz=rot(-.42)*q.yz;q.xy=rot(.10)*q.xy;}',
     // 3: an endless road, for the car
     ' else if(id<3.5){q=vec3(1.14*cos(t),.56*sin(2.*t),.42*sin(t));q+=.17*vec3(.4*sin(sp+t),cos(sp+t*2.+uT*.3),sin(sp+t*2.+uT*.3));q.xz=rot(.35)*q.xz;q.xy=rot(.16)*q.xy;}',
-    // 4: nested hearts, for the cards
-    ' else if(id<4.5){float k=.42+.66*s;q=vec3(pow(abs(sin(t)),3.)*sign(sin(t)),(13.*cos(t)-5.*cos(2.*t)-2.*cos(3.*t)-cos(4.*t))/16.+.08,0.)*k;q.z=.34*(s-.5)*2.+.05*sin(4.*t+uT*.5);q*=1.+.022*sin(uT*1.1-s*4.);q.xz=rot(.42*sin(uT*.22))*q.xz;}',
-    // 5: a sheet that turns like a page, for the newspaper
-    ' else if(id<5.5){float x=(u*2.-1.);float y=(s-.5)*1.5;q=vec3(x*1.05,y+.11*sin(x*3.2+s*3.+uT*.45),.46*sin(x*2.1+s*2.6+uT*.32));q.xz=rot(-.5)*q.xz;q.xy=rot(-.14)*q.xy;}',
+    // 4: fireworks, for the cards
+    ' else if(id<4.5){float a=s*84.*2.39996,z=1.-2.*s;float c=sqrt(max(0.,1.-z*z));float e=1.-pow(1.-u,2.2);float g=.92+.10*sin(a*3.+uT*.6);q=vec3(cos(a)*c,z,sin(a)*c)*(.10+.98*e)*g;q.y-=.26*u*u;q.xz=rot(uT*.06)*q.xz;q.xy=rot(.2)*q.xy;}',
+    // 5: paper running over the rollers of a press, for the newspaper
+    ' else if(id<5.5){float x=u*2.-1.;float y=.62*sin(x*4.712+uT*.10);float w=(s-.5)*.95;q=vec3(x*.80+.26*sin(x*9.424+uT*.20),y,w);q.xz=rot(.62)*q.xz;q.yz=rot(.36)*q.yz;q*=1.05;}',
     // 6: a lens, for the cameras
     ' else if(id<6.5){float r=.24+.82*s;r*=1.+.055*cos(6.*t+s*9.+uT*.35);q=vec3(cos(t)*r+.10*cos(s*5.+uT*.2),sin(t)*r+.10*sin(s*5.+uT*.2),.55-1.0*s);q.xz=rot(.62)*q.xz;q.yz=rot(.22)*q.yz;}',
     // 7: the three rings of Syzygy
