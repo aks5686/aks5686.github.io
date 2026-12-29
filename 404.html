@@ -25,12 +25,21 @@
     .btn:hover { background: #e74c3c; } .btn:focus-visible { outline: 2px solid #111; outline-offset: -7px; }
     footer { padding-block: 1.6rem; font-size: .95rem; color: #a39f96; }
   </style>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q4SKCVK2SE"></script>
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-Q4SKCVK2SE');
+    // Google Analytics, after the page has loaded. Not on test copies, nor in a browser that opened the site
+    // once with ?me on the address (?notme turns counting back on).
+    (function () {
+      try {
+        var q = location.search, me = /[?&]me(&|=|$)/.test(q), back = /[?&]notme(&|=|$)/.test(q);
+        if (me) localStorage.setItem('not-counted', '1'); if (back) localStorage.removeItem('not-counted');
+        if (me || back) { history.replaceState(null, '', location.pathname + location.hash); addEventListener('load', function () { alert(me ? 'Done. Visits from this browser are not counted.' : 'Visits from this browser are counted again.'); }); }
+        if (localStorage.getItem('not-counted')) return;
+      } catch (e) { /* storage unavailable */ }
+      if (!/\.(github\.io|pages\.dev)$/.test(location.hostname) || navigator.webdriver) return;
+      window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+      gtag('js', new Date()); gtag('config', 'G-Q4SKCVK2SE');
+      addEventListener('load', function () { var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-Q4SKCVK2SE'; document.head.appendChild(s); });
+    })();
   </script>
 </head>
 <body>
