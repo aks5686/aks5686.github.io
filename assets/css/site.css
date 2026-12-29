@@ -50,6 +50,10 @@ img { max-width: 100%; }
 .gap { display: none; } .fly .gap { display: block; height: 45vh; }
 .fly :is(.about, .syz, .path, .skills, .contact) { background: none; } .fly .syz { overflow: visible; } .fly .syz-rings { visibility: hidden; } main { overflow-x: clip; }
 
+/* These sections hold still for a stretch of scroll, like the apps: centred, or at their end when taller than the screen. --h is their height, set in site.js */
+.fly .hold > * { position: sticky; top: min((100svh - var(--h, 100svh)) / 2, 100svh - var(--h, 100svh)); }
+.fly .hold::after { content: ''; display: block; height: 45vh; } .fly #syzygy.hold::after { height: 65vh; }
+
 /* Hero */
 .hero { position: relative; min-height: 100vh; min-height: 100svh; color: #fff; display: flex; justify-content: center; overflow: hidden; }
 .hero-in { position: relative; align-self: center; text-align: center; padding: 7rem clamp(1.25rem, 5vw, 5rem) clamp(2.5rem, 7vh, 5rem); }
@@ -60,6 +64,8 @@ img { max-width: 100%; }
 .btn.solid { background: #fff; border-color: #fff; color: #111; } .btn:hover { background: var(--coral); border-color: var(--coral); color: #111; }
 .js .hero-in > * { opacity: .01; /* not 0: Chrome would not count the headline as painted */ transform: translateY(2rem); transition: opacity .8s var(--ease), transform 1s var(--ease); }
 .js.ready .hero-in > * { opacity: 1; transform: none; } .js.ready .hero-in > :nth-child(2) { transition-delay: .1s; } .js.ready .hero-in > :nth-child(3) { transition-delay: .2s; }
+/* Nothing of the hero shows through the intro: the headline keeps its .01 but is black on black */
+.js.intro-on:not(.ready) .hero-in > :not(h1) { opacity: 0; } .js.intro-on:not(.ready) .hero h1, .js.intro-on:not(.ready) .hero h1 em { color: #000; text-shadow: none; }
 .js.intro-on:not(.ready) .top { opacity: 0; transition: none; }
 .js.intro-on .me { opacity: 0; } /* the intro's name is on its way here */
 .js.intro-on { overflow: hidden; }
@@ -137,7 +143,7 @@ img { max-width: 100%; }
   .world-in { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: .6rem; padding: 4.6rem 1.25rem 1.5rem; }
   .js:not(.still) .world-in { height: 100%; min-height: 0; } .world:nth-child(odd) .seat { order: 0; } .seat { width: min(80%, 37svh); align-self: center; }
   .world h3 { font-size: min(8vw, calc(88vw / (var(--n) * var(--char) + 2))); } .world .scale { font-size: 1.2rem; margin: .5rem 0 .45rem; } .world-text p { margin-bottom: .5rem; line-height: 1.45; font-size: 1.05rem; } .world .tech { margin-top: .5rem; font-size: .95rem; } .links { margin-top: .6rem; }
-  .syz { padding-top: 5.5rem; } .syz-rings { position: static; display: block; transform: none; width: 116vw; margin: 0 0 1.5rem -8vw; } .syz th, .syz td { padding-right: 1.1rem; font-size: 1rem; white-space: nowrap; }
+  .syz { padding-top: 5.5rem; } .fly .syz { padding-bottom: .8rem; } /* tight, so it holds with its title still in view */ .syz h2 + .lead { margin-top: 1.3rem; } .syz .btn { padding-block: .72rem; } .syz .cta { margin-top: 1.3rem; } .syz table { margin-top: 1.2rem; } .syz th, .syz td { padding-block: .5rem; } .syz-rings { position: static; display: block; transform: none; width: 116vw; margin: 0 0 1.5rem -8vw; } .syz th, .syz td { padding-right: 1.1rem; font-size: 1rem; white-space: nowrap; }
   .stop, .stop:nth-child(even) { width: auto; margin-left: 3.2rem; text-align: left; } .stop:nth-child(odd) { text-align: left; } .stop h3 { font-size: clamp(1.3rem, 6.4vw, 2rem); }
   .path { overflow-x: clip; } .clock { font-size: 27vw; top: calc(50vh - 14vw); opacity: .15; }
   .skills dl div { grid-template-columns: 1fr; } .fly .skills dt { transform: scale(calc(1 + .10 * var(--f, 0))); } .fly .skills dd { transform: none; }
@@ -148,7 +154,7 @@ img { max-width: 100%; }
 .big, .work h2, .path h2, .skills h2, .contact h2, .syz h2 { text-transform: var(--case); letter-spacing: var(--track); }
 .world h3, .stop h3, .skills dt, .me { letter-spacing: var(--track); }
 .nw { white-space: nowrap; }
-.syz h2 + .lead { margin-top: 2.6rem; }
+@media (min-width: 861px) { .syz h2 + .lead { margin-top: 2.6rem; } }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 /* On a wide screen the contact form and the footer share the last screen */

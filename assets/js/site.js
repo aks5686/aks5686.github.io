@@ -55,7 +55,7 @@
   function spot(b) { var W = air.clientWidth, H = air.clientHeight, m = Math.min(W, H); return [(b.left + b.width / 2 - W / 2) / m, (H / 2 - b.top - b.height / 2) / m, b.width / m]; }
   function plan() {
     var vh = innerHeight, r = innerWidth / vh, y = function (q) { var b = $(q).getBoundingClientRect(); return [b.top + scrollY, b.bottom + scrollY]; };
-    var about = y('.about'), work = y('.work'), w = y('.worlds'), syz = y('.syz'), path = y('.path'), skills = y('.skills'), contact = y('.contact'), L = (w[1] - w[0] - vh) / N;
+    var about = y('#about'), work = y('.work'), w = y('.worlds'), syz = y('#syzygy'), path = y('.path'), skills = y('.skills'), contact = y('.contact'), L = (w[1] - w[0] - vh) / N;
     var wide = r > 1, wave = function (drop) { return function () { return [0, drop, wide ? r * 0.23 : 0.36]; }; };
     acts = [
       { from: -1e6, to: vh * 0.12, form: HERO_FORM, c: WARM, a: 0.60, at: function (now) { return wide ? [0, 0.03 + now / vh * 0.5, r * 0.23] : [0.10, 0.5 / r - 0.46 + now / vh / r * 0.5, 0.36]; } },
@@ -157,9 +157,10 @@
   function ask() { if (!frame) frame = requestAnimationFrame(update); }
   // Links to a section land with it centred, or at its top when it is taller than the screen.
   function aim() {
-    var vh = innerHeight, at = function (e) { return e.getBoundingClientRect().top + scrollY; };
-    [['.about', '.about'], ['.work', '.worlds'], ['.syz', '.syz'], ['.contact', '.contact']].forEach(function (p) {
-      var el = $(p[0]), h = p[0] === p[1] ? el.offsetHeight : at($(p[1])) - at(el);
+    var vh = innerHeight;
+    $$('.hold').forEach(function (e) { e.firstElementChild.style.setProperty('--h', e.firstElementChild.offsetHeight + 'px'); });
+    [['#about', '.about'], ['.work', '.work-head'], ['#syzygy', '.syz'], ['.contact', '.contact']].forEach(function (p) {
+      var el = $(p[0]), h = $(p[1]).offsetHeight;
       el.style.scrollMarginTop = (h <= vh * 1.2 ? Math.round((vh - h) / 2) : 0) + 'px';
     });
     $('.skills').style.scrollMarginTop = Math.round(vh * 0.12) + 'px';
