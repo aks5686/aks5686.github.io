@@ -15,9 +15,11 @@
   var OPEN = 1500, ORBIT = 3600, WEAVE = 2200, END = ORBIT + WEAVE, clockIn = 0;
   // The hero is only the long waves, the same background as the apps section. No sphere or ring.
   var HERO_FORM = 8;
-  function arrive() { intro = false; root.classList.remove('intro-on'); root.classList.add('ready'); }
+  // The page stays at the top until the intro ends, whatever tries to move it.
+  function hold() { if (scrollY) scrollTo({ top: 0, behavior: 'instant' }); }
+  function arrive() { if (intro) { removeEventListener('scroll', hold); removeEventListener('load', hold); hold(); } intro = false; root.classList.remove('intro-on'); root.classList.add('ready'); }
   if (intro) {
-    window.scrollTo(0, 0);
+    hold(); addEventListener('scroll', hold); addEventListener('load', hold);
     // It always plays to the end; the timer only covers a browser that stops drawing.
     var wait = setTimeout(arrive, END + 3000), end = function () { clearTimeout(wait); arrive(); };
   } else arrive();
@@ -153,35 +155,24 @@
     }
   }
   function ask() { if (!frame) frame = requestAnimationFrame(update); }
-  function relay() { layPath(); if (sky) { sky.size(); plan(); if (reduce) sky.draw(0); } ask(); }
+  // Links to a section land with it centred, or at its top when it is taller than the screen.
+  function aim() {
+    var vh = innerHeight, at = function (e) { return e.getBoundingClientRect().top + scrollY; };
+    [['.about', '.about'], ['.work', '.worlds'], ['.syz', '.syz'], ['.contact', '.contact']].forEach(function (p) {
+      var el = $(p[0]), h = p[0] === p[1] ? el.offsetHeight : at($(p[1])) - at(el);
+      el.style.scrollMarginTop = (h <= vh * 1.2 ? Math.round((vh - h) / 2) : 0) + 'px';
+    });
+    $('.skills').style.scrollMarginTop = Math.round(vh * 0.12) + 'px';
+  }
+  function relay() { layPath(); aim(); if (sky) { sky.size(); plan(); if (reduce) sky.draw(0); } ask(); }
   if (sky) { plan(); sky.tick = function (dt) { if (intro) opening(dt); else weave(dt); }; }
   addEventListener('scroll', ask, { passive: true }); addEventListener('resize', relay); addEventListener('load', relay);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(relay);
-  layPath(); update();
+  layPath(); aim(); update();
   if (sky) {
     var run = function () { if (document.hidden) sky.stop(); else sky.start(); };
     document.addEventListener('visibilitychange', run); run();
   } else if (!reduce) { (function loop() { var b = box.getBoundingClientRect(); words(-b.top / ((b.height - innerHeight) / N)); requestAnimationFrame(loop); })(); }
-
-  // ---- Where the page rests (stops.js) ----
-  if (!reduce && window.SectionStops) {
-    var around = window.SectionStops.around;
-    window.SectionStops(function () {
-      var vh = innerHeight, at = function (e) { return e.getBoundingClientRect().top + scrollY; }, b = box.getBoundingClientRect(), top0 = b.top + scrollY, L = (b.height - vh) / N;
-      var work = $('.work'), head = { getBoundingClientRect: function () { return { top: at(work) - scrollY, height: top0 - at(work) }; } };
-      var foot = $('.foot-band').getBoundingClientRect(), end = foot.bottom + scrollY - vh, call = around($('.contact'));
-      var hero = $('.hero').offsetHeight - vh, list = [{ lo: 0, hi: hero > vh * 0.1 ? hero : 0 }, around($('.about')), around(head)];
-      worlds.forEach(function (w, k) { var y = top0 + (k + 0.5) * L; list.push({ lo: y, hi: y }); });
-      var path = around($('.path'));
-      // Not before the line has reached the first job, even if the section's end comes sooner.
-      if (marks.length) path.hi = Math.max(path.hi, at(track) + marks[marks.length - 1][1] - vh * 0.55 + 4);
-      list.push(around($('.syz')), path, skillStop());
-      list.push(end - call.lo < vh * 0.25 ? { lo: end, hi: end } : { lo: call.lo, hi: end });
-      // Links to a section land on its stop.
-      [['.about', 1], ['.work', 2], ['.syz', 3 + N], ['.skills', 5 + N], ['.contact', 6 + N]].forEach(function (p) { $(p[0]).style.scrollMarginTop = Math.round(at($(p[0])) - list[p[1]].lo) + 'px'; });
-      return list;
-    }, function () { return intro; });
-  }
 
   // ---- Numbers that keep themselves up to date ----
   // The page carries today's values for readers without JavaScript; these take over each year.
