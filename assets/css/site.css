@@ -47,7 +47,7 @@ img { max-width: 100%; }
 
 
 /* The page's colour comes from the canvas, so it can fade from section to section; the gaps give it room */
-.gap { display: none; } .fly .gap { display: block; height: 45vh; }
+.gap { display: none; } .fly .gap { display: block; height: 22vh; }
 .fly :is(.about, .syz, .path, .skills, .contact) { background: none; } .fly .syz { overflow: visible; } .fly .syz-rings { visibility: hidden; } main { overflow-x: clip; }
 
 /* These sections hold still for a stretch of scroll, like the apps: centred, or at their end when taller than the screen. --h is their height, set in site.js */
@@ -79,7 +79,7 @@ img { max-width: 100%; }
 .work { color: #fff; }
 .work-head { padding: clamp(6rem, 24vh, 14rem) 0; } .work h2 { font-size: min(8vw, 7.9rem); line-height: 1.14; white-space: nowrap; }
 .world { --o: #fff; } .world-in { min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); align-items: center; gap: 2rem clamp(1.5rem, 4vw, 4rem); padding: 5rem clamp(1.25rem, 5vw, 5rem) 3rem; }
-.js:not(.still) .worlds { height: calc(6 * 115vh); } .js:not(.still) .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.js:not(.still) .worlds { height: calc(100vh + 6 * 78vh); } .js:not(.still) .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .js:not(.still) .world { position: absolute; inset: 0; opacity: 0; pointer-events: none; } .js:not(.still) .world.now { pointer-events: auto; }
 .world:nth-child(odd) .seat { order: 2; }
 .world-text { text-shadow: 0 0 18px rgb(12 11 11 / .9), 0 0 3px rgb(12 11 11 / .8); }
@@ -141,7 +141,7 @@ img { max-width: 100%; }
   .work h2 { font-size: min(17vw, 7.9rem); } .work h2 span { display: block; }
   .about-cols, .contact-in { grid-template-columns: 1fr; }
   .world-in { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: .6rem; padding: 4.6rem 1.25rem 1.5rem; }
-  .js:not(.still) .world-in { height: 100%; min-height: 0; } .world:nth-child(odd) .seat { order: 0; } .seat { width: min(80%, 37svh); align-self: center; }
+  .js:not(.still) .worlds { height: calc(100vh + 6 * 96vh); } .js:not(.still) .world-in { height: 100%; min-height: 0; } .world:nth-child(odd) .seat { order: 0; } .seat { width: min(80%, 37svh); align-self: center; }
   .world h3 { font-size: min(8vw, calc(88vw / (var(--n) * var(--char) + 2))); } .world .scale { font-size: 1.2rem; margin: .5rem 0 .45rem; } .world-text p { margin-bottom: .5rem; line-height: 1.45; font-size: 1.05rem; } .world .tech { margin-top: .5rem; font-size: .95rem; } .links { margin-top: .6rem; }
   .syz { padding-top: 5.5rem; } .fly .syz { padding-bottom: .8rem; } /* tight, so it holds with its title still in view */ .syz h2 + .lead { margin-top: 1.3rem; } .syz .btn { padding-block: .72rem; } .syz .cta { margin-top: 1.3rem; } .syz table { margin-top: 1.2rem; } .syz th, .syz td { padding-block: .5rem; } .syz-rings { position: static; display: block; transform: none; width: 116vw; margin: 0 0 1.5rem -8vw; } .syz th, .syz td { padding-right: 1.1rem; font-size: 1rem; white-space: nowrap; }
   .stop, .stop:nth-child(even) { width: auto; margin-left: 3.2rem; text-align: left; } .stop:nth-child(odd) { text-align: left; } .stop h3 { font-size: clamp(1.3rem, 6.4vw, 2rem); }

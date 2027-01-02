@@ -71,9 +71,25 @@
     acts.push({ from: path[0] - vh * 0.5, to: skills[1] - vh * 0.78, form: 8, c: WARM, a: 0.20, at: wave(-0.05) });
     acts.push({ from: contact[0] - vh * 0.66, to: 1e9, form: 8, c: WARM, a: 0.30, coral: 1, at: wave(-0.26) });
   }
+  // While the apps are pinned, the picture belongs to one app at a time: crossing into the next one
+  // plays the whole change, so no stopping place is ever halfway between two.
+  var pace = 0, inApps = false, app = -1;
+  function restAt(y) {
+    var b = box.getBoundingClientRect(), t = b.top + scrollY, L = (b.height - innerHeight) / N, l = (y - t) / L;
+    inApps = !reduce && l > -0.1 && l < N + 0.12; if (!inApps) { app = -1; return y; }
+    if (app < 0 || l < app - 0.06 || l > app + 1.06) app = clamp(Math.floor(l), 0, N - 1);
+    return t + (app + 0.5) * L;
+  }
   function weave(dt) {
     var h, now = scrollY, vh = innerHeight;
-    held = held === null || reduce || Math.abs(now - held) > vh * 2 ? now : held + (now - held) * (1 - Math.exp(-dt * 11)); if (Math.abs(now - held) < 0.4) held = now;
+    now = restAt(now);
+    if (held === null || reduce || Math.abs(now - held) > vh * 2.5) { held = now; pace = 0; }
+    else {
+      // A spring that never overshoots: quick behind your finger, slower through a change of app.
+      var w = inApps ? 8.5 : 22, step = Math.min(dt, 0.05), x = held - now, q = (pace + w * x) * step, f = Math.exp(-w * step);
+      held = now + (x + q) * f; pace = (pace - w * q) * f;
+      if (Math.abs(now - held) < 0.3 && Math.abs(pace) < 2) { held = now; pace = 0; }
+    }
     var k = 0; while (k < acts.length - 1 && held > acts[k].to) k += 1;
     var B = acts[k], A = held < B.from && k ? acts[k - 1] : B, m = A === B ? 1 : (held - A.to) / (B.from - A.to);
     if (reduce) { if (m < 0.5) B = A; A = B; m = 1; }
@@ -82,7 +98,7 @@
     sky.a = A.form; sky.b = B.form; sky.m = m; sky.stream = A === B ? 0 : B.rush || 0; sky.pa = A.at(held); sky.pb = B.at(held); sky.alpha = [A.a, B.a]; sky.c = [A.c[0], A.c[1], B.c[0], B.c[1]];
     sky.ink = coral; sky.bg = DARK.map(function (d, i) { return d + (CORAL[i] - d) * coral; }); sky.light = 1; sky.spark = null; sky.drift = held / vh;
     if (reduce) return;
-    var b = box.getBoundingClientRect(); words((held - b.top - now) / ((b.height - vh) / N));
+    var b = box.getBoundingClientRect(); words((held - b.top - scrollY) / ((b.height - vh) / N));
     h = coral > 0.995 ? 1 : ramp(0.62, 0.98, coral).toFixed(2); $$('.about .wrap, .contact .wrap').forEach(function (e) { e.style.opacity = h; });
     top.classList.toggle('dark-text', coral > 0.6);
     headerColour(coral > 0.995 ? 1 : coral > 0 ? 2 : 0);
@@ -130,7 +146,13 @@
   var frame = 0, beneath = null, rows = reduce ? [] : $$('.skills dl > div');
   function skillStop() { var b = $('.skills').getBoundingClientRect(), vh = innerHeight, lo = b.top + scrollY - vh * 0.12; return { lo: lo, hi: Math.max(lo + vh * 0.2, lo + b.height - vh * 0.68) }; }
   // Over reading sections the header takes the page's colour, so text never runs through it.
-  function headerColour(coral) { top.style.backgroundColor = coral === 1 ? '#e74c3c' : coral !== 2 && beneath && beneath.matches('.syz, .path, .skills') ? 'rgb(12 11 11 / .92)' : ''; }
+  // iPhone Safari paints the strip by the clock in the header's last solid colour, so the header turns
+  // solid dark for a moment after a coral section; without that the strip stays red.
+  var red = false, darkUntil = 0;
+  function headerColour(coral) {
+    if (coral === 1) red = true; else if (!coral && red) { red = false; darkUntil = performance.now() + 700; }
+    top.style.backgroundColor = coral === 1 ? '#e74c3c' : !coral && performance.now() < darkUntil ? '#0c0b0b' : coral !== 2 && beneath && beneath.matches('.syz, .path, .skills') ? 'rgb(12 11 11 / .92)' : '';
+  }
   function update() {
     frame = 0;
     var vh = innerHeight, under = null;
@@ -174,6 +196,55 @@
     var run = function () { if (document.hidden) sky.stop(); else sky.start(); };
     document.addEventListener('visibilitychange', run); run();
   } else if (!reduce) { (function loop() { var b = box.getBoundingClientRect(); words(-b.top / ((b.height - innerHeight) / N)); requestAnimationFrame(loop); })(); }
+
+  // ---- Coming to rest ----
+  // Scrolling is never held or steered. Only when it has stopped with two full-screen sections sharing
+  // the view does the page finish the move, the way you were going; any touch, wheel or key takes over.
+  // Inside a section, and in everything you read from the path down, it does nothing.
+  function places() {
+    var vh = innerHeight, top = function (e) { return e.getBoundingClientRect().top + scrollY; };
+    var out = [[0, vh * 0.06]];
+    $$('.hold').forEach(function (h) { var c = h.firstElementChild, H = c.offsetHeight, t = top(h); out.push([t - Math.max(0, (vh - H) / 2), t + h.offsetHeight - H - Math.min((vh - H) / 2, vh - H)]); });
+    var w = top(box); out.push([w, w + box.offsetHeight - vh]); out.push([top($('.path')), 1e9]);
+    return out.sort(function (a, b) { return a[0] - b[0]; });
+  }
+  if (!reduce) (function () {
+    var last = scrollY, lastAt = 0, speed = 0, touched = false, way = 1, timer = 0, glide = 0, down = false;
+    function stop() { if (glide) cancelAnimationFrame(glide); glide = 0; clearTimeout(timer); }
+    function wait() { clearTimeout(timer); timer = setTimeout(function () { speed = 0; settle(scrollY); }, 130); }
+    // `end` is where the page has stopped, or where a swipe is about to run out.
+    function settle(end) {
+      if (down || intro || glide || top.classList.contains('open')) return;
+      var y = scrollY, p = places(), i = 0; while (i < p.length - 1 && end > p[i][1] + 2) i += 1;
+      if (!i || end >= p[i][0] - 2) return;
+      var a = p[i - 1][1], b = p[i][0], done = (end - a) / (b - a), to = way > 0 ? (done > 0.1 ? b : a) : (done < 0.9 ? a : b);
+      to = Math.round(to); var d = to - y, v = d * speed > 0 ? speed : 0, t0 = 0;
+      // It sets off at the speed the page already has and slows into place, so a swipe stays one movement.
+      var ms = clamp(360 + Math.abs(d) * 0.5, 400, 800), push = clamp(v * ms / d, 0, 2.6);
+      if (!d) return;
+      clearTimeout(timer);
+      (function step(t) {
+        if (t) {
+          t0 = t0 || t; var k = clamp((t - t0) / ms, 0, 1), ahead = k * k * (3 - 2 * k) + push * k * (1 - k) * (1 - k);
+          scrollTo({ top: y + d * ahead, behavior: 'instant' }); if (k >= 1) { glide = 0; return; }
+        }
+        glide = requestAnimationFrame(step);
+      })(0);
+    }
+    addEventListener('scroll', function () {
+      var y = scrollY, now = performance.now(), gone = now - lastAt;
+      if (!glide) {
+        if (Math.abs(y - last) > 0.5) way = y > last ? 1 : -1;
+        if (gone > 4) speed = gone < 100 ? speed * 0.5 + (y - last) / gone * 0.5 : 0;
+        wait(); if (touched && !down && speed && Math.abs(speed) < 1.3) settle(y + speed * 480);
+      }
+      last = y; lastAt = now;
+    }, { passive: true });
+    ['wheel', 'keydown', 'mousedown'].forEach(function (n) { addEventListener(n, function () { touched = false; stop(); }, { passive: true }); });
+    addEventListener('mousedown', function () { down = true; }); addEventListener('mouseup', function () { down = false; wait(); });
+    addEventListener('touchstart', function () { down = touched = true; stop(); }, { passive: true });
+    ['touchend', 'touchcancel'].forEach(function (n) { addEventListener(n, function (e) { if (!e.touches.length) { down = false; wait(); } }, { passive: true }); });
+  })();
 
   // ---- Numbers that keep themselves up to date ----
   // The page carries today's values for readers without JavaScript; these take over each year.
